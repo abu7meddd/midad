@@ -24,7 +24,7 @@
 <meta name="twitter:description" content="منصة مِداد لتحميل تعريبات الألعاب على PC — ترجمة احترافية وأدوات تثبيت مباشرة.">
 <meta name="twitter:image" content="https://abu7meddd.github.io/midad/og-logo.png">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Cinzel:wght@500&family=Lalezar&family=Jomhuria&family=Lemonada:wght@700&family=Changa:wght@800&family=Reem+Kufi:wght@700&family=Rubik:wght@300;400;500;600;800&family=Pixelify+Sans:wght@500;700&family=Rajdhani:wght@600;700&family=Cairo:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&family=Cinzel:wght@500&family=Lalezar&family=Jomhuria&family=Lemonada:wght@700&family=Changa:wght@800&family=Tajawal:wght@900&family=Reem+Kufi:wght@700&family=Rubik:wght@300;400;500;600;800&family=Pixelify+Sans:wght@500;700&family=Rajdhani:wght@600;700&family=Cairo:wght@400;600;700&display=swap">
 <style>
 /* Concept: a quiet dark cinema wall. Wide game screens in a stack, then a slow reel of stills at the bottom. The hero dissolves into the page instead of ending on a hard edge. */
 :root{
@@ -784,8 +784,8 @@ body[data-world="wd"] .dhero .bg{object-position:78% 40%}
 .lg-hell .hw b i{font-style:normal;display:block;clip-path:inset(54% 0 0 0);transform:translateX(.035em)}
 .lg-hell .hw b u{text-decoration:none;position:absolute;inset:0;clip-path:inset(0 0 47% 0);transform:translateX(-.05em)}
 .lg-disp{display:inline-flex;align-items:flex-end;direction:rtl;line-height:1;filter:drop-shadow(0 4px 12px #000a)}
-.lg-disp .dw{font-family:'Changa','Rubik',sans-serif;font-weight:800;font-size:clamp(2.8rem,6.6vw,5rem);color:#0b0d14;-webkit-text-stroke:.11em #fff;paint-order:stroke fill;padding-bottom:.06em}
-.lg-disp svg{height:clamp(3rem,7vw,5.3rem);width:auto;margin-inline:-.04em;overflow:visible}
+.lg-disp .dw{font-family:'Tajawal','Changa',sans-serif;font-weight:900;font-size:clamp(2.8rem,6.6vw,5rem);color:#0b0d14;-webkit-text-stroke:.13em #fff;paint-order:stroke fill;padding-bottom:.04em;display:inline-block;transform:scale(.8,1.22);transform-origin:50% 100%;letter-spacing:-.02em;margin-inline:-.06em}
+.lg-disp svg{height:clamp(3.6rem,8.4vw,6.2rem);width:auto;margin-inline:-.04em;overflow:visible}
 .w-hell{--vg:9,16,18;--gl:#7fdcc860}
 .w-disp{--vg:10,14,30;--gl:#ffd21f60}
 @media (min-width:761px){.w-hell .logo-h{zoom:1.05}.w-disp .logo-h{zoom:1.05}}
@@ -1982,7 +1982,14 @@ function baHTML(g){
     '<figcaption class="bacap"><b>معاينة تركيب:</b> '+(b.apx?'العربي لقطة حقيقية من داخل اللعبة بعد التعريب، والإنجليزي مركّب عليها بنص <b>تقريبي من معنى العربية</b> لا من ملفات اللعبة، فقد تختلف الصياغة والخط والتفاف الأسطر عمّا في اللعبة. '+(b.note?esc(b.note):''):b.rev?'العربي لقطة حقيقية من داخل اللعبة بعد التعريب، والإنجليزي مركّب عليها بنص اللعبة الأصلي ('+esc(b.ref)+'). الخط والتفاف الأسطر في «قبل» تقريب. '+(b.note?esc(b.note):''):'النص العربي مأخوذ حرفياً من ملف تعريب '+esc(g.ar)+' ('+esc(b.ref)+') ومركّب على اللقطة الأصلية، فقد يختلف الإطار والتفاف الأسطر شيئاً يسيراً عمّا يظهر داخل اللعبة. '+(b.note?esc(b.note):''))+'</figcaption></figure>'}).join('')+'</div>':'')+realH+'</section>';
 }
 function initBA(){
-  document.querySelectorAll('.bacard').forEach(function(c){bindBA(c)});
+  var cs=document.querySelectorAll('.bacard');cs.forEach(function(c){bindBA(c)});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var c=e.target;io.unobserve(c);
+    var t0=0,D=2600,own=false;c.addEventListener('pointerdown',function(){own=true});
+    function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+    (function f(t){if(own)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/D),p=u<.62?90-ease(u/.62)*78:12+ease((u-.62)/.38)*38;c._set(p);if(u<1)requestAnimationFrame(f)})(performance.now());
+  })},{threshold:.4});
+  cs.forEach(function(c){if(!c.closest('.lab'))io.observe(c)});
 }function screen(g,cls){
   var k=g.lg;
   return '<a class="screen '+(cls||'')+' w-'+k+'" data-by="'+byKey(g)+'" href="#'+g.id+'" style="--glow:'+(g.glow||'#000')+'"><div class="slides"><img class="s" alt=""><img class="s" alt=""></div>'+
