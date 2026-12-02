@@ -1441,7 +1441,7 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
    <path d="M11 21h26c-1 10-5 17-13 17S12 31 11 21z" fill="none" stroke="#e8e2d4" stroke-width="1.6" stroke-linejoin="round"/>
    <path d="M7 40q17 7 34 0" fill="none" stroke="#e6d49a" stroke-width="1.6" stroke-linecap="round"/></svg></span>
 </div></nav>
-<nav class="navcap" id="navcap" aria-label="أقسام الصفحة"><i class="ind" aria-hidden="true"></i><a href="#all" data-s="all">المكتبة</a><a href="#vault" data-s="vault">المسرح</a><a href="#lab" data-s="lab">عوالمنا</a><a href="#const" data-s="const">الكوكبة</a><a href="#bento" data-s="bento">السجل</a><a href="#cozy" data-s="cozy">ركن الراحة</a></nav>
+<nav class="navcap" id="navcap" aria-label="أقسام الصفحة"><i class="ind" aria-hidden="true"></i><a href="#all" data-s="all">المكتبة</a><a href="#vault" data-s="vault">المسرح</a><a href="#lab" data-s="lab">عوالمنا</a><!--SHOW_CONST<a href="#const" data-s="const">الكوكبة</a>--><a href="#bento" data-s="bento">السجل</a><a href="#cozy" data-s="cozy">ركن الراحة</a></nav>
 <div id="wglow" aria-hidden="true"></div><div id="app"></div>
 <div class="wrap"><footer class="ft">
   <div class="ft-links" role="navigation" aria-label="روابط المعلومات">
@@ -1576,6 +1576,8 @@ var GAMES=[
 (function(){var on=function(){document.documentElement.classList.add('wdfont')};try{Promise.all([document.fonts.load('300px Jomhuria','ساكن البئر'),document.fonts.load('300px Lalezar','صفر'),document.fonts.load("100px 'Aref Ruqaa'",'كاتانا')]).then(on,on)}catch(e){on()}setTimeout(on,2500)})();
 var app=document.getElementById('app'),lb=document.getElementById('lb'),timer=null,rIdx=0,rCur=null;
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* كوكبة مِداد مخفية مؤقتاً (تجربة أبو حميد): للإرجاع اجعلها true وفك تعليق رابطها في الشريط (SHOW_CONST) */
+var SHOW_CONST=false;
 function img(g,k){return 'img/'+g.id+'-'+k+'.jpg'}
 function heroImg(g){return 'img/'+g.id+'-hero2x.jpg'}
 function cimg(g,k){if(g.id==='celeste'&&k==='shot1')return 'img/celeste-ba-en-2.jpg';if(g.id==='dredge'&&k==='shot2')return 'img/dredge-shot2c.jpg';return (g.id==='sovereign-tower'&&(k==='shot2'||k==='shot3'))?'img/'+g.id+'-'+k+'-crop.jpg':img(g,k)}
@@ -2454,9 +2456,9 @@ function home(){document.body.removeAttribute('data-world');
      return '<a class="latest" href="#'+g.id+'" style="--pbg:url(img/'+g.id+'-poster.jpg)"><img src="img/'+g.id+'-poster.jpg" alt="" loading="lazy"><span><span class="k">آخر تعريب أُضيف</span><span class="lgw">'+logoHTML(g)+'</span><time>'+arD(e.d)+'</time></span></a>'})()+
    '</div><a class="down" href="#all" aria-label="انزل لتشوف التعريبات"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
    '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+vaultHTML()+
-   labHTML()+constHTML()+bentoHTML()+cozyHTML()+
+   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+cozyHTML()+
    '<section class="req2" id="request" style="scroll-margin-top:80px"><div><h3>ما لقيت لعبتك؟</h3><p>اكتب لنا اسم اللعبة اللي تبي تشوفها بالعربي. الطلب بمقابل رمزي يبدأ من 10 دولار ويتحدد حسب حجم اللعبة، وبعد التسليم ينزل التعريب في الموقع مجاناً للجميع واسمك على بطاقته. لا نضمن إمكانية تعريب كل لعبة، ونؤكد لك ذلك قبل الدفع.</p></div><a class="pill" href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" style="text-decoration:none">اطلب تعريب عبر إكس</a></section></div>';
-  initCards();initFilters();initVault();initLab();initConst();initBento();initPoem();initConstNums();initSpy();
+  initCards();initFilters();initVault();initLab();if(SHOW_CONST)initConst();initBento();initPoem();if(SHOW_CONST)initConstNums();initSpy();
 }
 /* كبسولة التنقل: الضغط ينزل للقسم بنعومة، والمؤشر يتبع القسم الظاهر */
 var SECS=['all','vault','lab','const','bento','cozy'],spyOn=false,spyTick=false;
