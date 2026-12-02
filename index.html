@@ -1389,14 +1389,17 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
  .vt-meta{grid-template-columns:1fr 1fr}
 }
 /* آخر تعريب أُضيف: تحت أرقام الهيرو، البوستر على اليمين */
-.latest{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;text-align:right;direction:rtl;margin-top:18px;width:min(560px,92vw);padding:14px;border-radius:20px;text-decoration:none;color:inherit;background:#101015d9;border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s ease,border-color .3s ease}
+.latest{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;align-items:stretch;text-align:right;direction:rtl;margin-top:18px;width:min(560px,92vw);padding:0;border-radius:22px;text-decoration:none;color:inherit;background:#0d0d12;border:1px solid var(--line);transition:transform .3s ease,border-color .3s ease}
+.latest::before{content:"";position:absolute;inset:-20px;z-index:-2;background:var(--pbg) center/cover;filter:blur(26px) saturate(1.2);opacity:.5}
+.latest::after{content:"";position:absolute;inset:0;z-index:-1;background:#0a0a0f66}
 .latest:hover{transform:translateY(-3px);border-color:#e6d49a88}
-.latest img{width:96px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;display:block;box-shadow:0 8px 24px #000a}
-.latest .k{color:var(--gold);font-size:.82rem;font-weight:600}
-.latest h3{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.8rem);margin:2px 0 6px;line-height:1.25}
-.latest p{margin:0 0 6px;color:#dcd9e6;font-size:.88rem;line-height:1.7}
-.latest time{color:#a9a6b8;font-size:.78rem}
-@media (max-width:760px){.latest{grid-template-columns:auto 1fr;gap:12px}.latest img{width:76px}}
+.latest>img{width:240px;aspect-ratio:2/3;object-fit:cover;display:block}
+.latest>span{display:grid;align-content:center;justify-items:center;text-align:center;min-width:0;gap:4px;padding:18px 20px}
+.latest .k{color:var(--gold);font-size:.85rem;font-weight:600}
+.latest .lgw{display:block;width:100%;margin:6px 0 10px}.latest .lg{display:block}
+.latest .lg img{height:auto!important;width:min(300px,100%);margin-inline:auto;display:block;object-fit:contain;filter:drop-shadow(0 4px 14px #000a)}
+.latest time{color:#b9b6c8;font-size:.8rem}
+@media (max-width:760px){.latest>img{width:150px}.latest>span{padding:12px 14px}}
 /* ادخل المدار: كتابة بسيطة بلا شريحة */
 .etext{display:block!important;padding:.2em .6em!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;clip-path:none!important;box-shadow:none!important;border:0!important;animation:none!important;text-shadow:0 1px 3px #000,0 0 14px #000c!important}
 .etext::before,.etext::after,.etext .et::before,.etext .et::after{display:none!important}
@@ -2490,7 +2493,7 @@ function home(){document.body.removeAttribute('data-world');
    '<div class="cta"><a class="pill" href="#all">تصفّح التعريبات</a><span class="tea">'+cup+'صبّ لك شاهي، واختر تعريبك</span></div>'+
    '<div class="stats"><div class="stat"><strong>'+GAMES.filter(function(g){return !g.guest}).length+'</strong><span>لعبة معرّبة</span></div><div class="stat"><strong style="direction:ltr">'+last+'</strong><span>آخر تحديث</span></div></div>'+
    (function(){var e=LOG.slice().sort(function(a,b){return a.d<b.d?1:-1}).filter(function(x){return x.t==='إضافة'})[0];if(!e)return '';var g=gById(e.id);if(!g)return '';
-     return '<a class="latest" href="#'+g.id+'"><img src="img/'+g.id+'-poster.jpg" alt="" loading="lazy"><span><span class="k">آخر تعريب أُضيف</span><h3>'+esc(g.ar)+'</h3><p>'+esc(e.n)+'</p><time>'+arD(e.d)+'</time></span></a>'})()+
+     return '<a class="latest" href="#'+g.id+'" style="--pbg:url(img/'+g.id+'-poster.jpg)"><img src="img/'+g.id+'-poster.jpg" alt="" loading="lazy"><span><span class="k">آخر تعريب أُضيف</span><span class="lgw">'+logoHTML(g)+'</span><time>'+arD(e.d)+'</time></span></a>'})()+
    '</div><a class="down" href="#all" aria-label="انزل لتشوف التعريبات"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
    '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+vaultHTML()+guestsHTML()+
    labHTML()+constHTML()+bentoHTML()+cozyHTML()+
