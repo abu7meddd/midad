@@ -1388,6 +1388,26 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
  .vt-parts{grid-template-columns:1fr}
  .vt-meta{grid-template-columns:1fr 1fr}
 }
+/* صفحة الرجوع لنسخة التعريب */
+.rbbtn{background:transparent;color:var(--gold);border:1px solid #e6d49a88}.rbbtn:hover{background:#e6d49a14}
+.rb-h{font-size:clamp(1.3rem,2.6vw,1.8rem);margin:14px 0 8px}
+.rbp{display:grid;gap:22px;padding-block:96px 60px;max-width:1080px}
+.rbh{display:grid;gap:10px;justify-items:start}.rbh .lg img{height:auto;width:min(240px,70vw)}
+.rbg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:start}
+.rba{position:sticky;top:84px;display:grid;gap:16px}
+.rbpost{width:100%;border-radius:16px;display:block;box-shadow:0 18px 50px -20px #000}
+.rbdata{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px}.rbdata h3{margin:0 0 8px;font-size:1rem;color:var(--gold)}
+.rbdata dl{margin:0;display:grid;gap:2px}.rbdata dt{font-size:.78rem;color:#a9a6b8;margin-top:8px}.rbdata dd{margin:0;font-weight:600;word-break:break-all;text-align:right}
+.rbm{display:grid;gap:26px;min-width:0;background:#0b0b10e6;border:1px solid var(--line);border-radius:20px;padding:26px 28px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.rbs h2{font-size:1.25rem;margin:0 0 10px}.rbs p,.rbs li{line-height:1.95;color:#e2dfea}.rbs ol,.rbs ul{padding-inline-start:22px}
+.rbs h3{font-size:1.05rem;margin:22px 0 4px}.rbq h3{color:#f4ecd8}
+.rbs+.rbs{padding-top:22px;border-top:1px solid var(--line)}
+.rbfig{margin:14px 0 4px}.rbfig img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}.rbfig figcaption{margin-top:8px;font-size:.85rem;color:#a9a6b8;text-align:center}
+.rb-w{margin:6px 0 0;padding:8px 12px;border-inline-start:3px solid #e6d49a88;background:#e6d49a0d;border-radius:6px;font-size:.9rem;color:#d8d2c4}
+.rb-n{color:#a9a6b8;font-size:.9rem}.rb-adv{margin-top:10px}.rb-adv summary{cursor:pointer;color:var(--gold);font-weight:600}
+.cb{position:relative;margin:8px 0}.cb pre{margin:0;padding:12px 14px;padding-right:64px;background:#08080c;border:1px solid var(--line);border-radius:10px;overflow-x:auto;font:500 .82rem/1.7 Consolas,"Cascadia Mono",monospace;color:#e9e2d0;white-space:pre-wrap;word-break:break-all;text-align:left}
+.cbcp{position:absolute;top:8px;right:8px;font:inherit;font-size:.75rem;background:#e6d49a1a;border:1px solid #e6d49a66;color:var(--gold);border-radius:8px;padding:3px 10px;cursor:pointer}
+@media (max-width:860px){.rbg{grid-template-columns:1fr}.rba{position:static;order:-1;grid-template-columns:140px 1fr;align-items:start}.rbpost{width:140px}}
 /* شارة جديد/محدّث على بطاقات المكتبة */
 .nbadge{position:absolute;top:16px;right:16px;z-index:5;font-size:.8rem;font-weight:700;padding:5px 14px;border-radius:999px;letter-spacing:.02em;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .nbadge.nw{background:#e6d49a;color:#14110a;box-shadow:0 4px 16px #0008}
@@ -2546,12 +2566,71 @@ function detail(g){document.body.dataset.world=g.lg;
   app.innerHTML=
    '<section class="dhero bleed"><img class="bg" src="'+heroImg(g)+'" alt="" onerror="this.src=\''+img(g,'shot1')+'\'"><div class="in">'+
    '<a class="back" href="#">&rarr; كل تحفنا</a><h1 class="logo-h">'+logoHTML(g)+'</h1>'+(g.lg==='pbz'?'':'<div class="en">'+esc(g.en)+'</div>')+'<p>'+esc(g.blurb)+'</p>'+tagsOf(g)+
-   '<div class="dl" style="margin-top:18px">'+btn+'<small>'+esc(g.kind)+' · '+esc(g.size)+'</small>'+smHTML+'</div></div></section>'+
+   '<div class="dl" style="margin-top:18px">'+btn+(RB[g.id]?'<a class="pill rbbtn" href="#rb-'+g.id+'">ما اشتغلت اللعبة بعد التحديث؟</a>':'')+'<small>'+esc(g.kind)+' · '+esc(g.size)+'</small>'+smHTML+'</div></div></section>'+
    '<div class="wrap"><section class="ba steam"><h2>من ستيم</h2><p class="bsub">الصور الرسمية للعبة كما تظهر في صفحتها على ستيم. اضغط للتكبير.</p><div class="shots'+(g.bigshots?' big':'')+'">'+shots+'</div></section>'+baHTML(g)+realHTML(g)+modHTML(g)+'<div class="panels">'+
    '<section class="panel"><h2>بيانات التعريب</h2><dl><dt>العمل</dt><dd>'+esc(g.by)+'</dd><dt>المطوّر</dt><dd style="direction:ltr;text-align:right">'+esc(g.dev)+'</dd><dt>المحرك</dt><dd>'+esc(g.engine)+'</dd><dt>الصيغة</dt><dd>'+esc(g.kind)+'</dd><dt>الحجم</dt><dd>'+esc(g.size)+'</dd><dt>آخر تحديث</dt><dd style="direction:ltr;text-align:right">'+esc(g.date)+'</dd></dl></section>'+
    '<section class="panel"><h2>ما يشمله</h2><ul>'+g.feats.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></section>'+
    '<section class="panel"><h2>طريقة التثبيت</h2><ol>'+g.how.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol></section></div></div>';
   initBA();app.querySelectorAll('.shots button').forEach(function(b){b.onclick=function(){lb.innerHTML='<button>إغلاق</button><img src="'+b.dataset.src+'" alt="">';lb.hidden=false}});
+}
+/* ===== صفحة «اللعبة ما اشتغلت؟»: الرجوع لنسخة اللعبة التي عُرّبت عليها (أرقام من appmanifest المحلي وقت التعريب) ===== */
+var RB={
+ 'sovereign-tower':{app:'4113940',build:'26789456',dir:'Sovereign Tower',seen:'2026-11-19',depots:[{id:'4113941',m:'7341310508624853342'}]},
+ 'manor-lords':{app:'1363080',build:'26185246',dir:'Manor Lords',seen:'2026-11-28',depots:[{id:'1363081',m:'8288717246775224817'}]},
+ 'town-to-city':{app:'3115220',build:'26327602',dir:'Town To City',seen:'2026-11-11',depots:[{id:'3115221',m:'3621913164582504659'}]},
+ 'probably-stolen':{app:'4348910',build:'26525552',dir:'Probably Stolen',seen:'2026-11-28',depots:[{id:'4348911',m:'7345874240764404166'}]},
+ 'potion-craft':{app:'1210320',build:'18969694',dir:'Potion Craft',seen:'2026-11-11',depots:[{id:'1210321',m:'7634710488886089021'}]},
+ 'dredge':{app:'1562430',build:'20206241',dir:'DREDGE',seen:'2026-11-11',depots:[{id:'1562431',m:'6824303945564843279'}]},
+ 'celeste':{app:'504230',build:'17282758',dir:'Celeste',seen:'2026-11-11',depots:[{id:'504231',m:'708531128774243067'}]},
+ 'silver-pines':{app:'2333000',build:'26489514',dir:'Silver Pines',seen:'2026-11-14',depots:[{id:'2333001',m:'7642143874526224503'}]},
+ 'inscryption':{app:'1092790',build:'8988081',dir:'Inscryption',seen:'2026-11-11',depots:[{id:'1092791',m:'7643223640022802336'}]},
+ 'blasphemous':{app:'774361',build:'20206233',dir:'Blasphemous',seen:'2026-11-15',depots:[{id:'774362',m:'4978333590109687115'},{id:'1143854',m:'7538235104894025746'}]},
+ 'blasphemous-2':{app:'2114740',build:'24570454',dir:'Blasphemous 2',seen:'2026-11-17',depots:[{id:'2114741',m:'3607367436135451382'},{id:'2114742',m:'3631315998253881066'}]},
+ 'stardew-valley':{app:'413150',build:'16826371',dir:'Stardew Valley',seen:'2026-11-16',depots:[{id:'413151',m:'4278718763097142923'}]},
+ 'slime-rancher-2':{app:'1657630',build:'24131940',dir:'Slime Rancher 2',seen:'2026-11-14',depots:[{id:'1657631',m:'3179444780079642991'}]},
+ 'hollow-knight':{app:'367520',build:'22529139',dir:'Hollow Knight',seen:'2026-11-25',depots:[{id:'367521',m:'257781644874438846'}]},
+ 'katana-zero':{app:'460950',build:'3889288',dir:'Katana ZERO',seen:'2026-11-30',depots:[{id:'460951',m:'7302141199497370222'}]},
+ 'well-dweller':{app:'3699590',build:'25633433',dir:'Well Dweller',seen:'2026-11-30',depots:[{id:'3699591',m:'5024490450889627140'}]},
+ 'ori-blind-forest':{app:'387290',build:'1096284',dir:'Ori DE',seen:'2026-11-28',depots:[{id:'387291',m:'8629676443251475535'}]},
+ 'ori-will-of-the-wisps':{app:'1057090',build:'5845748',dir:'Ori and the Will of the Wisps',seen:'2026-11-28',depots:[{id:'1057091',m:'1069298212161557632'}]},
+ 'hell-is-us':{app:'1620730',build:'25806563',dir:'Hell Is Us',seen:'2026-11-30',depots:[{id:'1620731',m:'7266540944299021407'}]},
+ 'dispatch':{app:'2592160',build:'25637711',dir:'Dispatch',seen:'2026-11-30',depots:[{id:'2592161',m:'8361180606778870943'}]}
+};
+function cbHTML(code){return '<div class="cb"><pre dir="ltr">'+esc(code)+'</pre><button type="button" class="cbcp" data-cp>نسخ</button></div>'}
+function rbPage(g,r){
+  document.body.dataset.world=g.lg;stopTimer();
+  var X='<a href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" style="color:var(--gold)" dir="ltr">@abu7meddd</a>';
+  var cmds=r.depots.map(function(d){return 'download_depot '+r.app+' '+d.id+' '+d.m}).join('\n');
+  var first=r.depots[0];
+  var copy=r.depots.map(function(d){return 'robocopy "$st\\content\\app_'+r.app+'\\depot_'+d.id+'" "$st\\common\\'+r.dir+'" /E /IS /IT'}).join('\n');
+  var copyScript='$st = "${env:ProgramFiles(x86)}\\Steam\\steamapps"\n'+copy;
+  var lockScript='$f = "${env:ProgramFiles(x86)}\\Steam\\steamapps\\appmanifest_'+r.app+'.acf"\nCopy-Item $f "$f.bak" -Force\nSet-ItemProperty $f -Name IsReadOnly -Value $false\n$t = [IO.File]::ReadAllText($f)\n$t = [regex]::Replace($t, \'"AutoUpdateBehavior"(\\s+)"\\d"\', \'"AutoUpdateBehavior"$1"1"\')\n[IO.File]::WriteAllText($f, $t, (New-Object Text.UTF8Encoding $false))\nSet-ItemProperty $f -Name IsReadOnly -Value $true';
+  function fig(k,cap){return '<figure class="rbfig"><img src="img/'+g.id+'-rb-'+k+'.jpg" alt="'+cap+'" loading="lazy" onerror="this.parentNode.remove()"><figcaption>'+cap+'</figcaption></figure>'}
+  var isExe=!!(g.dl&&/[.]exe([?#]|$)/i.test(g.dl));
+  function sec(t,b){return '<section class="rbs"><h2>'+t+'</h2>'+b+'</section>'}
+  function why(t){return '<p class="rb-w"><b>وش يسوي:</b> '+t+'</p>'}
+  var data='<div class="rbdata"><h3>بيانات نسخة التعريب</h3><dl><dt>اللعبة</dt><dd>'+esc(g.en)+'</dd><dt>رقم اللعبة (AppID)</dt><dd dir="ltr">'+r.app+'</dd><dt>رقم النسخة (Build)</dt><dd dir="ltr">'+r.build+'</dd>'+r.depots.map(function(d,i){return '<dt>رقم الـDepot'+(r.depots.length>1?' '+(i+1):'')+'</dt><dd dir="ltr">'+d.id+'</dd><dt>رقم الـManifest</dt><dd dir="ltr">'+d.m+'</dd>'}).join('')+'<dt>سُجّلت في</dt><dd dir="ltr">'+r.seen+'</dd></dl><p class="rb-n">قرأنا هذه الأرقام من ملف ستيم على جهازنا وقت تعريب اللعبة، فهي النسخة التي اشتغل عليها التعريب بالضبط.</p></div>';
+  var main=
+   sec('اقرأ هذا أولاً','<p>تعريباتنا عمل هواة نصنعه في وقت فراغنا ومجاناً، ولا نقدر نلاحق كل تحديث تنزله الشركات لألعابها. لذلك هذه الخطوات <b>حل بديل واختياري</b> لمن يحتاج يلعب بالتعريب الآن.</p><p><b>ما تحب الخطوات، أو متشوق تلعب الآن؟</b> منشن حسابي على إكس '+X+' واكتب اسم اللعبة، وأحدّث التعريب متى ما قدرت.</p><p class="rb-n">وبخصوص الأمان: ما نطلب منك تشغيل أي برنامج منا. الأوامر كلها تذهب إلى ستيم نفسه أو تنسخ ملفات على جهازك، وتحت كل أمر شرح بسيط لما يفعله. ولا نضمن أن طريقة الكونسول تستمر للأبد، فستيم قد يغيّرها.</p>')+
+   sec('وش السالفة؟','<p>التعريب يعدّل ملفات داخل اللعبة. لما تنزل الشركة تحديثاً، ستيم يستبدل هذه الملفات بنسخته الجديدة، والتعريب كُتب على النسخة القديمة بالذات. هذا لا يعني أنك أخطأت في شيء، ولا أن اللعبة تعطلت للأبد.</p><p>وش ممكن يصير بعد التحديث؟</p><ul><li>قد ترفض اللعبة تشتغل، أو تقفل عند الفتح.</li><li>قد يرجع النص إنجليزياً، أو تظهر أسطر جديدة بدون ترجمة.</li><li>وقد تتخربط الحروف العربية، إذا غيّرت الشركة طريقة عرض النص التي اعتمد عليها التعريب.</li><li>وأحياناً تشتغل اللعبة بمشاكل خفيفة فقط.</li></ul><p><b>الحل:</b> نرجّع اللعبة للنسخة اللي عُرّبت عليها، ثم نركّب التعريب. ستيم نفسه يسمح بتحميل نسخة قديمة من لعبة تملكها.</p>')+
+   sec('قبل ما تبدأ','<ul><li>يلزم أن تكون <b>مالك اللعبة</b> على حسابك في ستيم.</li><li>التحميل هو نسخة كاملة من اللعبة نفسها (بنفس حجمها اللي حمّلتها أول مرة)، فتأكد من وجود مساحة فاضية تكفيها.</li><li>أغلق اللعبة تماماً.</li><li>هذه الطريقة غير رسمية من ستيم وقد لا تنجح مع كل لعبة. وإن قدّمت الشركة نسخة قديمة رسمياً، فالأفضل خيار ستيم نفسه (خصائص اللعبة ثم «Game Versions &amp; Betas»).</li></ul>')+
+   sec('الخطوة 1: افتح الكونسول (سطر أوامر ستيم)','<ol><li>اضغط زري <b dir="ltr">Win + R</b> معاً.</li><li>الصق هذا السطر واضغط Enter:'+cbHTML('steam://open/console')+why('يفتح نافذة سطر الأوامر داخل ستيم فقط. لا يحمّل شيئاً ولا يغيّر شيئاً.')+'</li><li>يفتح ستيم ويظهر لك تبويب «Console». هنا نكتب الأوامر.</li></ol>'+fig('console','تبويب Console في ستيم، وفي الأسفل خانة كتابة الأوامر. هنا تلصق أمر الخطوة 2.'))+
+   sec('الخطوة 2: حمّل النسخة القديمة','<ol><li>انسخ '+(r.depots.length>1?'الأوامر':'الأمر')+' والصقه في الكونسول، ثم Enter:'+cbHTML(cmds)+why('يطلب من ستيم نفسه تنزيل ملفات النسخة القديمة من سيرفراته. قد تظهر رسائل خطأ كثيرة أثناء التحميل، تجاهلها وانتظر الرسالة الأخيرة. التحميل يكون عادةً على القرص اللي فيه ستيم.')+'</li><li>انتظر حتى تظهر رسالة نجاح فيها «Depot download complete». لا تغلق ستيم أثناء التحميل، وقد يبدو أنه ما يتحرك فصبراً.</li><li>الملفات تُحمّل في المجلد التالي، وهي <b>ما</b> تبدّل اللعبة بعد:'+cbHTML('...\\Steam\\steamapps\\content\\app_'+r.app+'\\depot_'+first.id)+'</li></ol><p class="rb-n">إذا قال الكونسول إن الملف غير متاح (Manifest not available) فهذه النسخة اختفت من سيرفرات ستيم، وللأسف ما نقدر نرجعها. تواصل معنا ونحدّث التعريب.</p>')+
+   sec('الخطوة 3: انسخ الملفات القديمة فوق اللعبة','<ol><li>اضغط زر Windows واكتب <b>PowerShell</b> وافتحه.</li><li>الصق هذا ثم Enter:'+cbHTML(copyScript)+why('ينسخ ملفات النسخة القديمة اللي حمّلتها فوق ملفات اللعبة ويستبدلها. لا يحذف شيئاً غير الملفات المستبدلة، ولا يتصل بالإنترنت.')+'</li><li>إذا ستيم عندك في مكان غير المعتاد (قرص آخر مثلاً)، غيّر المسار في أول سطر ليطابق مكان ستيم عندك.</li><li><b>لا تشغّل اللعبة بعد!</b> أكمل الخطوة التالية أولاً.</li></ol>')+
+   sec('الخطوة 4: امنع ستيم من تحديث اللعبة','<p>إذا تركت ستيم على وضعه، سيحاول يحدّث اللعبة من جديد ويضيع تعبك.</p><ol><li>في مكتبة ستيم: كليك يمين على اللعبة ثم «الخصائص» (Properties).</li><li>اختر «التحديثات» (Updates).</li><li>في «التحديثات التلقائية» (Automatic Updates) اختر <b>«انتظر حتى أشغّل اللعبة»</b> (Wait until I launch the game). إذا كتب عندك أصلاً «Use global setting: Wait until I launch the game» فهي مضبوطة وما تحتاج تغيير شيء.</li><li>بعدها شغّل اللعبة من ملف <span dir="ltr">.exe</span> الخاص بها مباشرة في مجلدها، أو شغّل ستيم بوضع «غير متصل» (Offline Mode). وانتبه لا تضغط زر «تحديث» الأزرق بالغلط بدل «تشغيل».</li></ol>'+fig('updates','نافذة خصائص اللعبة ثم «التحديثات»: القائمة المنسدلة فيها خيارات التحديث. الأسماء قد تختلف قليلاً بحسب نسخة ستيم عندك.')+'<details class="rb-adv"><summary>خيار متقدم (اختياري): قفل ملف اللعبة عند ستيم بسكربت</summary><p>للي الخيار السابق ما كفاه. <b>أغلق ستيم تماماً</b> (ستيم ثم «Exit») ثم الصق في PowerShell:</p>'+cbHTML(lockScript)+why('يحفظ نسخة احتياطية من ملف اللعبة عند ستيم (<span dir="ltr">.bak</span>)، ويجعل ستيم يحدّث اللعبة عند تشغيلها فقط، ويقفل الملف حتى لا يتغير. <b>لا نضمن</b> نجاحه مع كل لعبة، وقد يعرض ستيم «تحديث مطلوب». للتراجع احذف الملف وأعد نسخة <span dir="ltr">.bak</span> مكانه. <b>لا تضغط «التحقق من سلامة الملفات»</b> لأنه يرجّع التحديث.')+'</details>')+
+   sec('الخطوة 5: ركّب التعريب من جديد','<p>الخطوة 3 أرجعت ملفات اللعبة الأصلية، فاختفى التعريب. حمّل التعريب من <a href="#'+g.id+'" style="color:var(--gold)">صفحة اللعبة</a> '+(isExe?'وشغّل المثبّت':'واتبع «طريقة التثبيت» المكتوبة هناك')+'، ثم شغّل اللعبة. وبهذا ترجع اللعبة بالتعريب على النسخة المتوافقة.</p>')+
+   '<section class="rbs rbq"><h2>أسئلة شائعة</h2>'+
+   '<h3>ليش ما تحدّثون التعريب مع كل تحديث؟</h3><p>لأن العمل هواية في وقت الفراغ. اللعبة الواحدة قد تتحدث عشرات المرات، ولو لحقنا كل تحديث ما بقي وقت لتعريب ألعاب جديدة. فنثبّت رقم النسخة ونوفّر طريقة الرجوع، ونحدّث التعريب لما نقدر. ولو تبي تحديثاً بسرعة، منشن '+X+'.</p>'+
+   '<h3>كيف أعرف أن التحديث خرّب التعريب؟</h3><p>إذا رجع النص إنجليزياً، أو ظهرت الحروف مقطّعة أو معكوسة، أو قفلت اللعبة عند الفتح بعد ما كانت تشتغل.</p>'+
+   '<h3>كيف أحذف التعريب وأرجع لنسخة نظيفة؟</h3><p>'+(isExe?'الأسهل: شغّل مثبّت التعريب واختر «إزالة». وإن تبي نسخة نظيفة بالكامل:':'لو عندك طريقة إزالة مكتوبة في صفحة اللعبة فاتبعها. وإن تبي نسخة نظيفة بالكامل:')+' ألغِ تثبيت اللعبة من ستيم، ثم احذف مجلد اللعبة من <span dir="ltr">steamapps\\common</span> ليطمئن بالك، وأعد تثبيتها من ستيم (وستنزل آخر نسخة).</p>'+
+   '<h3>هل «التحقق من سلامة الملفات» يرجّع النسخة القديمة؟</h3><p>لا، العكس. ستيم يحدّث اللعبة لآخر نسخة، ويضيع الرجوع الذي سويته. استخدمه فقط إذا تبي ترجع لآخر نسخة.</p>'+
+   '<h3>هل هذا آمن؟</h3><p>الأوامر في الصفحة تتجه لستيم نفسه أو تنسخ ملفات على جهازك. لا نطلب منك كلمة سر ولا تشغيل برنامج منا، ولا نوزّع ملفات اللعبة.</p>'+
+   '<h3>ما نفع؟</h3><p>منشن حسابي على إكس '+X+' واذكر اسم اللعبة والرسالة اللي ظهرت لك.</p></section>';
+  app.innerHTML='<div class="wrap rbp"><header class="rbh"><a class="back" href="#'+g.id+'">&rarr; رجوع لصفحة '+esc(g.ar)+'</a><h1 class="logo-h">'+logoHTML(g)+'</h1><h2 class="rb-h">اللعبة ما اشتغلت أو التحديث خرّب التعريب؟</h2><p>لا تقلق، هذا يصير مع أي تعريب لما تتحدث اللعبة، وله حل. هذه الصفحة تشرح كل شيء من الصفر، وكأنك ما تعرف شيئاً في التقنية.</p></header>'+
+   '<div class="rbg"><div class="rbm">'+main+'</div><aside class="rba"><img class="rbpost" src="img/'+g.id+'-poster.jpg" alt="'+esc(g.en)+'">'+data+'</aside></div></div>';
+  app.querySelectorAll('[data-cp]').forEach(function(b){b.onclick=function(){var t=b.previousElementSibling.textContent;function ok(){b.textContent='تم النسخ';setTimeout(function(){b.textContent='نسخ'},1800)}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){b.textContent='حدّد وانسخ'});else{var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){b.textContent='حدّد وانسخ'}a.remove()}}});
+  window.scrollTo(0,0);
 }
 var INFO={
  about:{t:'عن مِداد',b:'<p><b>مِداد</b> موقع عربي يجمع تعريبات ألعاب الفيديو، يكتبها <b>أبو حميد</b> مع أصدقائه بحبر عربي. التعريبات كلها مجانية للتحميل، وهي عمل جماهيري غير رسمي.</p><p>لكل لعبة صفحة خاصة فيها لقطات منها، ومقارنة «قبل وبعد» بنصوص اللعبة نفسها، وما يشمله التعريب، وطريقة التثبيت خطوة بخطوة، ورابط التحميل.</p><p>في «آخر تحديثاتنا» تجد سجلاً بكل لعبة تُضاف وكل تعريب يتحدّث. وإن لم تجد لعبتك فاكتب لنا اسمها وننظر في الأمر.</p><p>الموقع لا يوزّع الألعاب نفسها، وكل تعريب يحتاج نسختك الأصلية منها. وإن كانت الترجمة لصديق فاسمه مذكور عند اللعبة. للتواصل: <a href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">حسابي في إكس</a>.</p>'},
@@ -2570,6 +2649,8 @@ lb.onclick=function(){lb.hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
 var HOMESECS=['all','request','vault','mods','lab','const','bento','cozy','nums'];
 function route(){var id=location.hash.replace('#',''),wg0=document.getElementById('wglow');if(wg0&&id&&HOMESECS.indexOf(id)<0){wg0.style.setProperty('--wc','#00000000');gcol=''}
+  var rbm=/^rb-(.+)$/.exec(id),rg=rbm&&GAMES.filter(function(x){return x.id===rbm[1]})[0];
+  if(rg&&RB[rg.id]){rbPage(rg,RB[rg.id]);document.title='رجوع لنسخة التعريب: '+rg.ar+' | مِداد';return}
   var g=GAMES.filter(function(x){return x.id===id})[0];
   if(g){detail(g);document.title=g.ar+' | مِداد';window.scrollTo(0,0);spy()}
   else{home();document.title='مِداد';if(HOMESECS.indexOf(id)>=0){var el=document.getElementById(id);if(el)el.scrollIntoView()}else window.scrollTo(0,0)}
