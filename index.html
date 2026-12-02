@@ -2458,7 +2458,7 @@ function home(){document.body.removeAttribute('data-world');
    '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+vaultHTML()+
    labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+cozyHTML()+
    '<section class="req2" id="request" style="scroll-margin-top:80px"><div><h3>ما لقيت لعبتك؟</h3><p>اكتب لنا اسم اللعبة اللي تبي تشوفها بالعربي. الطلب بمقابل رمزي يبدأ من 10 دولار ويتحدد حسب حجم اللعبة، وبعد التسليم ينزل التعريب في الموقع مجاناً للجميع واسمك على بطاقته. لا نضمن إمكانية تعريب كل لعبة، ونؤكد لك ذلك قبل الدفع.</p></div><a class="pill" href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" style="text-decoration:none">اطلب تعريب عبر إكس</a></section></div>';
-  initCards();initFilters();initVault();initLab();if(SHOW_CONST)initConst();initBento();initPoem();if(SHOW_CONST)initConstNums();initSpy();
+  initCards();initFilters();initVault();initLab();if(SHOW_CONST)initConst();initBento();initPoem();initConstNums();initSpy();
 }
 /* كبسولة التنقل: الضغط ينزل للقسم بنعومة، والمؤشر يتبع القسم الظاهر */
 var SECS=['all','vault','lab','const','bento','cozy'],spyOn=false,spyTick=false;
