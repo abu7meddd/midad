@@ -1388,6 +1388,10 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
  .vt-parts{grid-template-columns:1fr}
  .vt-meta{grid-template-columns:1fr 1fr}
 }
+/* شارة جديد/محدّث على بطاقات المكتبة */
+.nbadge{position:absolute;top:16px;right:16px;z-index:5;font-size:.8rem;font-weight:700;padding:5px 14px;border-radius:999px;letter-spacing:.02em;pointer-events:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.nbadge.nw{background:#e6d49a;color:#14110a;box-shadow:0 4px 16px #0008}
+.nbadge.up{background:#0b0b10cc;color:var(--gold);border:1px solid #e6d49a88}
 /* آخر تعريب أُضيف: تحت أرقام الهيرو، البوستر على اليمين */
 .latest{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0;align-items:stretch;text-align:right;direction:rtl;margin-top:18px;width:min(560px,92vw);padding:0;border-radius:22px;text-decoration:none;color:inherit;background:#0d0d12;border:1px solid var(--line);transition:transform .3s ease,border-color .3s ease}
 .latest::before{content:"";position:absolute;inset:-20px;z-index:-2;background:var(--pbg) center/cover;filter:blur(26px) saturate(1.2);opacity:.5}
@@ -1409,7 +1413,7 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 
 <nav class="top"><div class="in">
-  <a class="logo" href="#" aria-label="مِداد"><b>مِداد</b><span>تعريبات أبو حميد</span></a>
+  <a class="logo" href="#" aria-label="مِداد"><b>مِداد</b></a>
   <span class="nav-tea" aria-hidden="true"><svg viewBox="0 0 48 48"><defs><clipPath id="tcl"><path d="M11 21h26c-1 10-5 17-13 17S12 31 11 21z"/></clipPath></defs>
    <path class="sm" d="M19 15c-3-3 3-5 0-9"/><path class="sm" d="M25 15c-3-3 3-5 0-9" style="animation-delay:-.9s"/><path class="sm" d="M31 15c-3-3 3-5 0-9" style="animation-delay:-1.8s"/>
    <path d="M11 21h26c-1 10-5 17-13 17S12 31 11 21z" fill="#c8741f33"/>
@@ -2005,9 +2009,15 @@ function initBA(){
     (function f(t){if(own)return;if(!t0)t0=t;var u=Math.min(1,(t-t0)/D),p=u<.62?90-ease(u/.62)*78:12+ease((u-.62)/.38)*38;c._set(p);if(u<1)requestAnimationFrame(f)})(performance.now());
   })},{threshold:.4});
   cs.forEach(function(c){if(!c.closest('.lab'))io.observe(c)});
-}function screen(g,cls){
+}/* الحداثة: آخر تاريخ للعبة في LOG (إضافة أو تحديث). «جديد» إن أُضيفت خلال 7 أيام، «محدّث» إن حُدّث تعريبها خلال 7 أيام */
+var NEWDAYS=7;
+function recency(g){var a='',u='',k='';LOG.forEach(function(e,i){if(e.id!==g.id)return;if(e.t==='إضافة'&&e.d>a)a=e.d;if(e.t==='تحديث'&&e.d>u)u=e.d;var kk=e.d+(e.t==='إضافة'?'1':'0')+String(1000+i);if(kk>k)k=kk});return {add:a,upd:u,last:k||g.date||''}}
+function daysAgo(d){return d?Math.floor((Date.now()-new Date(d+'T12:00:00'))/864e5):9999}
+function badgeOf(g){var r=recency(g);if(r.add&&daysAgo(r.add)<=NEWDAYS)return '<span class="nbadge nw">جديد</span>';if(r.upd&&daysAgo(r.upd)<=NEWDAYS)return '<span class="nbadge up">محدّث</span>';return ''}
+function recentIds(n){return GAMES.filter(function(g){return !g.guest}).sort(function(a,b){var x=recency(a).last,y=recency(b).last;return x<y?1:x>y?-1:0}).slice(0,n).map(function(g){return g.id})}
+function screen(g,cls){
   var k=g.lg;
-  return '<a class="screen '+(cls||'')+' w-'+k+'" data-by="'+byKey(g)+'" href="#'+g.id+'" style="--glow:'+(g.glow||'#000')+'"><div class="slides"><img class="s" alt=""><img class="s" alt=""></div>'+
+  return '<a class="screen '+(cls||'')+' w-'+k+'" data-by="'+byKey(g)+'" href="#'+g.id+'" style="--glow:'+(g.glow||'#000')+'">'+badgeOf(g)+'<div class="slides"><img class="s" alt=""><img class="s" alt=""></div>'+
    
    '<div class="info"><h3 class="logo-h">'+logoHTML(g)+'</h3>'+(k==='pbz'?'':'<span class="en">'+esc(g.en)+'</span>')+'<div class="pn"><p class="blurb">'+esc(g.blurb)+'</p></div>'+
    '<div class="act"><div class="bd"><div class="meta"><span>'+esc(g.size)+'</span><span>'+esc(g.kind)+'</span><span style="direction:ltr">'+esc(g.date)+'</span></div>'+tagsOf(g)+'</div><span class="wbtn">'+(g.dl?'افتح الصفحة وحمّل':'افتح الصفحة')+'</span></div></div></a>';
@@ -2016,10 +2026,10 @@ function initBA(){
 function screensHTML(){return GAMES.filter(function(g){return !g.guest}).map(function(g){return screen(g,'big')}).join('')}
 /* المعرّب: ah أبو حميد، an أبو النوفي، guest ترجمة غيرنا (تعديل خط) */
 function byKey(g){return g.guest?'guest':g.by==='أبو حميد'?'ah':g.by==='أبو النوفي'?'an':'other'}
-var FILTERS=[['all','الكل'],['ah','أبو حميد'],['an','أبو النوفي']];
+var FILTERS=[['all','الكل'],['new','وصل حديثاً']],NEWN=6;
 function filtersHTML(){
   return '<div class="fbar"><div class="fpills" role="group" aria-label="فلترة التعريبات">'+FILTERS.map(function(f,i){
-    var n=f[0]==='all'?GAMES.length:GAMES.filter(function(g){return byKey(g)===f[0]}).length;
+    var n=f[0]==='all'?GAMES.length:f[0]==='new'?NEWN:GAMES.filter(function(g){return byKey(g)===f[0]}).length;
     return n||f[0]==='all'?'<button type="button" class="fpill'+(i?'':' on')+'" data-f="'+f[0]+'" aria-pressed="'+(i?'false':'true')+'">'+f[1]+'<b>'+n.toLocaleString('ar-EG')+'</b></button>':''}).join('')+'</div>'+
    '<div class="fside">'+inkwellHTML()+'<label class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="fq" placeholder="ابحث عن تحفة…" aria-label="ابحث في التعريبات" autocomplete="off"></label></div></div>';
 }
@@ -2054,7 +2064,13 @@ function inkUpdate(q,n){
 }
 function applyLib(instant){
   var cards=[].slice.call(document.querySelectorAll('#all .screen')),q=normAr(LIB.q);
-  var ok=function(c){var g=gameOf(c);return (LIB.f==='all'||c.dataset.by===LIB.f)&&(!q||libHay(g).indexOf(q)>=0)};
+  /* ترتيب البطاقات: «الأحدث» من الأحدث للأقدم، وغيرها بالترتيب الأصلي */
+  if(cards.length){var par=cards[0].parentNode,last=cards[cards.length-1],anchor=last.nextSibling;
+    cards.forEach(function(c,i){if(c._i==null)c._i=i});
+    var RC=LIB.f==='new'?recentIds(NEWN):null,rk=function(c){var g=gameOf(c);return recency(g).last};
+    var sorted=cards.slice().sort(function(a,b){if(LIB.f==='new'){var x=rk(a),y=rk(b);if(x!==y)return x<y?1:-1}return a._i-b._i});
+    sorted.forEach(function(c){par.insertBefore(c,anchor)});cards=sorted;LIB._rc=RC}
+  var ok=function(c){var g=gameOf(c);return (LIB.f==='all'||(LIB.f==='new'?LIB._rc.indexOf(g.id)>=0:c.dataset.by===LIB.f))&&(!q||libHay(g).indexOf(q)>=0)};
   var hits=cards.filter(ok),limited=LIB.f==='all'&&!q&&!LIB.open,k=0;
   cards.forEach(function(c){c.classList.remove('lf')});hits.forEach(function(c,i){if(i%2)c.classList.add('lf')});
   cards.forEach(function(c){var i=hits.indexOf(c),show=i>=0&&(!limited||i<LIB.N);
