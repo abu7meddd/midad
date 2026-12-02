@@ -1400,7 +1400,7 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 /* ادخل المدار: كتابة بسيطة بلا شريحة */
 .etext{display:block!important;padding:.2em .6em!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;clip-path:none!important;box-shadow:none!important;border:0!important;animation:none!important;text-shadow:0 1px 3px #000,0 0 14px #000c!important}
 .etext::before,.etext::after,.etext .et::before,.etext .et::after{display:none!important}
-.etext .et{display:block;font:600 clamp(1.1rem,2.1vw,1.6rem)/1.3 'Aref Ruqaa',var(--body)!important;color:#f4ecd8!important;opacity:1!important}
+.etext .et{display:block;font:700 clamp(1.9rem,4.2vw,3.1rem)/1.3 'Aref Ruqaa',var(--body)!important;color:#fff!important;opacity:1!important;text-shadow:0 2px 4px #000,0 0 18px #000,0 0 36px #000b}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -2349,7 +2349,7 @@ function initInk(){
   INK.sx=INK.sy=-999;INK.mx=INK.my=-99;INK.i=0;INK.img=null;INK.nxt=null;INK.t0=0;INK.cv=cv;
   var off=document.createElement('canvas'),octx=off.getContext('2d',{willReadFrequently:true}),cols=0,rows=0,cw=0,ch=0,W=0,H=0;
   function size(){
-    W=st.clientWidth;H=st.clientHeight;cols=W<700?58:108;cw=W/cols;ch=cw*1.18;rows=Math.max(8,Math.floor(H/ch));ch=H/rows;
+    W=st.clientWidth;H=st.clientHeight;cols=W<700?44:72;cw=W/cols;ch=cw*1.18;rows=Math.max(8,Math.floor(H/ch));ch=H/rows;
     cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);off.width=cols;off.height=rows;
     ctx.font='500 '+(ch*0.92).toFixed(1)+'px Rubik,"Segoe UI",Tahoma,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';
   }
@@ -2369,7 +2369,7 @@ function initInk(){
     var px;try{px=octx.getImageData(0,0,cols,rows).data}catch(e){stopInk();document.getElementById('ink').hidden=true;return}
     ctx.clearRect(0,0,W,H);
     var rev=Math.min(1,p/0.28)*1.25,fade=p>0.86?Math.max(0,(1-p)/0.14):1,n=INKRAMP.length,B=9,bk=[];for(var b=0;b<=B;b++)bk.push([]);
-    var tx=INK.mx,ty=INK.my,R=Math.max(80,W*0.1),R2=R*R,hot=[];
+    var tx=INK.mx,ty=INK.my,R=Math.max(100,W*0.14),R2=R*R,hot=[];
     if(tx<0||INK.sx<0){INK.sx=tx;INK.sy=ty}else{INK.sx+=(tx-INK.sx)*0.4;INK.sy+=(ty-INK.sy)*0.4}
     var N=cols*rows,L=new Float32Array(N),hist=new Uint32Array(64);
     for(var q=0;q<N;q++){var v=(0.299*px[q*4]+0.587*px[q*4+1]+0.114*px[q*4+2])/255;L[q]=v;hist[Math.min(63,v*64|0)]++}
@@ -2385,7 +2385,7 @@ function initInk(){
       if(inR)hot.push(i,x,y,g,d/R2);else bk[Math.min(B,Math.ceil(l*B))].push(x,y,g);
     }
     ctx.globalAlpha=fade;
-    for(var b2=1;b2<=B;b2++){var a=bk[b2];if(!a.length)continue;ctx.fillStyle='rgba(230,212,154,'+(0.1+0.9*b2/B).toFixed(2)+')';
+    for(var b2=1;b2<=B;b2++){var a=bk[b2];if(!a.length)continue;ctx.fillStyle='rgba(230,212,154,'+(0.3+0.7*b2/B).toFixed(2)+')';
       for(var k=0;k<a.length;k+=3)ctx.fillText(INKRAMP[a[k+2]],(a[k]+0.5)*cw,(a[k+1]+0.5)*ch)}
     for(var h=0;h<hot.length;h+=5){var i2=hot[h],m=1-hot[h+4],r=px[i2*4],g2=px[i2*4+1],bl=px[i2*4+2],mx=Math.max(r,g2,bl,1),kk=Math.min(2.6,230/mx);
       ctx.fillStyle='rgba('+(Math.min(255,r*kk)|0)+','+(Math.min(255,g2*kk)|0)+','+(Math.min(255,bl*kk)|0)+','+(0.35+0.65*Math.sqrt(m)).toFixed(2)+')';
@@ -2401,7 +2401,7 @@ function initInk(){
   },{threshold:0.05});INK.obs.observe(st);
 }
 /* «من داخل عوالمنا» صار مختبر «قبل وبعد»: كل أزواج ba من كل الألعاب، بالتناوب بين الألعاب بلا تكرار متتالي */
-var LAB=[],labI=0,labT=null,labRaf=0,labTouch=0,labVis=false,LABDUR=9000;
+var labHold=false,LAB=[],labI=0,labT=null,labRaf=0,labTouch=0,labVis=false,LABDUR=9000;
 function labPairs(){
   var G=GAMES.filter(function(g){return g.ba&&g.ba.length}),p=[],mx=Math.max.apply(null,G.map(function(g){return g.ba.length}).concat([0]));
   for(var k=0;k<mx;k++)G.forEach(function(g){if(g.ba[k])p.push({g:g,b:g.ba[k]})});
@@ -2416,7 +2416,7 @@ function labHTML(){
   var G=[];LAB.forEach(function(x){if(G.indexOf(x.g)<0)G.push(x.g)});
   return '<section class="lab hd" id="lab"><h2 class="sec">من داخل عوالمنا</h2><p class="sub">مختبر «قبل وبعد»: اسحب المقبض، يسار اللعبة بالإنجليزي الأصلي، ويمين نفس الشاشة بتعريبنا.</p>'+
    '<div class="labstage"><div class="bacard" id="labcard" tabindex="0" role="slider" aria-label="مقارنة الإنجليزي بالعربي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><img id="laben" alt="الشاشة بالإنجليزي الأصلي" draggable="false"><img class="ar" id="labar" alt="نفس الشاشة بالتعريب" draggable="false"><span class="chip l">English</span><span class="chip r">عربي</span><i class="h"></i></div>'+
-   '<div class="labbar"><a class="labname" id="labname" href="#"></a><div class="labnav"><button type="button" class="rbtn" id="labprev" aria-label="السابق">'+CHEV_R+'</button><span id="labcount"></span><button type="button" class="rbtn" id="labnext" aria-label="التالي">'+CHEV_L+'</button></div></div>'+
+   '<div class="labbar"><a class="labname" id="labname" href="#"></a></div>'+
    '<div class="rprog"><i id="labprog"></i></div></div>'+
    '<p class="bacap" id="labcap"></p></section>';
 }
@@ -2444,7 +2444,6 @@ function labGo(i,user){
   function done(){if(++n<2)return;
     document.getElementById('laben').src=it.b.en;document.getElementById('labar').src=it.b.ar;c.classList.remove('fade');
     var nm=document.getElementById('labname');nm.href='#'+it.g.id;nm.innerHTML='<b>'+esc(it.g.ar)+'</b><small>افتح صفحتها</small>';
-    document.getElementById('labcount').textContent=(labI+1).toLocaleString('ar-EG')+' / '+LAB.length.toLocaleString('ar-EG');
     document.getElementById('labcap').innerHTML='<b>معاينة تركيب:</b> النص العربي مأخوذ حرفياً من ملف تعريب '+esc(it.g.ar)+' ومركّب على اللقطة الأصلية، فقد يختلف الإطار شيئاً يسيراً عمّا داخل اللعبة. المصدر والتفاصيل في صفحة اللعبة.';
     document.querySelectorAll('.labtabs button').forEach(function(x){x.classList.toggle('on',x.dataset.id===it.g.id)});
     if(Date.now()-labTouch>1200)labSweep(c);else{cancelAnimationFrame(labRaf);c._set(50)}
@@ -2456,15 +2455,15 @@ function labGo(i,user){
 function labArm(){
   clearTimeout(labT);var bar=document.getElementById('labprog');if(!bar)return;
   bar.className='';void bar.offsetWidth;
-  if(!labVis)return;
-  var wait=Math.max(LABDUR,15000-(Date.now()-labTouch));bar.style.setProperty('--dur',wait+'ms');bar.className='go';
+  if(!labVis||labHold)return;
+  var wait=LABDUR;bar.style.setProperty('--dur',wait+'ms');bar.className='go';
   labT=setTimeout(function(){labGo(labI+1)},wait);
 }
 function initLab(){
   var c=document.getElementById('labcard');if(!c)return;
-  bindBA(c,function(){labTouch=Date.now();cancelAnimationFrame(labRaf);labArm()});
-  document.getElementById('labprev').onclick=function(){labGo(labI-1,1)};
-  document.getElementById('labnext').onclick=function(){labGo(labI+1,1)};
+  /* الإمساك بالمقبض يوقف العدّاد، وأول ما تترك يده يكمل ويروح للصورة التالية */
+  bindBA(c,function(){labTouch=Date.now();labHold=true;cancelAnimationFrame(labRaf);clearTimeout(labT);var b=document.getElementById('labprog');if(b)b.className=''});
+  ['pointerup','pointercancel','keyup'].forEach(function(n){c.addEventListener(n,function(){if(labHold){labHold=false;labArm()}})});
   labI=0;labTouch=0;labGo(0);
   if('IntersectionObserver' in window){obsLab=new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!labVis){labVis=true;labTouch=Math.min(labTouch,Date.now()-20000);labSweep(c);labArm()}else if(!v){labVis=false;clearTimeout(labT);var bar=document.getElementById('labprog');if(bar)bar.className=''}},{threshold:.35});obsLab.observe(c)}
   else{labVis=true;labArm()}
