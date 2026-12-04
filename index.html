@@ -1543,9 +1543,9 @@ var GAMES=[
  {id:'hollow-knight',ba:[{"en":"img/hollow-knight-ba-en-1.jpg","ar":"img/hollow-knight-ba-ar-1.jpg","ref":"الشيخ (Elderbug)، المفتاح ELDERBUG_INTRO_NORMAL. الإنجليزي حرفي من ملف اللعبة","rev":1},{"en":"img/hollow-knight-ba-en-2.jpg","ar":"img/hollow-knight-ba-ar-2.jpg","ref":"كورنيفر، المفتاح CORNIFER_INTRO_2. الإنجليزي حرفي من ملف اللعبة","rev":1},{"en":"img/hollow-knight-ba-en-3.jpg","ar":"img/hollow-knight-ba-ar-3.jpg","ref":"متجر البصلة، المفتاح SHOP_DESC_WAYWARDCOMPASS. الإنجليزي حرفي من ملف اللعبة","rev":1}],lines:3630,lg:'hk',
   glow:'#9fb7d966',ar:'الفارس الأجوف',en:'Hollow Knight',by:'أبو حميد',dev:'Team Cherry',tags:['أكشن','مغامرة','مستقل'],
   blurb:'اشقّ طريقك بنفسك في «الفارس الأجوف» (Hollow Knight)! مغامرة حركة ملحمية عبر مملكة شاسعة خرِبة من الحشرات والأبطال. استكشف الكهوف المتعرّجة، وقاتل المخلوقات الملوَّثة، وصادِق حشرات غريبة الأطوار، كل ذلك بأسلوب ثنائي الأبعاد كلاسيكي مرسوم باليد.',
-  engine:'Unity',kind:'مثبّت (exe)',size:'34.2 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/hollow-knight/HollowKnight-Arabic-Setup.exe',
+  engine:'Unity',kind:'مثبّت في مجلد مضغوط (zip)',size:'19.2 ميجا',date:'2026-12-04',dl:'https://github.com/abu7meddd/midad/releases/download/hollow-knight/Midad-AbuHameed-HollowKnight-Arabic.zip',
   feats:['ترجمة كاملة للنصوص والقوائم والحوارات','شعار اللعبة بالعربي في شاشة البداية','خط كايرو العربي مع اتجاه كتابة RTL','نسخة احتياطية للملفات الأصلية وإزالة آمنة بضغطة زر'],
-  how:['أغلق اللعبة تماماً','شغّل المثبّت واضغط تثبيت','شغّل اللعبة: ستظهر بالعربية مباشرة. وللإزالة شغّل المثبّت واختر إزالة']},
+  how:['أغلق اللعبة تماماً','فك ضغط الملف كاملاً في أي مجلد (أبقِ مجلد _internal بجانب المشغّل)، ثم شغّل «مِداد أبو حميد - هولو نايت.exe» واضغط تثبيت التعريب','شغّل اللعبة: ستظهر بالعربية مباشرة. وللإزالة شغّل المثبّت واختر إزالة التعريب. وزر «تحديث التعريب» يخبرك إن وُجد إصدار جديد']},
  {id:'katana-zero',ba:[{"en": "img/katana-zero-en-1.jpg", "ar": "img/katana-zero-real-1.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1, "note": "خط اللعبة الأصلي بكسلي والإنجليزي هنا بخط أحادي المسافة قريب منه."}, {"en": "img/katana-zero-en-3.jpg", "ar": "img/katana-zero-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}],lines:2169,lg:'kz',
   glow:'#19e6ff66',ar:'كاتانا: صفر',en:'Katana ZERO',by:'أبو النوفي',dev:'Askiisoft',tags:['أكشن','مستقل'],
   blurb:'«كاتانا: صفر» (Katana ZERO) لعبة حركة ومنصّات أنيقة بطابع نيو نوار، بقتال خاطف يُنهي حياتك من الضربة الأولى. اقطع، وانطلق، وتحكّم بالزمن لتكشف ماضيك في استعراض بهلواني جميل ووحشي.',
@@ -1699,6 +1699,7 @@ function initSky(){
   size();window.addEventListener('resize',function(){clearTimeout(cv._r);cv._r=setTimeout(size,200)});requestAnimationFrame(frame);
 }function buildMural(){initSky();initTea()}/* سجل التحديثات الحقيقي: أضف سطراً هنا عند كل إضافة أو تحديث (t: إضافة | تحديث) */
 var LOG=[
+ {d:'2026-12-04',t:'تحديث',id:'hollow-knight',n:'مثبّت جديد بالكامل (مجلد مضغوط zip): أخف وأسرع، وفيه زر «تحديث التعريب» يتصل بالموقع ويخبرك إن وُجد إصدار جديد. يحلّ محل المثبّت القديم (exe).'},
  {d:'2026-11-30',t:'إضافة',id:'hell-is-us',n:'تعريب «الجحيم فينا» بحزمة يدوية (zip): النصوص والترجمة المصاحبة وخط عربي مع صور معدّلة للعناوين.'},
  {d:'2026-11-30',t:'إضافة',id:'dispatch',n:'تعريب «ديسباتش» بحزمة يدوية (zip): نصوص الحلقات والواجهة والترجمة المصاحبة بخط Rubik.'},
  {d:'2026-11-30',t:'تحديث',id:'dave-the-diver',n:'حزمة يدوية (zip) محدَّثة بملفات البيانات الأربعة.'},
