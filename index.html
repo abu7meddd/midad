@@ -522,9 +522,7 @@ body[data-world="pc"] .logo span{color:#e3cfa5}body[data-world="pc"] footer{colo
 body[data-world="pc"] .lg-pc .pd{display:none}body[data-world="pc"] .lg-pc .pl{display:block}.lg-dredge{display:inline-flex;flex-direction:column;align-items:flex-end;line-height:1;gap:4px}
 .lg-dredge .r{font-family:'Lalezar','Rubik',sans-serif;font-size:clamp(3.4rem,8vw,6rem);color:#f6efe4;letter-spacing:.02em;text-shadow:-3px 0 0 #3ec7d6aa,3px 0 0 #e0483caa,0 6px 24px #000a;transform:skewX(-4deg)}
 .lg-dredge .sb{font-family:'Changa','Rubik',sans-serif;font-weight:800;font-size:clamp(.8rem,1.5vw,1.05rem);letter-spacing:.34em;color:#e9c9a4;direction:ltr;text-shadow:0 2px 10px #000}
-.lg-celeste{display:inline-grid;justify-items:center;line-height:1;gap:0}
-.lg-celeste .pk{width:clamp(70px,10vw,110px);height:auto;margin-bottom:-.35em;position:relative;z-index:0}
-.lg-celeste .t{position:relative;z-index:1;font-family:'Lalezar','Rubik',sans-serif;font-size:clamp(3rem,7.4vw,5.4rem);padding-bottom:.08em;background:linear-gradient(#e6f4ff,#8fc0f5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .05em 0 #3b2e6b) drop-shadow(0 0 .02em #3b2e6b) drop-shadow(.04em .04em 0 #3b2e6b) drop-shadow(-.04em .04em 0 #3b2e6b)}
+.lg-celeste{display:block;line-height:0}.lg-celeste img{display:block;height:clamp(150px,21vw,230px);width:auto;max-width:100%;filter:drop-shadow(0 4px 14px #000a)}
 .lg-restory{display:inline-grid;justify-items:center;line-height:1;gap:6px}
 .lg-restory .t{font-family:'Lalezar','Rubik',sans-serif;font-size:clamp(2.6rem,6.4vw,4.7rem);padding-bottom:.1em;color:#e5472d;-webkit-text-stroke:.07em #3b1c12;paint-order:stroke fill;text-shadow:.05em .06em 0 #3b1c12;transform:rotate(-2deg)}
 .lg-restory .j{font-family:'Reem Kufi','Rubik',sans-serif;font-weight:700;font-size:clamp(.85rem,1.7vw,1.15rem);color:#fff7e3;background:#3b1c12;padding:.12em .8em;border-radius:3px;letter-spacing:.08em}
@@ -1659,7 +1657,7 @@ function logoHTML(g){
   if(g.lg==='dave')return '<span class="lg lg-dave"><span class="d1">ديف</span><span class="d2">الغوّاص</span></span>';
   if(g.lg==='pc')return '<span class="lg lg-pc"><img class="pd" src="img/potion-craft-logo-light.png" alt="صناعة الجرعات"><img class="pl" src="img/potion-craft-logo.png" alt="" aria-hidden="true"></span>';
   if(g.lg==='dredge')return '<span class="lg lg-dredge"><span class="r">دريدج</span><span class="sb">D R E D G E</span></span>';
-  if(g.lg==='celeste')return '<span class="lg lg-celeste"><svg class="pk" viewBox="0 0 120 70" aria-hidden="true"><path d="M2 68L46 6l14 22 14-18 44 58z" fill="#c9b8f5" stroke="#3b2e6b" stroke-width="4" stroke-linejoin="round"/><path d="M46 6l14 22 14-18-10 22-8-8-8 10z" fill="#f2f8ff" stroke="#3b2e6b" stroke-width="3" stroke-linejoin="round"/></svg><span class="t">سيليست</span></span>';
+  if(g.lg==='celeste')return '<span class="lg lg-celeste"><img src="img/celeste-logo.png" alt="سيليست"></span>';
   if(g.lg==='restory')return '<span class="lg lg-restory"><svg class="tape" viewBox="0 0 140 56" aria-hidden="true"><rect x="3" y="6" width="134" height="46" rx="6" fill="#f6d54a" stroke="#3b1c12" stroke-width="4"/><rect x="18" y="14" width="104" height="14" rx="3" fill="#fff7e3" stroke="#3b1c12" stroke-width="3"/><circle cx="46" cy="40" r="7" fill="#3b1c12"/><circle cx="94" cy="40" r="7" fill="#3b1c12"/><path d="M53 40h34" stroke="#3b1c12" stroke-width="4"/></svg><span class="t">حكاية مُرمَّمة</span><span class="j">مصلح الذكريات</span></span>';
   if(g.lg==='ori1')return '<span class="lg lg-ori o1"><img src="img/ori-blind-forest-logo.png" alt="أوري والغابة العمياء"></span>';
   if(g.lg==='ori2')return '<span class="lg lg-ori o2"><img src="img/ori-word-green.png" alt="أوري"><span class="osub">وإرادة الأطياف</span></span>';
@@ -1699,6 +1697,7 @@ function initSky(){
   size();window.addEventListener('resize',function(){clearTimeout(cv._r);cv._r=setTimeout(size,200)});requestAnimationFrame(frame);
 }function buildMural(){initSky();initTea()}/* سجل التحديثات الحقيقي: أضف سطراً هنا عند كل إضافة أو تحديث (t: إضافة | تحديث) */
 var LOG=[
+ {d:'2026-12-05',t:'تحديث',id:'celeste',n:'شعار سيليست العربي الجديد بطابع شعار اللعبة (جبل بنفسجي وحروف جليدية بثلج وجليد متدلٍّ) بدل الشعار النصي القديم.'},
  {d:'2026-12-04',t:'تحديث',id:'hollow-knight',n:'مثبّت جديد بالكامل (مجلد مضغوط zip): أخف وأسرع، وفيه زر «تحديث التعريب» يتصل بالموقع ويخبرك إن وُجد إصدار جديد. يحلّ محل المثبّت القديم (exe).'},
  {d:'2026-11-30',t:'إضافة',id:'hell-is-us',n:'تعريب «الجحيم فينا» بحزمة يدوية (zip): النصوص والترجمة المصاحبة وخط عربي مع صور معدّلة للعناوين.'},
  {d:'2026-11-30',t:'إضافة',id:'dispatch',n:'تعريب «ديسباتش» بحزمة يدوية (zip): نصوص الحلقات والواجهة والترجمة المصاحبة بخط Rubik.'},
