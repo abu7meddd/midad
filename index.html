@@ -207,7 +207,7 @@ body[data-world="st"]{--w-bg:#b4998f url(img/ui/st-bg.jpg) center top/cover fixe
 body[data-world="st"] .logo span{color:#e0cdc6}
 body[data-world="st"] .dhero .bg{object-position:65% 40%}
 body[data-world="hk"] .dhero .bg{object-position:50% 40%}
-.screen.w-hk img.s{object-position:30% 30%}
+.screen.w-hk img.s{object-position:40% 35%}
 body[data-world="st"] .pill.ghost{background:#bfa69e;color:#5d4746;border:solid #624a49;border-width:2px 2px 4px 2px;border-radius:2px}
 body[data-world="st"] .dhero .en{display:inline-block;transform:skewX(-7deg);background:#bfa69e;color:#86585a;border:solid #624a49;border-width:3px 2px 6px 2px;padding:0 18px;font-weight:700;text-shadow:none}
 body[data-world="st"] .tag{background:#d4b8b2;border:1px solid #624a49;color:#5d4746;border-radius:2px}
@@ -1617,7 +1617,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var SHOW_CONST=false;
 function img(g,k){return 'img/'+g.id+'-'+k+'.jpg'}
 function heroImg(g){return g.id==='hollow-knight'?'img/hollow-knight-bg.jpg':'img/'+g.id+'-hero2x.jpg'}
-function cimg(g,k){if(g.id==='celeste'&&k==='shot1')return 'img/celeste-ba-en-2.jpg';if(g.id==='dredge'&&k==='shot2')return 'img/dredge-shot2c.jpg';return (g.id==='sovereign-tower'&&(k==='shot2'||k==='shot3'))?'img/'+g.id+'-'+k+'-crop.jpg':img(g,k)}
+function cimg(g,k){if(g.id==='hollow-knight'&&k==='hero')return 'img/hollow-knight-bg.jpg';if(g.id==='celeste'&&k==='shot1')return 'img/celeste-ba-en-2.jpg';if(g.id==='dredge'&&k==='shot2')return 'img/dredge-shot2c.jpg';return (g.id==='sovereign-tower'&&(k==='shot2'||k==='shot3'))?'img/'+g.id+'-'+k+'-crop.jpg':img(g,k)}
 function tagsOf(g){return '<div class="tags"><span class="tag gold">'+esc(g.by)+'</span>'+g.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join('')+'</div>'}
 var ctl=[],obs=null,tick=false;
 var fxRaf=0,gcol='';
