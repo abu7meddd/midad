@@ -1443,11 +1443,11 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .nav-end{display:inline-flex;align-items:center;gap:6px}
 .nav-x{position:relative;display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;text-decoration:none}
 .nav-x svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 2px #e6d49a55)}
-.nav-x .nx-halo{transform-origin:24px 24px;animation:nxp 2.8s ease-in-out infinite}
-.nav-x .nx-core{transform-origin:24px 24px;animation:nxc 2.8s ease-in-out infinite}
+.nav-x .nx-halo{transform-origin:24px 24px;animation:nxp 4.2s ease-in-out infinite}
+.nav-x .nx-core{transform-origin:24px 24px;animation:nxc 4.2s ease-in-out infinite}
 .nav-x:hover svg{filter:drop-shadow(0 0 4px #e6d49a88)}
-@keyframes nxp{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.4;transform:scale(1.05)}}
-@keyframes nxc{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.6;transform:scale(1.2)}}
+@keyframes nxp{0%,100%{opacity:.14;transform:scale(.85)}50%{opacity:.24;transform:scale(1)}}
+@keyframes nxc{0%,100%{opacity:.42;transform:scale(.94)}50%{opacity:.56;transform:scale(1.06)}}
 .rbend{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:26px 0 8px;padding:24px 30px;text-decoration:none;color:var(--w-ink,#eee);background:var(--w-panel,#15161a);border:var(--w-panel-bd,1px solid #ffffff1c);border-radius:var(--w-r,14px);box-shadow:var(--w-panel-sh,none);position:relative;overflow:hidden;transition:transform .3s}
 .rbend::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:5px;background:var(--w-accent,var(--gold))}
 .rbend:hover{transform:translateY(-2px)}
@@ -1680,8 +1680,8 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .sg,.sgm,.sgd,.sgpv,.authbox{--b:#e6d49a;--bi:#1b1305;--t:#f4f1ea;--m:#b8b3a3;--s1:#151518;--s2:#1c1c20;--ln:#ffffff14;font-family:'Thmanyah','Rubik',sans-serif}
 .authbox{position:relative;display:inline-flex;align-items:center}
 .au-in{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.82rem;font-weight:500;color:var(--b);background:none;border:1px solid #e6d49a77;border-radius:10px;padding:7px 14px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
-.au-in svg{width:17px;height:17px;fill:currentColor;flex:none}
-.au-in:hover{background:var(--b);color:var(--bi)}
+.au-in svg{width:19px;height:19px;flex:none;overflow:visible}
+.au-in:hover{background:#e6d49a14;border-color:#e6d49acc}
 .au-me{display:inline-flex;align-items:center;gap:9px;font:inherit;background:none;border:1px solid var(--ln);border-radius:10px;padding:3px 12px 3px 4px;cursor:pointer;color:var(--t);transition:border-color .25s}
 .au-me:hover{border-color:#e6d49a77}
 .au-me b{font-weight:500;font-size:.84rem;max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1691,7 +1691,7 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .au-menu button:hover,.au-menu a:hover{background:#ffffff0c;color:var(--b)}
 .av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;overflow:hidden;font-family:var(--display);font-weight:700;font-size:1rem;line-height:1;color:#1b1305;background:var(--av,#d6c389)}
 .av img{width:100%;height:100%;object-fit:cover;display:block;background:#0a0b0d}
-.av.own{box-shadow:0 0 0 1.5px #0a0b0d,0 0 0 2.5px var(--b)}
+.av.tall{width:27px;height:36px;border-radius:9px}.av.tall img{object-fit:contain;padding:3px}.au-me{border-radius:12px}.av.own{box-shadow:0 0 0 1.5px #0a0b0d,0 0 0 2.5px var(--b)}
 
 .sgpv{position:fixed;z-index:60;left:max(14px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);direction:rtl}
 .sgpv-h{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.78rem;color:var(--m);background:#111114f2;border:1px dashed #ffffff33;border-radius:10px;padding:7px 14px;cursor:pointer}
@@ -1889,6 +1889,20 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
   .au-in{padding:8px 10px}.au-in span{display:none}.au-me b{display:none}.au-me{padding:3px}.logo span{white-space:nowrap}
   .sgpv-b{width:min(262px,calc(100vw - 28px))}}
 @media (max-width:760px){.navcap{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}.navcap::-webkit-scrollbar{display:none}.navcap a{font-size:.76rem;padding:9px 9px}.sgpv{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)}}
+.sg-hr{display:flex;align-items:center;gap:12px;flex:none}
+.sg-rk{display:flex;flex-direction:column;align-items:center;font-family:var(--display);font-weight:700;font-size:2.7rem;line-height:1;color:var(--b)}
+.sg-rk small{font-family:'Thmanyah','Rubik',sans-serif;font-size:.7rem;font-weight:500;color:var(--m);margin-top:3px;letter-spacing:.04em}
+.sg-rk.r2,.sg-rk.r3{opacity:.62}
+.sg-card.top1{border-color:#e6d49a66}
+.sg-act{position:relative}
+.sg-act::before{content:"";position:absolute;top:-1px;inset-inline-start:0;height:2px;width:var(--p,0%);background:var(--b);border-radius:0 2px 2px 0;transition:width .5s}
+.sg-vote{position:relative}
+.sg-spl{position:absolute;inset:0;pointer-events:none}
+.sg-spl b{position:absolute;left:50%;top:45%;width:5px;height:5px;border-radius:50%;background:var(--b);opacity:0;animation:sgspl .7s ease-out forwards}
+.sg-spl b:nth-child(1){--x:-26px;--y:-24px}.sg-spl b:nth-child(2){--x:-10px;--y:-34px;animation-delay:.04s}.sg-spl b:nth-child(3){--x:8px;--y:-30px;animation-delay:.02s}.sg-spl b:nth-child(4){--x:24px;--y:-22px;animation-delay:.06s}.sg-spl b:nth-child(5){--x:2px;--y:-18px;width:3px;height:3px}
+@keyframes sgspl{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
+.sg-h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,3vw,2.5rem);line-height:1.4;text-align:center;color:var(--t);margin:0}
+.sg-ink{display:block;width:min(520px,70%);height:12px;margin:2px auto 28px;opacity:.55}
 .sg-toast{position:fixed;z-index:400;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);font-family:'Thmanyah','Rubik',sans-serif;font-size:.92rem;color:var(--b,#e6d49a);background:#17171a;border:1px solid #e6d49a66;border-radius:10px;padding:10px 24px;box-shadow:0 14px 40px -10px #000;animation:sgfade .3s}
 </style>
 
@@ -3190,6 +3204,8 @@ var SG_USERS={
  owner:{id:'u-owner',name:'أبو حميد',own:true,img:'brand/midad-nav.png'}
 };
 var SG_DISCORD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
+var SG_DISCORD_NAV=SG_DISCORD.replace('<path d=','<path fill="#5865F2" stroke="#e6d49a" stroke-width=".55" stroke-linejoin="round" paint-order="stroke" d=')+'';
+SG_DISCORD_NAV=SG_DISCORD_NAV.replace('</svg>','<path d="M1.2 23.2h5.4M8.4 23.2h2.2" stroke="#e6d49a" stroke-width=".9" stroke-linecap="round" fill="none"/></svg>').replace('viewBox="0 0 24 24"','viewBox="0 0 24 24.2" overflow="visible"');
 var SG_KEY='md_sug_v2',SG_VK='md_votes_v2',SG_MK='md_mode_v1';
 function sgDay(n){return new Date(Date.UTC(2026,11,9)-n*864e5).toISOString().slice(0,10)}
 function sgSeed(){
@@ -3226,8 +3242,8 @@ function sgToast(t){var o=document.querySelector('.sg-toast');if(o)o.remove();va
 /* شريط الدخول */
 function authRender(){
  var b=document.getElementById('authbox');if(!b)return;var u=sgUser();
- if(!u){b.innerHTML='<button type="button" class="au-in" data-au="login">'+SG_DISCORD+'<span>تسجيل الدخول بدسكورد</span></button>';return}
- b.innerHTML='<button type="button" class="au-me" data-au="menu" aria-haspopup="true">'+sgAv(u,u.own?'':'')+'<b>'+esc(u.name)+'</b></button>'
+ if(!u){b.innerHTML='<button type="button" class="au-in" data-au="login" aria-label="تسجيل الدخول بدسكورد">'+SG_DISCORD_NAV+'<span>تسجيل الدخول بدسكورد</span></button>';return}
+ b.innerHTML='<button type="button" class="au-me" data-au="menu" aria-haspopup="true">'+sgAv(u,'tall')+'<b>'+esc(u.name)+'</b></button>'
   +'<div class="au-menu" hidden><p>'+(u.own?'مالك مِداد · تحكم كامل':'عضو في سيرفر مِداد')+'</p><a href="#suggest">ديوان الاقتراحات</a><button type="button" data-au="out">تسجيل الخروج</button></div>'}
 function previewRender(){
  var p=document.getElementById('sgpv');if(!p)return;var open=p.dataset.o==='1';
@@ -3244,6 +3260,8 @@ function sgModal(html,mount){sgCloseModal();var m=document.createElement('div');
  document.body.appendChild(m);document.body.style.overflow='hidden';if(mount)mount(m);var f=m.querySelector('input,textarea');if(f)setTimeout(function(){f.focus()},60);return m}
 
 /* الصفحة */
+function sgRank(s){if(s.st==='in'||s.st==='no')return 0;var a=SG.d.filter(function(x){return x.st!=='in'&&x.st!=='no'}).sort(function(x,y){return (y.up-y.down)-(x.up-x.down)});var i=a.indexOf(s);return i>=0&&i<3&&s.up>0?i+1:0}
+function sgMaxUp(){return Math.max.apply(null,SG.d.map(function(x){return x.up}).concat([1]))}
 function sgImg(s){
  if(s.link)return 'img/'+s.link+'-hero.jpg';
  if(s.app)return 'https://cdn.akamai.steamstatic.com/steam/apps/'+s.app+'/header.jpg';
@@ -3257,13 +3275,13 @@ function sgCover(s){
  return '<div class="sg-img" style="'+st+'" data-n="'+esc(s.ar||s.en)+'" data-s="'+fb+'">'+badge+'<img src="'+esc(src)+'" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="sgImgErr(this)"></div>'}
 function sgCardHTML(s,o){
  var u=sgUser(),mv=u&&SG.v[u.id]&&SG.v[u.id][s.id]||0;
- var owner=SG.mode==='owner';
- return '<article class="sg-card" id="sg-'+s.id+'" data-id="'+s.id+'" data-st="'+s.st+'">'+sgCover(s)
-  +'<div class="sg-ct"><div class="sg-hdr"><div><h3 class="sg-nm">'+esc(s.ar||s.en)+'</h3>'+(s.ar&&s.en&&s.ar!==s.en?'<div class="sg-en">'+esc(s.en)+'</div>':'')+'</div>'+(owner?'<span class="sg-own"><button type="button" class="sg-ow" data-sg="own" aria-label="أدوات المالك" title="أدوات المالك">···</button></span>':'')+'</div>'
+ var owner=SG.mode==='owner',rk=sgRank(s);
+ return '<article class="sg-card'+(rk===1?' top1':'')+'" id="sg-'+s.id+'" data-id="'+s.id+'" data-st="'+s.st+'">'+sgCover(s)
+  +'<div class="sg-ct"><div class="sg-hdr"><div><h3 class="sg-nm">'+esc(s.ar||s.en)+'</h3>'+(s.ar&&s.en&&s.ar!==s.en?'<div class="sg-en">'+esc(s.en)+'</div>':'')+'</div><div class="sg-hr">'+(rk?'<span class="sg-rk r'+rk+'" title="الترتيب '+rk+' في التأييد">'+['','١','٢','٣'][rk]+'<small>'+['','الأول','الثاني','الثالث'][rk]+'</small></span>':'')+(owner?'<span class="sg-own"><button type="button" class="sg-ow" data-sg="own" aria-label="أدوات المالك" title="أدوات المالك">···</button></span>':'')+'</div></div>'
   +((s.why||s.desc)?'<p class="sg-why">'+esc(s.why||s.desc)+'</p>':'')
   +'<div class="sg-by">'+sgAv({name:s.by,img:s.byId==='u-owner'?SG_USERS.owner.img:''},'')+'<span>اقترحها <b>'+esc(s.by)+'</b> · '+sgDate(s.at)+'</span><span class="sg-pf">'+esc(s.pf||'PC')+'</span></div>'
   +(s.st==='in'&&s.link?'<a class="sg-go" href="#'+esc(s.link)+'">افتح صفحة التعريب ←</a>':'')+'</div>'
-  +'<div class="sg-act"><button type="button" class="sg-vote'+(mv===1?' on':'')+'" data-sg="up" aria-pressed="'+(mv===1)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.2 4.2 6.2 7.2 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-4 3-7 6.2-11.2z"/><path d="M12 17.2v-5.6M9.7 13.7 12 11.4l2.3 2.3" stroke-linecap="round"/></svg>أبيها <em>'+s.up+'</em></button>'
+  +'<div class="sg-act" style="--p:'+Math.round(s.up/sgMaxUp()*100)+'%"><button type="button" class="sg-vote'+(mv===1?' on':'')+'" data-sg="up" aria-pressed="'+(mv===1)+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8c3.2 4.2 6.2 7.2 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-4 3-7 6.2-11.2z"/><path d="M12 17.2v-5.6M9.7 13.7 12 11.4l2.3 2.3" stroke-linecap="round"/></svg>أبيها <em>'+s.up+'</em></button>'
   +'<button type="button" class="sg-dis'+(mv===-1?' on':'')+'" data-sg="down" aria-pressed="'+(mv===-1)+'" aria-label="عدم تأييد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><em>'+s.down+'</em></button>'
   +'<button type="button" class="sg-cm" data-sg="cm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H10l-4.6 4v-4H6.5A2.5 2.5 0 0 1 4 13.5z"/></svg>التعليقات <em>'+s.cm.length+'</em></button></div></article>'}
 function sgList(){
@@ -3376,7 +3394,7 @@ function sgVote(s,dir){
  if(cur===1)s.up--;if(cur===-1)s.down--;
  if(cur===dir){delete mv[s.id]}else{mv[s.id]=dir;if(dir===1)s.up++;else s.down++}
  sgSave();var el=document.getElementById('sg-'+s.id);var t=document.createElement('div');t.innerHTML=sgCardHTML(s);el.replaceWith(t.firstChild);
- var n=document.getElementById('sg-'+s.id);var b=n.querySelector(dir===1?'.sg-vote':'.sg-dis');if(b&&mv[s.id]===dir)b.classList.add('bump');
+ var n=document.getElementById('sg-'+s.id);var b=n.querySelector(dir===1?'.sg-vote':'.sg-dis');if(b&&mv[s.id]===dir){b.classList.add('bump');if(dir===1)b.insertAdjacentHTML('beforeend','<i class="sg-spl"><b></b><b></b><b></b><b></b><b></b></i>')}
  sgStats();[].forEach.call(document.querySelectorAll('#sgchips'),function(c){})}
 function sgOwnPop(btn,s){
  var box=btn.parentNode,old=box.querySelector('.sg-pop');if(old){old.remove();return}
@@ -3426,6 +3444,7 @@ function suggestPage(){
  app.innerHTML='<div class="sg" id="sgpg"><a class="sg-back" href="#">&rarr; رجوع للرئيسية</a>'
   +'<header class="sg-hd"><span class="sg-eb">اقتراحات المجتمع</span><h1>ديوان الاقتراحات</h1><p>هنا تُدوَّن أمنيات اللاعبين العرب. اقترح لعبة، وأيّد ما يعجبك، وعلّق وناقش، ومِن بين ما يعلو صوته نختار ما نكتبه بالحبر.</p><button type="button" class="sg-add" data-sg="add"><b>+</b>اقترح لعبة</button></header>'
   +'<div class="sg-st" id="sgst"><div><b data-v="0">0</b><span>اقتراح</span></div><div><b data-v="0">0</b><span>تأييد</span></div><div><b data-v="0">0</b><span>جاري تعريبها</span></div><div><b data-v="0">0</b><span>دخلت مِداد</span></div></div>'
+  +'<h2 class="sg-h2">سطورٌ تنتظرُ حبرَها</h2><svg class="sg-ink" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C90 2 190 10 300 6S510 3 600 6V6.9C510 8 410 11 300 7S90 11 0 6.9Z" fill="#e6d49a"/></svg>'
   +'<div class="sg-tools"><label class="sg-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="sgq" placeholder="ابحث عن اسم لعبة…" autocomplete="off"></label><div class="sg-chips" id="sgchips"></div></div>'
   +'<div class="sg-grid" id="sggrid"></div></div>';
  sgStats();sgGrid();
