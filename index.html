@@ -1901,8 +1901,8 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .sg-spl b{position:absolute;left:50%;top:45%;width:5px;height:5px;border-radius:50%;background:var(--b);opacity:0;animation:sgspl .7s ease-out forwards}
 .sg-spl b:nth-child(1){--x:-26px;--y:-24px}.sg-spl b:nth-child(2){--x:-10px;--y:-34px;animation-delay:.04s}.sg-spl b:nth-child(3){--x:8px;--y:-30px;animation-delay:.02s}.sg-spl b:nth-child(4){--x:24px;--y:-22px;animation-delay:.06s}.sg-spl b:nth-child(5){--x:2px;--y:-18px;width:3px;height:3px}
 @keyframes sgspl{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}
-.sg-h2{font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,3vw,2.5rem);line-height:1.4;text-align:center;color:var(--t);margin:0}
-.sg-ink{display:block;width:min(520px,70%);height:12px;margin:2px auto 28px;opacity:.55}
+.sg-h2{font-family:'Thmanyah','Rubik',sans-serif;font-weight:700;font-size:clamp(2.1rem,3.3vw,2.9rem);line-height:1.5;text-align:center;color:var(--b);margin:0;padding-bottom:6px}
+.sg-ink{display:block;width:min(520px,70%);height:12px;margin:8px auto 30px;opacity:.55}
 .sg-toast{position:fixed;z-index:400;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 74px);transform:translateX(-50%);font-family:'Thmanyah','Rubik',sans-serif;font-size:.92rem;color:var(--b,#e6d49a);background:#17171a;border:1px solid #e6d49a66;border-radius:10px;padding:10px 24px;box-shadow:0 14px 40px -10px #000;animation:sgfade .3s}
 </style>
 
@@ -3198,9 +3198,9 @@ function rbPage(g,r){
 
 
 /* ===== المرحلة 2: دخول دسكورد (محلي) + ديوان الاقتراحات ===== */
-var SG_ST={new:'جديد',doing:'جاري التعريب',plans:'في خطط مِداد',hold:'مؤجّل',no:'مرفوض نهائياً',in:'دخلت مِداد'};
+var SG_ST={new:'جديد',doing:'جاري التعريب',plans:'في خطط مِداد',hold:'مؤجل',no:'مرفوض نهائياً',in:'دخلت مِداد'};
 var SG_USERS={
- member:{id:'u-rayan',name:'ريّان الحرف',own:false,hue:'#c9b27a',init:'ر'},
+ member:{id:'u-rayan',name:'ريان الحرف',own:false,hue:'#c9b27a',init:'ر'},
  owner:{id:'u-owner',name:'أبو حميد',own:true,img:'brand/midad-nav.png'}
 };
 var SG_DISCORD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
@@ -3211,14 +3211,14 @@ function sgDay(n){return new Date(Date.UTC(2026,11,9)-n*864e5).toISOString().sli
 function sgSeed(){
  var u=function(n,a){return a.map(function(x,i){return {id:'c'+n+i,by:x[0],byId:x[1],own:!!x[4],at:x[2],text:x[3],re:x[5]||''}})};
  return [
-  {id:'s1',ar:'هيدز 2',en:'Hades II',app:1145350,pf:'PC',by:'ريّان الحرف',byId:'u-rayan',at:sgDay(1),desc:'تكملة لعبة الأكشن روغ لايك، تؤدي فيها دور ميلينوي أميرة العالم السفلي في رحلة لمواجهة تيتان الزمن.',why:'حوارها كثير جداً ونصها أدبي ما ينفع معه ترجمة حرفية. أتمنى أحد يعرّبها.',st:'new',up:214,down:4,cm:u(1,[['سلمى','u-s',sgDay(1),'أبيها بشدة، الجزء الأول لعبته ٣ مرات وحاسّ أن الحوار يضيع علي.'],['فهد البرق','u-f',sgDay(0),'الله يعطيكم العافية، نتمنى تدخل الخطط.']])},
-  {id:'s2',ar:'ديسكو إليسيوم',en:'Disco Elysium',app:632470,pf:'PC',by:'سلمى',byId:'u-s',at:sgDay(12),desc:'لعبة تقمص أدوار تؤدي فيها دور محقق فاقد الذاكرة يحقق في جريمة قتل، وكل ما فيها حوار وقرارات.',why:'أكبر لعبة حوارية كُتبت للحاسب، وكلها نص. تستحق حبراً عربياً.',st:'doing',up:486,down:9,cm:u(2,[['أبو حميد','u-owner',sgDay(6),'بدأنا فيها فعلاً، والنص ضخم فأرجو الصبر.',1],['وليد','u-w',sgDay(5),'أخيراً! الله يقويكم.']])},
+  {id:'s1',ar:'هيدز 2',en:'Hades II',app:1145350,pf:'PC',by:'ريان الحرف',byId:'u-rayan',at:sgDay(1),desc:'تكملة لعبة الأكشن روغ لايك، تؤدي فيها دور ميلينوي أميرة العالم السفلي في رحلة لمواجهة تيتان الزمن.',why:'حوارها كثير جداً ونصها أدبي ما ينفع معه ترجمة حرفية. أتمنى أحد يعربها.',st:'new',up:214,down:4,cm:u(1,[['سلمى','u-s',sgDay(1),'أبيها بشدة، الجزء الأول لعبته ٣ مرات وحاس أن الحوار يضيع علي.'],['فهد البرق','u-f',sgDay(0),'الله يعطيكم العافية، نتمنى تدخل الخطط.']])},
+  {id:'s2',ar:'ديسكو إليسيوم',en:'Disco Elysium',app:632470,pf:'PC',by:'سلمى',byId:'u-s',at:sgDay(12),desc:'لعبة تقمص أدوار تؤدي فيها دور محقق فاقد الذاكرة يحقق في جريمة قتل، وكل ما فيها حوار وقرارات.',why:'أكبر لعبة حوارية كتبت للحاسب، وكلها نص. تستحق حبراً عربياً.',st:'doing',up:486,down:9,cm:u(2,[['أبو حميد','u-owner',sgDay(6),'بدأنا فيها فعلاً، والنص ضخم فأرجو الصبر.',1],['وليد','u-w',sgDay(5),'أخيراً! الله يقويكم.']])},
   {id:'s3',ar:'بالاترو',en:'Balatro',app:2379780,pf:'PC',by:'فهد البرق',byId:'u-f',at:sgDay(20),desc:'لعبة بناء أوراق مبنية على البوكر، تجمع فيها أوراقاً مميزة ومضاعفات لتكسر حدود النقاط.',why:'مصطلحاتها كثيرة وتحتاج شرح عربي مفهوم.',st:'plans',up:152,down:11,cm:u(3,[['منيرة','u-m',sgDay(15),'مصطلحاتها صعبة بالإنجليزي فعلاً.']])},
   {id:'s4',ar:'ستراي',en:'Stray',app:1332010,pf:'PC',by:'وليد',byId:'u-w',at:sgDay(34),desc:'تتقمص فيها قطة ضائعة في مدينة مستقبلية مهجورة تسكنها روبوتات.',why:'نصوصها قليلة لكنها جميلة وتنفع الصغار.',st:'hold',up:97,down:6,cm:[]},
-  {id:'s5',ar:'أبكس ليجندز',en:'Apex Legends',app:1172470,pf:'PC',by:'منيرة',byId:'u-m',at:sgDay(48),desc:'لعبة باتل رويال مجانية بفرق ثلاثية، ولكل بطل فيها قدراته الخاصة.',why:'ودي تنعرّب لأن فيها لاعبين عرب كثير.',st:'no',up:31,down:58,cm:u(5,[['أبو حميد','u-owner',sgDay(40),'لعبة أونلاين بحماية ضد التلاعب، وتعديل ملفاتها يعرّض حسابك للحظر. ما نقدر.',1]])},
+  {id:'s5',ar:'أبكس ليجندز',en:'Apex Legends',app:1172470,pf:'PC',by:'منيرة',byId:'u-m',at:sgDay(48),desc:'لعبة باتل رويال مجانية بفرق ثلاثية، ولكل بطل فيها قدراته الخاصة.',why:'ودي تنعرب لأن فيها لاعبين عرب كثير.',st:'no',up:31,down:58,cm:u(5,[['أبو حميد','u-owner',sgDay(40),'لعبة أونلاين بحماية ضد التلاعب، وتعديل ملفاتها يعرض حسابك للحظر. ما نقدر.',1]])},
   {id:'s6',ar:'ديسباتش',en:'Dispatch',app:2592160,link:'dispatch',pf:'PC',by:'سلمى',byId:'u-s',at:sgDay(60),desc:'لعبة سرد تفاعلي بحوار ضخم وإخراج مميز.',why:'تستحق تعريباً.',st:'in',up:329,down:3,cm:u(6,[['أبو حميد','u-owner',sgDay(10),'تفضلوا، التعريب نزل. شكراً على الاقتراح.',1]])},
   {id:'s7',ar:'كاتانا: صفر',en:'Katana ZERO',app:460950,link:'katana-zero',pf:'PC',by:'وليد',byId:'u-w',at:sgDay(75),desc:'لعبة حركة سريعة تؤدي فيها دور قاتل مأجور يتحكم بالزمن.',why:'حواراتها غامضة وأسلوبها أنيق.',st:'in',up:188,down:2,cm:[]},
-  {id:'s8',ar:'ذا ويتشر 3',en:'The Witcher 3: Wild Hunt',app:292030,pf:'PC',by:'ريّان الحرف',byId:'u-rayan',at:sgDay(3),desc:'لعبة تقمص أدوار بعالم مفتوح، تؤدي فيها دور جيرالت صائد الوحوش.',why:'ملحمة بنصوص هائلة، وأعرف أنها كبيرة جداً لكن ننتظرها.',st:'new',up:402,down:14,cm:[]}
+  {id:'s8',ar:'ذا ويتشر 3',en:'The Witcher 3: Wild Hunt',app:292030,pf:'PC',by:'ريان الحرف',byId:'u-rayan',at:sgDay(3),desc:'لعبة تقمص أدوار بعالم مفتوح، تؤدي فيها دور جيرالت صائد الوحوش.',why:'ملحمة بنصوص هائلة، وأعرف أنها كبيرة جداً لكن ننتظرها.',st:'new',up:402,down:14,cm:[]}
  ]}
 var SG={d:null,v:{},mode:'guest',f:'all',sort:'def',q:''};
 function sgLoad(){
@@ -3248,11 +3248,11 @@ function authRender(){
 function previewRender(){
  var p=document.getElementById('sgpv');if(!p)return;var open=p.dataset.o==='1';
  var lb={guest:'زائر',member:'عضو',owner:'أبو حميد'};
- p.innerHTML=(open?'<div class="sgpv-b"><h6>وضع المعاينة</h6><p>للتجربة فقط قبل ربط دسكورد الحقيقي. بدّل الدور لترى ما يراه كل نوع. الاقتراحات الحالية بيانات تجريبية.</p><div class="sgpv-seg">'+['guest','member','owner'].map(function(k){return '<button type="button" data-pv="'+k+'" class="'+(SG.mode===k?'on':'')+'">'+lb[k]+'</button>'}).join('')+'</div><button type="button" class="sgpv-r" data-pv="reset">إعادة ضبط البيانات التجريبية</button></div>':'')
+ p.innerHTML=(open?'<div class="sgpv-b"><h6>وضع المعاينة</h6><p>للتجربة فقط قبل ربط دسكورد الحقيقي. بدل الدور لترى ما يراه كل نوع. الاقتراحات الحالية بيانات تجريبية.</p><div class="sgpv-seg">'+['guest','member','owner'].map(function(k){return '<button type="button" data-pv="'+k+'" class="'+(SG.mode===k?'on':'')+'">'+lb[k]+'</button>'}).join('')+'</div><button type="button" class="sgpv-r" data-pv="reset">إعادة ضبط البيانات التجريبية</button></div>':'')
   +'<button type="button" class="sgpv-h" data-pv="toggle"><i></i>معاينة · '+lb[SG.mode]+'</button>'}
 function sgSetMode(m){SG.mode=m;sgSave();authRender();previewRender();if(document.getElementById('sgpg')){sgStats();sgGrid(true)}var dr=document.getElementById('sgd');if(dr)sgDrawer(dr.dataset.id)}
 function sgGate(why){
- sgModal('<div class="sgm-c"><span class="sgm-ink"><img src="brand/midad-nav.png" alt=""></span><h2>ادخل دار الحبر</h2><p>'+(why||'للاقتراح والتأييد والتعليق اربط حسابك في دسكورد، وكن عضواً في سيرفر مِداد.')+'</p><div class="sgm-row"><button type="button" class="sgm-ds" data-do="login">'+SG_DISCORD+'تسجيل الدخول بدسكورد</button></div><p class="sgm-ft">هذه واجهة تجريبية: الزر يدخلك بحساب عضو تجريبي إلى أن يُربط دسكورد الحقيقي.</p></div>',function(m){
+ sgModal('<div class="sgm-c"><span class="sgm-ink"><img src="brand/midad-nav.png" alt=""></span><h2>ادخل دار الحبر</h2><p>'+(why||'للاقتراح والتأييد والتعليق اربط حسابك في دسكورد، وكن عضواً في سيرفر مِداد.')+'</p><div class="sgm-row"><button type="button" class="sgm-ds" data-do="login">'+SG_DISCORD+'تسجيل الدخول بدسكورد</button></div><p class="sgm-ft">هذه واجهة تجريبية: الزر يدخلك بحساب عضو تجريبي إلى أن يربط دسكورد الحقيقي.</p></div>',function(m){
   m.querySelector('[data-do=login]').onclick=function(){sgCloseModal();sgSetMode('member');sgToast('أهلاً بك في دار الحبر')}})}
 function sgCloseModal(){var m=document.querySelector('.sgm');if(m){m.remove();document.body.style.overflow=(document.querySelector('.sgd')?'hidden':'')}}
 function sgModal(html,mount){sgCloseModal();var m=document.createElement('div');m.className='sgm';m.innerHTML='<div class="sgm-box" role="dialog" aria-modal="true"><button type="button" class="sgm-x" aria-label="إغلاق">×</button>'+html+'</div>';
@@ -3303,7 +3303,7 @@ function sgChips(){
  return html}
 function sgGrid(reset){
  var g=document.getElementById('sggrid');if(!g)return;var l=sgList();
- g.innerHTML=l.length?l.map(function(s){return sgCardHTML(s)}).join(''):'<div class="sg-empty"><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span>لا اقتراحات بهذا الوصف. اقترح أنت لعبتك.</div>';
+ g.innerHTML=l.length?l.map(function(s){return sgCardHTML(s)}).join(''):'<div class="sg-empty"><span class="fverse">لا تأس إن غابت… فكم من غائبٍ عاد يكتب بالمِداد</span>لا اقتراحات بهذا الوصف. اقترح أنت لعبتك.</div>';
  document.getElementById('sgchips').innerHTML=sgChips()}
 function sgTween(el,to){var from=+el.dataset.v||0;el.dataset.v=to;var t0=performance.now(),d=700;(function f(t){var k=Math.min(1,(t-t0)/d);k=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*k).toLocaleString('en');if(k<1)requestAnimationFrame(f)})(t0)}
 function sgStats(){
@@ -3355,7 +3355,7 @@ function sgAdd(){
  if(!sgUser()){sgGate('لاقتراح لعبة اربط حسابك في دسكورد وكن عضواً في سيرفر مِداد.');return}
  var pf='PC',sel=null,tok=0;
  sgModal('<h2>اقترح لعبة</h2><p>ابدأ بكتابة اسمها بالعربي أو الإنجليزي، حتى بالحروف مثل «جي تي»، وتطلع لك الألعاب المطابقة بصورها.</p><form id="sgf" autocomplete="off"><label>اللعبة</label><div class="sgs" id="sgs"><input type="text" id="sgf-n" maxlength="70" placeholder="مثال: GTA أو جي تي أو ماينكرافت"><div class="sgs-l" id="sgs-l" hidden></div></div><div id="sgs-pv"></div>'
-  +'<label>المنصة</label><div class="sgm-pf" id="sgf-p">'+sgPlats(pf)+'</div><label>نبذة عن اللعبة <small>(تُجلب تلقائياً وتقدر تعدّلها)</small></label><textarea id="sgf-d" maxlength="320" placeholder="اختر لعبة من القائمة لتُجلب نبذتها، أو اكتبها بنفسك."></textarea><p class="sgm-st" id="sgf-s"></p>'
+  +'<label>المنصة</label><div class="sgm-pf" id="sgf-p">'+sgPlats(pf)+'</div><label>نبذة عن اللعبة <small>(تجلب تلقائياً وتقدر تعدلها)</small></label><textarea id="sgf-d" maxlength="320" placeholder="اختر لعبة من القائمة لتجلب نبذتها، أو اكتبها بنفسك."></textarea><p class="sgm-st" id="sgf-s"></p>'
   +'<label>لماذا تستحق التعريب؟ <small>(اختياري)</small></label><textarea id="sgf-w" maxlength="280" placeholder="كم نصها؟ وليش ناقصتها العربية؟"></textarea><p class="sgm-er" id="sgf-e"></p><div class="sgm-row"><button type="submit" class="sgm-ok">أرسل الاقتراح</button><button type="button" class="sgm-no" data-x>إلغاء</button></div></form>',function(m){
   var inp=m.querySelector('#sgf-n'),lst=m.querySelector('#sgs-l'),pv=m.querySelector('#sgs-pv'),dsc=m.querySelector('#sgf-d'),stt=m.querySelector('#sgf-s'),cur=[],hi=-1,t=0;
   m.querySelector('[data-x]').onclick=sgCloseModal;
@@ -3370,7 +3370,7 @@ function sgAdd(){
    pv.innerHTML='<div class="sgs-pv"><img src="https://cdn.akamai.steamstatic.com/steam/apps/'+e.a+'/header.jpg" alt="" referrerpolicy="no-referrer"><div><b>'+esc(e.n)+'</b><button type="button" data-ch>تغيير</button></div></div>';
    pv.querySelector('[data-ch]').onclick=function(){sel=null;pv.innerHTML='';inp.value='';inp.focus();dsc.value='';stt.textContent=''};
    stt.textContent='جاري جلب نبذة اللعبة…';
-   sgDetails(e.a).then(function(d){if(my!==tok||!sel)return;if(d.ar)sel.ar=d.ar;if(d.desc&&!dsc.value.trim())dsc.value=d.desc;stt.textContent=d.desc?(d.src==='wiki'?'جُلبت النبذة من ويكيبيديا العربية، عدّلها إن شئت.':'جُلبت نبذة مختصرة، عدّلها إن شئت.'):'ما وجدنا نبذة عربية لهذه اللعبة، اكتبها إن أحببت.'})}
+   sgDetails(e.a).then(function(d){if(my!==tok||!sel)return;if(d.ar)sel.ar=d.ar;if(d.desc&&!dsc.value.trim())dsc.value=d.desc;stt.textContent=d.desc?(d.src==='wiki'?'جلبت النبذة من ويكيبيديا العربية، عدلها إن شئت.':'جلبت نبذة مختصرة، عدلها إن شئت.'):'ما وجدنا نبذة عربية لهذه اللعبة، اكتبها إن أحببت.'})}
   inp.addEventListener('input',function(){sel=null;tok++;pv.innerHTML='';clearTimeout(t);var q=inp.value;if(q.trim().length<2){close();return}
    t=setTimeout(function(){sgSearch(q).then(function(res){if(inp.value!==q)return;cur=res;hi=-1;draw(q.trim(),cur)})},90)});
   inp.addEventListener('keydown',function(e){var n=lst.querySelectorAll('.sgs-i');if(lst.hidden||!n.length)return;
@@ -3382,12 +3382,12 @@ function sgAdd(){
    var n=inp.value.trim(),w=m.querySelector('#sgf-w').value.trim(),d=dsc.value.trim(),er=m.querySelector('#sgf-e');
    if(n.length<2){er.textContent='اكتب اسم اللعبة أولاً.';return}
    var dup=SG.d.filter(function(s){return (sel&&s.app===sel.app)||((s.ar||'').toLowerCase()===n.toLowerCase())||((s.en||'').toLowerCase()===n.toLowerCase())})[0];
-   if(dup){er.textContent='هذه اللعبة مقترحة من قبل. أيّدها بدل تكرارها.';return}
+   if(dup){er.textContent='هذه اللعبة مقترحة من قبل. أيدها بدل تكرارها.';return}
    var u=sgUser(),isAr=/[ء-ي]/.test(n);
    var s={id:'s'+Date.now().toString(36),ar:sel?(sel.ar||''):(isAr?n:''),en:sel?sel.en:(isAr?'':n),app:sel?sel.app:0,pf:pf,by:u.name,byId:u.id,at:new Date().toISOString().slice(0,10),desc:d,why:w,st:'new',up:1,down:0,cm:[]};
    if(!s.ar&&!s.en)s.ar=n;
    SG.d.unshift(s);SG.v[u.id]=SG.v[u.id]||{};SG.v[u.id][s.id]=1;sgSave();sgCloseModal();SG.f='all';SG.sort='new';sgStats();sgGrid();
-   var c=document.getElementById('sg-'+s.id);if(c){c.scrollIntoView({block:'center'});c.classList.add('bump')}sgToast('وصل اقتراحك، وأُضيف تأييدك الأول')}})}
+   var c=document.getElementById('sg-'+s.id);if(c){c.scrollIntoView({block:'center'});c.classList.add('bump')}sgToast('وصل اقتراحك، وأضيف تأييدك الأول')}})}
 function sgVote(s,dir){
  var u=sgUser();if(!u){sgGate('للتأييد أو عدم التأييد اربط حسابك في دسكورد وكن عضواً في سيرفر مِداد.');return}
  var mv=SG.v[u.id]=SG.v[u.id]||{},cur=mv[s.id]||0;
@@ -3402,26 +3402,26 @@ function sgOwnPop(btn,s){
  var p=document.createElement('div');p.className='sg-pop';
  p.innerHTML='<h6>حالة الاقتراح</h6><div class="sts">'+Object.keys(SG_ST).map(function(k){return '<button type="button" data-ps="'+k+'" class="'+(s.st===k?'on':'')+'">'+SG_ST[k]+'</button>'}).join('')+'</div><button type="button" data-po="edit">تعديل التأييدات…</button><button type="button" data-po="zero">تصفير التأييدات</button><button type="button" data-po="del" class="dg">حذف الاقتراح بالكامل</button>';
  p.onclick=function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();
-  if(b.dataset.ps){s.st=b.dataset.ps;if(s.st==='in'&&!s.link)s.link='';sgSave();sgStats();sgGrid();sgToast('تغيّرت الحالة إلى «'+SG_ST[s.st]+'»');return}
+  if(b.dataset.ps){s.st=b.dataset.ps;if(s.st==='in'&&!s.link)s.link='';sgSave();sgStats();sgGrid();sgToast('تغيرت الحالة إلى «'+SG_ST[s.st]+'»');return}
   var a=b.dataset.po;p.remove();
-  if(a==='zero'){s.up=0;s.down=0;Object.keys(SG.v).forEach(function(k){delete SG.v[k][s.id]});sgSave();sgStats();sgGrid();sgToast('صُفّرت التأييدات')}
+  if(a==='zero'){s.up=0;s.down=0;Object.keys(SG.v).forEach(function(k){delete SG.v[k][s.id]});sgSave();sgStats();sgGrid();sgToast('صفرت التأييدات')}
   if(a==='edit')sgModal('<h2>تعديل التأييدات</h2><p>'+esc(s.ar||s.en)+'</p><form id="sge"><label>أبيها</label><input type="number" min="0" id="sge-u" value="'+s.up+'"><label>عدم تأييد</label><input type="number" min="0" id="sge-d" value="'+s.down+'"><div class="sgm-row"><button type="submit" class="sgm-ok">حفظ</button><button type="button" class="sgm-no" data-x>إلغاء</button></div></form>',function(m){
    m.querySelector('[data-x]').onclick=sgCloseModal;m.querySelector('#sge').onsubmit=function(e){e.preventDefault();s.up=Math.max(0,parseInt(m.querySelector('#sge-u').value)||0);s.down=Math.max(0,parseInt(m.querySelector('#sge-d').value)||0);Object.keys(SG.v).forEach(function(k){delete SG.v[k][s.id]});sgSave();sgCloseModal();sgStats();sgGrid()}});
-  if(a==='del')sgModal('<div class="sgm-c"><h2>حذف الاقتراح؟</h2><p>سيُحذف «'+esc(s.ar||s.en)+'» مع تأييداته وتعليقاته نهائياً.</p><div class="sgm-row"><button type="button" class="sgm-ok" style="background:linear-gradient(160deg,#e3a0a0,#b86767)" data-y>احذفه</button><button type="button" class="sgm-no" data-x>تراجع</button></div></div>',function(m){
-   m.querySelector('[data-x]').onclick=sgCloseModal;m.querySelector('[data-y]').onclick=function(){SG.d=SG.d.filter(function(x){return x!==s});sgSave();sgCloseModal();sgStats();sgGrid();sgToast('حُذف الاقتراح')}})};
+  if(a==='del')sgModal('<div class="sgm-c"><h2>حذف الاقتراح؟</h2><p>سيحذف «'+esc(s.ar||s.en)+'» مع تأييداته وتعليقاته نهائياً.</p><div class="sgm-row"><button type="button" class="sgm-ok" style="background:linear-gradient(160deg,#e3a0a0,#b86767)" data-y>احذفه</button><button type="button" class="sgm-no" data-x>تراجع</button></div></div>',function(m){
+   m.querySelector('[data-x]').onclick=sgCloseModal;m.querySelector('[data-y]').onclick=function(){SG.d=SG.d.filter(function(x){return x!==s});sgSave();sgCloseModal();sgStats();sgGrid();sgToast('حذف الاقتراح')}})};
  box.appendChild(p)}
 /* درج التعليقات */
 function sgDrawer(id,keepTop){
  var s=sgBy(id);if(!s)return;var u=sgUser(),owner=SG.mode==='owner';
  var old=document.getElementById('sgd'),sc=old&&old.querySelector('.sgd-l'),st=sc?sc.scrollTop:0,rp=old&&old.dataset.rp||'';if(old)old.remove();
  var tops=s.cm.filter(function(c){return !c.re}),rest=function(p){return s.cm.filter(function(c){return c.re===p})};
- var item=function(c,r){return '<div class="cmt'+(r?' rp':'')+(c.own?' own':'')+'" data-c="'+c.id+'">'+(c.own?sgAv(SG_USERS.owner,''):sgAv({name:c.by},''))+'<div><div class="cmt-h"><b>'+esc(c.by)+'</b>'+(c.own?'<span class="cmt-ow">مالك مِداد</span>':'')+'<time>'+sgDate(c.at)+'</time></div><p>'+esc(c.text)+'</p><div class="cmt-a">'+(u&&!r?'<button type="button" data-cr="'+c.id+'">ردّ</button>':'')+(owner?'<button type="button" class="dg" data-cd="'+c.id+'">حذف</button>':'')+'</div></div></div>'};
+ var item=function(c,r){return '<div class="cmt'+(r?' rp':'')+(c.own?' own':'')+'" data-c="'+c.id+'">'+(c.own?sgAv(SG_USERS.owner,''):sgAv({name:c.by},''))+'<div><div class="cmt-h"><b>'+esc(c.by)+'</b>'+(c.own?'<span class="cmt-ow">مالك مِداد</span>':'')+'<time>'+sgDate(c.at)+'</time></div><p>'+esc(c.text)+'</p><div class="cmt-a">'+(u&&!r?'<button type="button" data-cr="'+c.id+'">رد</button>':'')+(owner?'<button type="button" class="dg" data-cd="'+c.id+'">حذف</button>':'')+'</div></div></div>'};
  var list=tops.map(function(c){return item(c,0)+rest(c.id).map(function(r){return item(r,1)}).join('')}).join('');
  var rto=rp&&s.cm.filter(function(c){return c.id===rp})[0];
- var foot=u?'<div class="sgd-f">'+(rto?'<div class="sgd-rp"><span>ردّ على '+esc(rto.by)+'</span><button type="button" data-cx aria-label="إلغاء الرد">×</button></div>':'')+'<form id="sgcf"><textarea maxlength="500" placeholder="'+(owner?'اكتب ردّك كمالك لمِداد…':'اكتب تعليقك…')+'"></textarea><button type="submit">أرسل</button></form></div>'
-  :'<div class="sgd-f"><div class="sgd-lock">اربط دسكورد لتعلّق وتردّ.<br><button type="button" data-cl>تسجيل الدخول بدسكورد</button></div></div>';
+ var foot=u?'<div class="sgd-f">'+(rto?'<div class="sgd-rp"><span>رد على '+esc(rto.by)+'</span><button type="button" data-cx aria-label="إلغاء الرد">×</button></div>':'')+'<form id="sgcf"><textarea maxlength="500" placeholder="'+(owner?'اكتب ردك كمالك لمِداد…':'اكتب تعليقك…')+'"></textarea><button type="submit">أرسل</button></form></div>'
+  :'<div class="sgd-f"><div class="sgd-lock">اربط دسكورد لتعلق وترد.<br><button type="button" data-cl>تسجيل الدخول بدسكورد</button></div></div>';
  var d=document.createElement('div');d.className='sgd';d.id='sgd';d.dataset.id=id;d.dataset.rp=rp;
- d.innerHTML='<div class="sgd-p" role="dialog" aria-modal="true"><div class="sgd-h"><div><small>التعليقات</small><h3>'+esc(s.ar||s.en)+'</h3></div><button type="button" data-cc aria-label="إغلاق">×</button></div><div class="sgd-l">'+(list||'<div class="sgd-e"><b>لا حبر هنا بعد</b>كن أول من يعلّق على هذا الاقتراح.</div>')+'</div>'+foot+'</div>';
+ d.innerHTML='<div class="sgd-p" role="dialog" aria-modal="true"><div class="sgd-h"><div><small>التعليقات</small><h3>'+esc(s.ar||s.en)+'</h3></div><button type="button" data-cc aria-label="إغلاق">×</button></div><div class="sgd-l">'+(list||'<div class="sgd-e"><b>لا حبر هنا بعد</b>كن أول من يعلق على هذا الاقتراح.</div>')+'</div>'+foot+'</div>';
  d.addEventListener('mousedown',function(e){if(e.target===d)sgCloseDrawer()});
  d.onclick=function(e){var b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-cc'))sgCloseDrawer();
@@ -3442,9 +3442,9 @@ function sgCloseDrawer(){var d=document.getElementById('sgd');if(d)d.remove();do
 function suggestPage(){
  document.body.removeAttribute('data-world');stopTimer();sgLoad();SG.f='all';SG.sort='def';SG.q='';
  app.innerHTML='<div class="sg" id="sgpg"><a class="sg-back" href="#">&rarr; رجوع للرئيسية</a>'
-  +'<header class="sg-hd"><span class="sg-eb">اقتراحات المجتمع</span><h1>ديوان الاقتراحات</h1><p>هنا تُدوَّن أمنيات اللاعبين العرب. اقترح لعبة، وأيّد ما يعجبك، وعلّق وناقش، ومِن بين ما يعلو صوته نختار ما نكتبه بالحبر.</p><button type="button" class="sg-add" data-sg="add"><b>+</b>اقترح لعبة</button></header>'
+  +'<header class="sg-hd"><span class="sg-eb">اقتراحات المجتمع</span><h1>ديوان الاقتراحات</h1><p>هنا تدون أمنيات اللاعبين العرب. اقترح لعبة، وأيد ما يعجبك، وعلق وناقش، ومن بين ما يعلو صوته نختار ما نكتبه بالحبر.</p><button type="button" class="sg-add" data-sg="add"><b>+</b>اقترح لعبة</button></header>'
   +'<div class="sg-st" id="sgst"><div><b data-v="0">0</b><span>اقتراح</span></div><div><b data-v="0">0</b><span>تأييد</span></div><div><b data-v="0">0</b><span>جاري تعريبها</span></div><div><b data-v="0">0</b><span>دخلت مِداد</span></div></div>'
-  +'<h2 class="sg-h2">سطورٌ تنتظرُ حبرَها</h2><svg class="sg-ink" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C90 2 190 10 300 6S510 3 600 6V6.9C510 8 410 11 300 7S90 11 0 6.9Z" fill="#e6d49a"/></svg>'
+  +'<h2 class="sg-h2">سطور تنتظر حبرها</h2><svg class="sg-ink" viewBox="0 0 600 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6C90 2 190 10 300 6S510 3 600 6V6.9C510 8 410 11 300 7S90 11 0 6.9Z" fill="#e6d49a"/></svg>'
   +'<div class="sg-tools"><label class="sg-find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="sgq" placeholder="ابحث عن اسم لعبة…" autocomplete="off"></label><div class="sg-chips" id="sgchips"></div></div>'
   +'<div class="sg-grid" id="sggrid"></div></div>';
  sgStats();sgGrid();
@@ -3470,7 +3470,7 @@ function sgOutside(e){if(!document.getElementById('sgpg')){document.removeEventL
  document.addEventListener('click',function(e){var m=ab.querySelector('.au-menu');if(m&&!m.hidden&&!e.target.closest('#authbox'))m.hidden=true});
  pv.addEventListener('click',function(e){var b=e.target.closest('[data-pv]');if(!b)return;var k=b.dataset.pv;
   if(k==='toggle'){pv.dataset.o=pv.dataset.o==='1'?'0':'1';previewRender();return}
-  if(k==='reset'){try{localStorage.removeItem(SG_KEY);localStorage.removeItem(SG_VK)}catch(x){}sgLoad();SG.d=sgSeed();SG.v={};sgSave();if(document.getElementById('sgpg')){sgStats();sgGrid()}sgToast('أُعيدت البيانات التجريبية');return}
+  if(k==='reset'){try{localStorage.removeItem(SG_KEY);localStorage.removeItem(SG_VK)}catch(x){}sgLoad();SG.d=sgSeed();SG.v={};sgSave();if(document.getElementById('sgpg')){sgStats();sgGrid()}sgToast('أعيدت البيانات التجريبية');return}
   sgSetMode(k)});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.querySelector('.sgm'))sgCloseModal();else sgCloseDrawer()}});
 })();
