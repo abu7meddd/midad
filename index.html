@@ -50,8 +50,8 @@ nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;margin-inlin
 nav.top .in{max-width:1180px;margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
 .logo{display:flex;align-items:baseline;gap:10px;text-decoration:none}
 .logo b{font-family:var(--display);font-size:2rem;line-height:1;color:var(--gold)}
-.logo-mark{height:2.35rem;width:auto;display:block;align-self:center}
-.logo span{font-size:.92rem;color:var(--mute);letter-spacing:.04em}
+.logo-mark{height:1.7rem;width:auto;display:block}
+.logo span{font-size:.8rem;color:var(--mute);letter-spacing:.04em}
 .pill{font:inherit;font-weight:600;font-size:.92rem;background:var(--gold);color:var(--gold-ink);border:0;border-radius:99px;padding:8px 20px;cursor:pointer;text-decoration:none;display:inline-block}
 .pill.ghost{background:#ffffff12;color:var(--ink);border:1px solid #ffffff22}
 
@@ -1466,10 +1466,10 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 
 /* ===== المرحلة الأولى (طابع مِداد) ===== */
 .pill.ghost{background:#ffffff0d;color:var(--gold);border:1px solid #e6d49a66;backdrop-filter:blur(6px)}.pill.ghost:hover{background:#e6d49a1c}
-.wbig{display:grid;justify-items:center;gap:2px;margin-top:6px}.wbig strong{font-size:clamp(3rem,9vw,5.6rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 24px #000a)}.wbig span{color:#d8d2c4;font-size:1.05rem}
+.wbig{display:grid;justify-items:center;gap:2px;margin-top:6px}.wbig strong{font-size:clamp(2.4rem,5vw,3.6rem);font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 24px #000a)}.wbig span{color:#d8d2c4;font-size:.95rem}
 .stat small{display:block;font-size:.7rem;color:#a89f86;margin-top:2px}
 .fresh{width:min(1960px,98vw);justify-self:start;margin-inline-start:calc(50% - min(980px,49vw));display:grid;gap:18px;margin-top:34px;text-align:right}
-.fh{font-family:var(--body);font-weight:800;font-size:clamp(1.5rem,2.6vw,1.9rem);margin:0;color:#f3e6bd;text-shadow:0 2px 18px #000}.fh2{margin-top:16px}
+.fh{font-family:'Thmanyah','Rubik',sans-serif;font-weight:700;font-size:1.3rem;margin:0;color:#f3e6bd;text-shadow:0 2px 18px #000}.fh2{margin-top:16px}
 /* بطاقة «أحدث تعريب»: مقاسات مأخوذة من مثال أبو حميد (بطاقة 936px) ومحسوبة بنسبة عرضها */
 .frow{display:grid;grid-template-columns:minmax(0,936px);justify-content:center;gap:34px}
 .fb{display:block;container-type:inline-size;font-family:'Readex Pro','Rubik',sans-serif;text-decoration:none;color:inherit;border-radius:2.8cqw;padding:0;overflow:hidden;background:#111114;border:1px solid #ffffff12;box-shadow:0 30px 70px -34px #000;transition:transform .35s ease}
@@ -1484,15 +1484,16 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .fbtags{display:flex;flex-wrap:wrap;gap:.85cqw;margin-bottom:2.2cqw}.fbtags span{font-size:1.3cqw;font-weight:400;color:#dcd2b4;border:1px solid #e6d49a40;border-radius:999px;padding:.55em 1.2em;line-height:1.1}
 .fbbtn{margin-top:auto;text-align:center;font-weight:700;font-size:1.5cqw;color:var(--gold-ink);background:var(--grad);border-radius:999px;padding:.85em 1em;transition:filter .3s}.fb:hover .fbbtn{filter:brightness(1.1)}
 .fbshots{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;align-content:start}.fbshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.5cqw;display:block}
-.fbx{width:min(1500px,100%);justify-self:center;margin-top:40px}
-.fbx .fbart{aspect-ratio:886/203}
+.fresh>.fh2{width:min(1840px,96vw);justify-self:start;margin-inline-start:calc(50% - min(920px,48vw))}
+.fbe{display:block;width:min(1840px,96vw);justify-self:start;margin-inline-start:calc(50% - min(920px,48vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid #ffffff12;box-shadow:0 30px 70px -34px #000;background:#0b0b10}
+.fbe .fbart{aspect-ratio:1920/622;padding:0 3.2%}.fbe .fbbadge{top:22px;right:24px;font-size:1rem}
 .evlogo{display:grid;justify-items:center;gap:.35em}.evlogo img{display:block;width:430px;height:auto}.evlogo img:last-child{width:300px}
-.evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#fff;text-shadow:0 0 14px #ffffffb0,0 0 34px #ffffff55;letter-spacing:.01em}
+.evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#62c4d2;text-shadow:0 0 16px #62c4d266;letter-spacing:.01em}
 .evsolo{grid-template-columns:1fr}.evposter img{width:100%;border-radius:1.5cqw;display:block}
-.hero{min-height:0}.hero .copy{padding-block:0 300px;gap:0}
-.hbrand{min-height:calc(100svh - 56px);display:grid;align-content:center;justify-items:center;gap:22px;padding-block:70px}
-.wbig{margin-top:30px}.stats{margin-top:26px}.fresh{margin-top:80px}
-.hero::after{background:radial-gradient(70% 340px at 50% 320px,#0a0b0dc4 15%,#0a0b0d33 80%,transparent),linear-gradient(transparent calc(100% - 320px),var(--bg) 100%)}
+.hero .copy{padding-block:0 200px;gap:0}
+.hero::after{background:radial-gradient(60% 540px at 50% 330px,#0a0b0dd2 15%,#0a0b0d44 75%),radial-gradient(42% 300px at 50% 740px,#0a0b0db0 10%,#0a0b0d00 85%),linear-gradient(#0a0b0d40 0%,#0a0b0d40 55%,#0a0b0d99 78%,var(--bg) 100%)}
+.hbrand{display:grid;justify-items:center;gap:20px;padding-block:120px 0}
+.wbig{margin-top:34px}.stats{margin-top:18px}.fresh{margin-top:56px}
 @media (max-width:640px){.fbbody{grid-template-columns:1fr;padding:5cqw}.fbart{aspect-ratio:2.3/1}.fbtxt h3{font-size:5.5cqw}.fbtxt p{font-size:3.6cqw}.fbtags span{font-size:3cqw}.fbbtn{font-size:3.6cqw}.fbbadge{font-size:2.8cqw}}
 @media (max-width:760px){.frow{grid-template-columns:1fr}}
 /* تقييم مِداد: نجوم الكوكبة تُكتَب بالقلم، والجواب بخط الرقعة، والختم يُطبع */
@@ -1528,8 +1529,10 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 @font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Bold.otf) format('opentype');font-weight:700;font-display:swap}
 .rate h3,.rate .ravg,.rword,.rnote,.rfree,.rc h4,.rmsg{font-family:'Thmanyah','Rubik',sans-serif}
 .req2.reqx h3.rfree,.reqx .rc h4{font-family:'Thmanyah','Rubik',sans-serif;font-weight:700}
-.rate h3{font-weight:700;font-size:clamp(1.9rem,3.6vw,2.5rem)}.rword{font-weight:700;font-size:1.6rem;text-shadow:0 0 14px #d4af3733}.rate .ravg{font-weight:500;font-size:1rem}
-.rnote{font-weight:500;font-size:1.05rem}.rfree{font-weight:700;font-size:clamp(1.7rem,3.4vw,2.4rem)}.rc h4{font-weight:700;font-size:1.5rem}
+.req2.reqx h3.rfree{font-size:clamp(1.3rem,2.2vw,1.7rem)}
+.rate h3{font-weight:700;font-size:clamp(1.5rem,2.4vw,1.9rem)}.rword{font-weight:700;font-size:1.25rem;text-shadow:0 0 14px #d4af3733}.rate .ravg{font-weight:500;font-size:.92rem}
+.rnote{font-weight:500;font-size:.95rem}.rfree{font-weight:700;font-size:clamp(1.3rem,2.2vw,1.7rem)}.rc h4{font-weight:700;font-size:1.2rem}
+.rc p,.rate .pill,.rc .pill,.rmsg,.rsend{font-family:'Thmanyah','Rubik',sans-serif;font-weight:500}.rc p{font-size:.95rem}
 /* زر المكتبة الكاملة: كبسولة مدمجة بنجمتين بدل الشريط الطولي */
 .morebtn{width:auto;justify-self:center;border-radius:999px;padding:13px 34px;gap:14px;font-size:1.02rem;background:radial-gradient(120% 220% at 50% 120%,#e6d49a22,transparent 60%);border:1px solid #e6d49a66;box-shadow:0 0 0 5px #e6d49a0d,0 18px 40px -28px #000}
 #all>#morebtn.morebtn{width:max-content!important;max-width:100%!important;justify-self:center!important}
@@ -2534,7 +2537,7 @@ var STATS={words:null,downloads:null,visits:null,api:''};
 /* الحدث الأبرز: للتوسعات الكبيرة فقط. art = بوستر الحدث (استبدل الملف img/event-silksong.jpg بالبوستر المعرّب ولا يلزم تعديل الكود)؛ href يفعّل زر التفاصيل عند توفر صفحة التعريب */
 var EVENT={id:'',art:'img/event-silksong.jpg',
  logoHtml:'<span class="evlogo"><img src="img/event-silksong-logo-top.png" alt="الفارس الأجوف: أغنية الحرير"><b>بحر الأسى</b><img src="img/event-silksong-logo-bot.png" alt=""></span>',
- title:'توسعة «بحر الأسى»',desc:'توسعة سيلك سونغ الجديدة، تصدر في 11 ديسمبر.',tags:['توسعة','11 ديسمبر'],poster:'',shots:[],href:''};
+ badge:'قريباً في مِداد',href:''};
 function fmtN(n){return Number(n).toLocaleString('en-US')}
 function heroStatsHTML(){
   var ng=GAMES.filter(function(g){return !g.guest}).length,w=STATS.words;
@@ -2552,10 +2555,8 @@ function freshHTML(){
      '<div class="fbbody"><div class="fbtxt"><h3>'+esc(g.ar)+'</h3><p>'+esc(g.blurb.replace(/\s*\([A-Za-z0-9 :'\-&.]+\)/g,''))+'</p><div class="fbtags">'+(g.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+(g.lines?'<span>'+fmtN(g.lines)+' نصاً</span>':'')+'</div><span class="fbbtn">التفاصيل وطريقة التثبيت</span></div>'+
      '<div class="fbshots">'+a.shots.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join('')+'</div></div></a>'}).join('');
   /* الحدث الأبرز: بطاقة بعرض البطاقتين معاً، للتوسعات (DLC) والتحديثات الضخمة فقط. تُملأ من EVENT: {id,art,logo,title,desc,href} */
-  var ev='';if(EVENT.art){var eg=EVENT.id&&gById(EVENT.id),lg=EVENT.logoHtml||(eg?logoHTML(eg):''),eh=EVENT.href||(eg?'#'+eg.id:''),
-    media=EVENT.poster?'<div class="evposter"><img src="'+EVENT.poster+'" alt=""></div>':(EVENT.shots&&EVENT.shots.length?'<div class="fbshots">'+EVENT.shots.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join('')+'</div>':'');
-    ev='<'+(eh?'a href="'+eh+'"':'div')+' class="fb fbx"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fbbadge">الحدث الأبرز</span><span class="fblogo">'+lg+'</span></div>'+
-     '<div class="fbbody'+(media?'':' evsolo')+'"><div class="fbtxt"><h3>'+esc(EVENT.title||'')+'</h3>'+(EVENT.desc?'<p>'+esc(EVENT.desc)+'</p>':'')+'<div class="fbtags">'+(EVENT.tags||[]).map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+(eh?'<span class="fbbtn">التفاصيل وطريقة التثبيت</span>':'')+'</div>'+media+'</div></'+(eh?'a':'div')+'>'}
+  var ev='';if(EVENT.art){var eg=EVENT.id&&gById(EVENT.id),lg=EVENT.logoHtml||(eg?logoHTML(eg):''),eh=EVENT.href||(eg?'#'+eg.id:'');
+    ev='<h2 class="fh fh2">الحدث الأبرز</h2><'+(eh?'a href="'+eh+'"':'div')+' class="fbe"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fbbadge">'+esc(EVENT.badge||'الحدث الأبرز')+'</span><span class="fblogo">'+lg+'</span></div></'+(eh?'a':'div')+'>'}
   return '<div class="fresh"><div class="frow">'+cards+'</div>'+ev+'</div>';
 }
 /* خلفية الهيرو: صفوف بعدد يملأ ارتفاع الهيرو كله، وكل صورة تظهر مرة واحدة في صف واحد (بلا تكرار) ما دامت الصور تكفي */
@@ -2568,7 +2569,7 @@ function buildRows(){
     var one=rot.map(function(u){return '<img src="'+u+'" alt="">'}).join('');return '<div class="row" style="animation-duration:'+(per*5)+'s">'+one+one+'</div>'}).join('');
 }
 window.addEventListener('resize',function(){clearTimeout(window._br);window._br=setTimeout(buildRows,300)});
-function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;l.style.zoom=Math.min(art.clientWidth*.4/w,art.clientHeight*.8/h).toFixed(3)})}
+function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;var ev=!!l.closest('.fbe');l.style.zoom=Math.min(art.clientWidth*(ev?.3:.4)/w,art.clientHeight*(ev?.52:.8)/h).toFixed(3)})}
 window.addEventListener('resize',function(){clearTimeout(window._ff);window._ff=setTimeout(fitFresh,120)});
 function initStats(){fitFresh();setTimeout(fitFresh,400);setTimeout(fitFresh,1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFresh);if(!STATS.api)return;fetch(STATS.api+'/stats').then(function(r){return r.json()}).then(function(j){[['st-dl',j.downloads],['st-vis',j.visits],['st-words',j.words]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1]!=null)el.textContent=(x[0]==='st-words'?'+':'')+fmtN(x[1])})}).catch(function(){})}
 var RATE={api:''};
