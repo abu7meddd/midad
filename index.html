@@ -688,8 +688,10 @@ body[data-world] .navcap{display:none}
 .blog li>a{grid-area:a}.blog li>.bdg{grid-area:b}.blog li>time{grid-area:t;justify-self:end}.blog li>.n{grid-area:n}
 .blog li:first-child{border-top:0}
 .blog .bdg{font-size:.72rem;font-weight:600;padding:3px 11px;border-radius:99px;white-space:nowrap}
-.bdg.add{background:#e6d49a;color:var(--gold-ink);border:1px solid #e6d49a}
-.bdg.upd{background:#e6d49a1a;color:var(--gold);border:1px solid #e6d49a55}
+.bdg.add{background:#e6d49a2e;color:#e9dcae;border:1px solid #e6d49a70}
+.bdg.upd{background:#e6d49a14;color:#cdbf8f;border:1px solid #e6d49a40}
+.bdg{transform:translateZ(0);backface-visibility:hidden;-webkit-font-smoothing:antialiased}
+.nlog li,.nlog .av{transform:translateZ(0);backface-visibility:hidden}
 .blog a{text-decoration:none;font-weight:700;font-size:1.05rem;color:#f3e6bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.blog a:hover{color:var(--gold)}
 .blog time{color:var(--mute);font-size:.78rem;white-space:nowrap}
 .blog .n{color:#b9b5c6;font-size:.86rem;line-height:1.6}
@@ -1591,6 +1593,7 @@ footer.ft{flex-direction:row;flex-wrap:nowrap;justify-content:space-between;alig
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 
+<div id="veil" class="on boot" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;background:#0a0b0d"></div>
 <nav class="top"><div class="in">
   <a class="logo" href="#" aria-label="مِداد"><img class="logo-mark" src="brand/midad-nav.png" alt="مِداد"><span>تعريبات أبو حميد</span></a>
   <span class="nav-end"><a class="nav-x" href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" aria-label="حسابي في إكس: أخبار وتحديثات مِداد" title="تابعني في إكس"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="nxg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6d49a"/><stop offset="1" stop-color="#e6d49a00"/></radialGradient></defs><circle class="nx-halo" cx="24" cy="24" r="17" fill="url(#nxg)"/><path class="nx-x" d="M33.6 9h5.2L27.4 22.1 40.8 39h-10.5l-8.2-10.7L12.7 39H7.5l12.2-14L6.9 9h10.8l7.4 9.8zm-1.8 27h2.9L15.9 11.9H12.8z" fill="#e6d49a"/><circle class="nx-core" cx="24" cy="24" r="3" fill="#fff8dc"/></svg></a>
@@ -2818,15 +2821,50 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=tr
 var HOMESECS=['all','request','vault','mods','lab','const','bento','cozy','nums'];
 var _sm={},_sk='H',_pg=0;function _key(id){return GAMES.some(function(x){return x.id===id})||/^rb-/.test(id)?id:'H'}_sk=_key(location.hash.replace('#',''));try{history.scrollRestoration='manual'}catch(e){}
 window.addEventListener('scroll',function(){_sm[_sk]=window.scrollY},{passive:true});
-function restoreY(y){var n=0;(function t(){window.scrollTo(0,y);if(++n<8&&Math.abs(window.scrollY-y)>3)setTimeout(t,120)})()}
-function route(){var id=location.hash.replace('#',''),_k=_key(id),_prev=(_k==='H'&&id===''&&_pg)?_sm.H:0;_pg=_k!=='H';_sk=_k;var _rs=function(){if(_prev>0)restoreY(_prev);else window.scrollTo(0,0)},wg0=document.getElementById('wglow');if(wg0&&id&&HOMESECS.indexOf(id)<0){wg0.style.setProperty('--wc','#00000000');gcol=''}
+function jumpY(y){window.scrollTo({top:y,left:0,behavior:'instant'})}
+function restoreY(y){var n=0;app.style.minHeight=(y+innerHeight)+'px';(function t(){jumpY(y);if(++n<8&&Math.abs(window.scrollY-y)>3)setTimeout(t,120);else app.style.minHeight=''})()}
+function route(){var id=location.hash.replace('#',''),_k=_key(id),_prev=(_k==='H'&&id===''&&_pg)?_sm.H:0;_pg=_k!=='H';_sk=_k;var _rs=function(){if(_prev>0)restoreY(_prev);else jumpY(0)},wg0=document.getElementById('wglow');if(wg0&&id&&HOMESECS.indexOf(id)<0){wg0.style.setProperty('--wc','#00000000');gcol=''}
   var rbm=/^rb-(.+)$/.exec(id),rg=rbm&&GAMES.filter(function(x){return x.id===rbm[1]})[0];
   if(rg&&RB[rg.id]){rbPage(rg,RB[rg.id]);document.title='رجوع لنسخة التعريب: '+rg.ar+' | مِداد';return}
   var g=GAMES.filter(function(x){return x.id===id})[0];
-  if(g){detail(g);document.title=g.ar+' | مِداد';window.scrollTo(0,0);spy()}
-  else{home();document.title='مِداد';if(_prev>0)restoreY(_prev);else if(HOMESECS.indexOf(id)>=0){var el=document.getElementById(id);if(el)el.scrollIntoView()}else window.scrollTo(0,0)}
+  if(g){detail(g);document.title=g.ar+' | مِداد';jumpY(0);spy()}
+  else{if(_prev>0)app.style.minHeight=(_prev+innerHeight)+'px';home();document.title='مِداد';if(_prev>0)restoreY(_prev);else if(HOMESECS.indexOf(id)>=0){var el=document.getElementById(id);if(el)el.scrollIntoView()}else jumpY(0)}
 }
 window.addEventListener('hashchange',function(){route();setTimeout(buildMural,500)});window.addEventListener('resize',function(){clearTimeout(window._mr);window._mr=setTimeout(buildMural,300)});route();setTimeout(buildMural,600);setTimeout(buildMural,2500);
+/* ستارة الحبر: صفحة سوداء بكلمات ذهبية متبعثرة لجزء من الثانية عند فتح أي لعبة، تغطي تبديل الصفحة */
+(function(){
+  var css=document.createElement('style');css.textContent='#veil{position:fixed;inset:0;z-index:9999;background:#0a0b0d;opacity:0;visibility:hidden;pointer-events:none;overflow:hidden;transition:opacity .16s ease-out,visibility 0s .16s}'+
+   '#veil.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .16s ease-out,visibility 0s}#veil.out{transition:opacity .3s ease-in,visibility 0s .3s}'+
+   '#veil::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,#e6d49a14,transparent 70%)}'+
+   '#veil span{position:absolute;white-space:nowrap;font-family:"Aref Ruqaa","Amiri",serif;font-weight:700;color:#e6d49a;opacity:0;filter:blur(6px);transform:scale(1.12) rotate(var(--r,0deg))}'+
+   '#veil.on span{animation:veilw .42s ease-out forwards;animation-delay:var(--d,0s)}'+
+   '@keyframes veilw{to{opacity:var(--o,.6);filter:blur(0);transform:scale(1) rotate(var(--r,0deg))}}'+
+   '@media (prefers-reduced-motion:reduce){#veil{display:none}}';
+  document.head.appendChild(css);
+  css.textContent+='#veil .ttl{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:.5em;text-align:center;opacity:0;filter:blur(10px);transform:scale(1.06);text-shadow:0 0 40px #0a0b0d,0 0 18px #0a0b0d}'+
+   '#veil.on .ttl{animation:veilt .9s .35s ease-out forwards}@keyframes veilt{to{opacity:1;filter:blur(0);transform:none}}'+
+   '#veil .ttl b{font:700 clamp(4.6rem,13vw,13rem)/1.1 "Aref Ruqaa","Amiri",serif;color:#f1e3b0}'+
+   '#veil .ttl i{font:500 clamp(1.4rem,3.2vw,3.2rem)/1.4 "Thmanyah","Amiri",serif;font-style:normal;color:#e6d49a;letter-spacing:.04em}'+
+   '#veil.boot{transition:opacity .5s ease-in,visibility 0s .5s}';
+  var v=document.getElementById('veil');if(!v){v=document.createElement('div');v.id='veil';v.setAttribute('aria-hidden','true');document.body.appendChild(v)}
+  var words=[];QUOTES.forEach(function(q){q[0].split(/[|\s]+/).forEach(function(w){w=w.replace(/[^ء-يً-ْ]/g,'');if(w.length>2)words.push(w)})});
+  var busy=false;
+  function build(){var W=innerWidth,h='',n=W<700?16:W>1800?44:30;for(var i=0;i<n;i++){var w=words[Math.random()*words.length|0],s=W<700?1.1+Math.random()*1.1:W>1800?2.4+Math.random()*3.4:1.5+Math.random()*2.1;
+    var px=Math.random()*92-4,py=Math.random()*94;if(v.classList.contains('boot')&&px>14&&px<62&&py>26&&py<66){i--;continue}
+    h+='<span style="right:'+px.toFixed(1)+'%;top:'+py.toFixed(1)+'%;font-size:'+s.toFixed(2)+'rem;--r:'+(Math.random()*14-7).toFixed(1)+'deg;--o:'+(.18+Math.random()*.6).toFixed(2)+';--d:'+(Math.random()*.2).toFixed(2)+'s">'+w+'</span>'}v.innerHTML=h}
+  window.inkVeil=function(cb){if(busy){cb();return}busy=true;build();v.classList.remove('out');void v.offsetWidth;v.classList.add('on');
+    setTimeout(function(){cb();},170);
+    setTimeout(function(){v.classList.add('out');v.classList.remove('on');setTimeout(function(){busy=false;v.innerHTML=''},320)},560)};
+  document.addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
+    if(!id||location.hash.slice(1)===id||!GAMES.some(function(x){return x.id===id}))return;
+    e.preventDefault();window.inkVeil(function(){location.hash=id})});
+  /* دخولية الموقع: نفس الستارة، وتظهر «مِداد» و«تعريبات أبو حميد» مقروءتين نحو ثانيتين ونصف */
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.className='';v.removeAttribute('style');v.innerHTML=''}
+  else{busy=true;build();v.insertAdjacentHTML('beforeend','<div class="ttl"><b>مِداد</b><i>تعريبات أبو حميد</i></div>');
+    var done=0,fin=function(){if(done)return;done=1;v.classList.add('out');v.classList.remove('on');setTimeout(function(){busy=false;v.innerHTML='';v.classList.remove('boot','out');v.removeAttribute('style')},560)};
+    setTimeout(fin,2600)}
+})();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-dlx]');if(!a)return;e.preventDefault();
   var d=document.getElementById('dlx');document.getElementById('dlx-go').href=a.href;d.hidden=false;document.getElementById('dlx-go').focus({preventScroll:true})});
 (function(){var d=document.getElementById('dlx');if(!d)return;function cl(){d.hidden=true}
