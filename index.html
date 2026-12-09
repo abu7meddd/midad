@@ -1572,14 +1572,21 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .vwall p{margin:0;white-space:nowrap;font-family:var(--display);font-size:1.2rem;color:#e6d49a;opacity:.26;transform:translateX(var(--o,0))}
 .rfwrap .rfree{position:relative;margin:0;text-shadow:0 2px 24px #000}
 
-.rate{width:min(1700px,96vw);margin-inline-start:calc(50% - min(850px,48vw))}
-.rgrid{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;gap:24px;align-items:center}
+.rgrid{display:grid;grid-template-columns:minmax(0,620px);justify-content:center}
 .rdh img{width:100%;max-width:520px;display:block;opacity:.92}.rdh{justify-self:start}
 .rmain{position:relative}
 @media (max-width:1100px){.rgrid{grid-template-columns:1fr}.rdh{justify-self:center;order:2}.rdh img{max-width:420px}}
 /* سجل التعريبات: صور مربعة */
 .nlog li{grid-template-columns:76px 1fr}
 .nlog .av{width:76px;height:76px;border-radius:14px;background:var(--a) center 30%/cover;border:1px solid #e6d49a44;box-shadow:none}
+
+/* الأذكار: صغيرة في أسفل الصفحة يميناً */
+.ft{align-items:center}.ft-dh{width:min(250px,60vw);height:auto;opacity:.9;display:block}
+/* كل تحفنا: أقرب لأزرار تحف مِداد */
+#all>.fbar{margin-top:-84px}
+
+footer.ft{flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:24px}.ft-txt{display:grid;gap:10px;justify-items:center;flex:1}
+@media (max-width:760px){footer.ft{flex-direction:column}.ft-dh{order:2}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -1607,12 +1614,15 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 <nav class="navcap" id="navcap" aria-label="أقسام الصفحة"><i class="ind" aria-hidden="true"></i><a href="#all" data-s="all">التعريبات</a><a href="#vault" data-s="vault">السلاسل</a><a href="#lab" data-s="lab">عوالمنا</a><!--SHOW_CONST<a href="#const" data-s="const">الكوكبة</a>--><a href="#bento" data-s="bento">أخبار مِداد</a><a href="#cozy" data-s="cozy">طلب تعريب</a></nav>
 <div id="wglow" aria-hidden="true"></div><div id="app"></div>
 <div class="wrap"><footer class="ft">
+  <img class="ft-dh" src="img/dhikr.png" alt="سبحان الله عدد ما خلق، سبحان الله ملء ما خلق، سبحان الله عدد ما في السموات والأرض، سبحان الله ملء ما في السموات والأرض، سبحان الله عدد ما أحصى كتابه، سبحان الله ملء ما أحصى كتابه، سبحان الله عدد كل شيء، سبحان الله ملء كل شيء" loading="lazy">
+  <div class="ft-txt">
   <div class="ft-links" role="navigation" aria-label="روابط المعلومات">
     <a href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" class="ft-x" aria-label="حسابي في إكس"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M18.2 2.5h3.3l-7.2 8.3 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.5h6.8l4.7 6.2zm-1.2 17.5h1.8L7.1 4.4H5.2z"/></svg>حسابي في إكس @abu7meddd</a>
     <a href="#about" data-info="about">عن مِداد</a>
     <a href="#contact" data-info="contact">تواصل معنا</a>
   </div>
   <span class="ft-c">© مِداد · تعريبات أبو حميد وأصدقائه · جميع الحقوق محفوظة</span>
+  </div>
 </footer></div>
 <div id="info" class="info" hidden role="dialog" aria-modal="true" aria-labelledby="info-t"><div class="info-box"><button type="button" class="info-x" aria-label="إغلاق">×</button><h2 id="info-t"></h2><div id="info-b"></div></div></div>
 <div id="lb" class="lb" hidden></div>
@@ -2589,7 +2599,7 @@ var obsLab=null;
 var STATS={words:null,downloads:null,visits:null,api:''};
 /* الحدث الأبرز: للتوسعات الكبيرة فقط. art = بوستر الحدث (استبدل الملف img/event-silksong.jpg بالبوستر المعرّب ولا يلزم تعديل الكود)؛ href يفعّل زر التفاصيل عند توفر صفحة التعريب */
 var EVENT={id:'',art:'img/event-silksong.png',
- logoHtml:'<img class="evl" src="img/event-silksong-logo.png" alt="الفارس الأجوف: أغنية الحرير: بحر الأسى">',
+ logoHtml:'<img class="evl" src="img/event-silksong-logo-1100.png" alt="الفارس الأجوف: أغنية الحرير: بحر الأسى">',
  badge:'قريباً في مِداد',href:''};
 function fmtN(n){return Number(n).toLocaleString('en-US')}
 function heroStatsHTML(){
@@ -2630,11 +2640,11 @@ var RATEW=['','نقبل نقدك بصدرٍ رحب','سنجتهد أكثر','ف�
 var RATEP=['','اكتب لنا سبب تقييمك…','اكتب لنا ما تنصحنا بتطويره…','ما الذي ينقص مِداد في نظرك؟','ما الذي أعجبك؟ وما الذي نزيده؟','شاركنا ما أحببته في مِداد…'];
 function rateHTML(){
   var star='<svg viewBox="-15 -15 30 30" aria-hidden="true"><path class="sk" pathLength="1" d="M0-13C1.4-4.6 4.6-1.4 13 0C4.6 1.4 1.4 4.6 0 13C-1.4 4.6-4.6 1.4-13 0C-4.6-1.4-1.4-4.6 0-13Z"/></svg>';
-  return '<section class="rate" id="rate" aria-label="تقييم الموقع"><div class="rgrid"><div class="rdh"><img src="img/dhikr.png" alt="سبحان الله عدد ما خلق، سبحان الله ملء ما خلق، سبحان الله عدد ما في السموات والأرض، سبحان الله ملء ما في السموات والأرض، سبحان الله عدد ما أحصى كتابه، سبحان الله ملء ما أحصى كتابه، سبحان الله عدد كل شيء، سبحان الله ملء كل شيء" loading="lazy"></div><div class="rmain"><h3>خُطَّ رأيك بالمِداد</h3><p class="ravg" id="ravg">نجمةٌ تُضيء… وكلمةٌ تبقى. كن أول من يترك أثره.</p>'+
+  return '<section class="rate" id="rate" aria-label="تقييم الموقع"><div class="rgrid"><div class="rmain"><h3>خُطَّ رأيك بالمِداد</h3><p class="ravg" id="ravg">نجمةٌ تُضيء… وكلمةٌ تبقى. كن أول من يترك أثره.</p>'+
    '<div class="rstars" id="rstars" role="radiogroup" aria-label="اختر تقييمك">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" aria-label="'+i+' من 5" data-v="'+i+'">'+star+'</button>'}).join('')+'</div>'+
    '<div class="rword" id="rword" aria-live="polite"></div>'+
    '<textarea class="rnote" id="rnote" rows="1" maxlength="400" placeholder="كلمتك بالمِداد (اختياري)…"></textarea>'+
-   '<div class="ract"><button type="button" class="pill rsend" id="rsend">اختم رأيك</button><img class="rseal" src="brand/midad-wordmark.png" alt="ختم مِداد"><span class="rmsg" id="rmsg" aria-live="polite"></span></div></div><div class="rsp"></div></div></section>';
+   '<div class="ract"><button type="button" class="pill rsend" id="rsend">اختم رأيك</button><img class="rseal" src="brand/midad-wordmark.png" alt="ختم مِداد"><span class="rmsg" id="rmsg" aria-live="polite"></span></div></div></div></section>';
 }
 var SCL='مدادكتبحرفقلمنصتعريبلغةحبرنقشخطسيفوهزإقرأ';
 function scatter(btn,n){
