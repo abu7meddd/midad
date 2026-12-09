@@ -323,9 +323,9 @@ body[data-world="pbz"]{--w-bg:#0a0b0d;--w-ink:#f2eee6;--w-mute:#a9a6a0;--w-nav-b
 /* cozy corner: interactive tea + Johnny */
 .cozy{margin-top:70px}
 .cozy .hd2{text-align:center}
-.cscene{display:grid;grid-template-columns:1.62fr 1fr;gap:18px;margin-top:22px;align-items:stretch}
-.asc3{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000;aspect-ratio:666/360}
-.asc{position:absolute;inset:0;overflow:hidden}.asc video{position:absolute;display:block;max-width:none;image-rendering:auto}
+.cscene{display:grid;grid-template-columns:1fr 1.55fr;gap:18px;margin-top:22px;align-items:stretch}
+.asc3{position:relative;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#000;aspect-ratio:480/576}
+.asc{position:absolute;inset:0;overflow:hidden}.asc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tea3{border:1px solid var(--line);background:radial-gradient(110% 80% at 50% 0%,#17191f,#0d0e11 70%);border-radius:22px;padding:18px 18px 22px;display:grid;gap:10px;justify-items:center;touch-action:pan-y}
 .tea3 svg{width:100%;max-width:380px;height:auto;display:block;overflow:visible}
 .tea3 .pot{cursor:grab;touch-action:none}.tea3 .pot:active{cursor:grabbing}
@@ -1571,6 +1571,15 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .vwall{position:absolute;inset:0;z-index:-1;display:grid;align-content:center;gap:8px;pointer-events:none;-webkit-mask-image:radial-gradient(90% 110% at 50% 50%,#000 40%,transparent 100%);mask-image:radial-gradient(90% 110% at 50% 50%,#000 40%,transparent 100%)}
 .vwall p{margin:0;white-space:nowrap;font-family:var(--display);font-size:1.2rem;color:#e6d49a;opacity:.26;transform:translateX(var(--o,0))}
 .rfwrap .rfree{position:relative;margin:0;text-shadow:0 2px 24px #000}
+
+.rate{width:min(1700px,96vw);margin-inline-start:calc(50% - min(850px,48vw))}
+.rgrid{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;gap:24px;align-items:center}
+.rdh img{width:100%;max-width:520px;display:block;opacity:.92}.rdh{justify-self:start}
+.rmain{position:relative}
+@media (max-width:1100px){.rgrid{grid-template-columns:1fr}.rdh{justify-self:center;order:2}.rdh img{max-width:420px}}
+/* سجل التعريبات: صور مربعة */
+.nlog li{grid-template-columns:76px 1fr}
+.nlog .av{width:76px;height:76px;border-radius:14px;background:var(--a) center 30%/cover;border:1px solid #e6d49a44;box-shadow:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -1907,7 +1916,7 @@ function logShow(e){return e.t==='إضافة'||!/بدل المثبّت|بدل ا
 function bentoHTML(){
   var log=LOG.filter(logShow),
       lu=log.filter(function(x){return x.t==='تحديث'&&gById(x.id)})[0];
-  function li(e){var g=gById(e.id),up=e.t==='تحديث';return '<li><a class="av" href="#'+g.id+'" style="--a:url('+cimg(g,'hero')+')" aria-label="'+esc(g.ar)+'"></a><div class="lbd"><div class="lt"><a href="#'+g.id+'">'+esc(g.ar)+'</a><span class="bdg '+(up?'upd':'add')+'">'+e.t+'</span><time>'+arD(e.d)+'</time></div><p class="n">'+esc(cleanN(e.n))+'</p></div></li>'}
+  function li(e){var g=gById(e.id),up=e.t==='تحديث';return '<li><a class="av" href="#'+g.id+'" style="--a:url('+heroArt(g)+')" aria-label="'+esc(g.ar)+'"></a><div class="lbd"><div class="lt"><a href="#'+g.id+'">'+esc(g.ar)+'</a><span class="bdg '+(up?'upd':'add')+'">'+e.t+'</span><time>'+arD(e.d)+'</time></div><p class="n">'+esc(cleanN(e.n))+'</p></div></li>'}
   var head=log.slice(0,5),rest=log.slice(5);
   var days=Math.max(1,Math.floor((Date.now()-new Date(SINCE+'T00:00:00'))/864e5)+1);
   function n(v,l){return '<div class="num"><strong data-to="'+v+'">0</strong><span>'+l+'</span></div>'}
@@ -2014,13 +2023,11 @@ function modHTML(g){
 function cozyHTML(){
   var bars='';for(var i=0;i<14;i++)bars+='<i style="--t:'+(0.8+((i*37)%9)/10).toFixed(2)+'s;--dl:-'+((i*53)%11/10).toFixed(1)+'s;--h:'+(0.45+((i*29)%6)/10).toFixed(2)+'"></i>';
   return '<section class="cozy" id="cozy" style="scroll-margin-top:80px" aria-label="ركن الراحة"><div class="hd2"><h2 class="sec">ركن الراحة</h2><p class="sub" style="margin-bottom:0">خلّ جوني يعزف لك.</p></div><div class="cscene">'+
-  '<div class="asc3"><div class="asc" id="asc"><video muted loop playsinline preload="metadata" src="img/ascii-scene.mp4" aria-label="مشهد من الرسوم المتحركة بحروف ملوّنة"></video></div></div>'+
+  '<div class="asc3"><div class="asc" id="asc"><video muted loop playsinline preload="metadata" src="img/cozy-clip.mp4" aria-label="مشهد هادئ: شجرة صفصاف وأرجوحة بجانب بحيرة"></video></div></div>'+
   '<figure class="jo"><img src="img/johnny.gif" alt="جوني سيلفرهاند يعزف على الجيتار" loading="lazy"><div class="viz" aria-hidden="true">'+bars+'</div></figure>'+
   '</div></section>';
 }
 function initAscii(){var box=document.getElementById('asc');if(!box||box._on)return;box._on=1;var v=box.querySelector('video');
-  function fit(){var W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;var k=Math.max(W/666,H/360);v.style.width=(666*k)+'px';v.style.height=(576*k)+'px';v.style.left=((W-666*k)/2)+'px';v.style.top=(-15*k+(H-360*k)/2)+'px'}
-  fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(box);else window.addEventListener('resize',fit);
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){es[0].isIntersecting?v.play().catch(function(){}):v.pause()},{threshold:.15}).observe(box);else v.play().catch(function(){});}
 function initTea(){initAscii();
   var box=document.getElementById('tea3');if(!box||box._on)return;box._on=1;
@@ -2623,11 +2630,11 @@ var RATEW=['','نقبل نقدك بصدرٍ رحب','سنجتهد أكثر','ف�
 var RATEP=['','اكتب لنا سبب تقييمك…','اكتب لنا ما تنصحنا بتطويره…','ما الذي ينقص مِداد في نظرك؟','ما الذي أعجبك؟ وما الذي نزيده؟','شاركنا ما أحببته في مِداد…'];
 function rateHTML(){
   var star='<svg viewBox="-15 -15 30 30" aria-hidden="true"><path class="sk" pathLength="1" d="M0-13C1.4-4.6 4.6-1.4 13 0C4.6 1.4 1.4 4.6 0 13C-1.4 4.6-4.6 1.4-13 0C-4.6-1.4-1.4-4.6 0-13Z"/></svg>';
-  return '<section class="rate" id="rate" aria-label="تقييم الموقع"><h3>خُطَّ رأيك بالمِداد</h3><p class="ravg" id="ravg">نجمةٌ تُضيء… وكلمةٌ تبقى. كن أول من يترك أثره.</p>'+
+  return '<section class="rate" id="rate" aria-label="تقييم الموقع"><div class="rgrid"><div class="rdh"><img src="img/dhikr.png" alt="سبحان الله عدد ما خلق، سبحان الله ملء ما خلق، سبحان الله عدد ما في السموات والأرض، سبحان الله ملء ما في السموات والأرض، سبحان الله عدد ما أحصى كتابه، سبحان الله ملء ما أحصى كتابه، سبحان الله عدد كل شيء، سبحان الله ملء كل شيء" loading="lazy"></div><div class="rmain"><h3>خُطَّ رأيك بالمِداد</h3><p class="ravg" id="ravg">نجمةٌ تُضيء… وكلمةٌ تبقى. كن أول من يترك أثره.</p>'+
    '<div class="rstars" id="rstars" role="radiogroup" aria-label="اختر تقييمك">'+[1,2,3,4,5].map(function(i){return '<button type="button" role="radio" aria-checked="false" aria-label="'+i+' من 5" data-v="'+i+'">'+star+'</button>'}).join('')+'</div>'+
    '<div class="rword" id="rword" aria-live="polite"></div>'+
    '<textarea class="rnote" id="rnote" rows="1" maxlength="400" placeholder="كلمتك بالمِداد (اختياري)…"></textarea>'+
-   '<div class="ract"><button type="button" class="pill rsend" id="rsend">اختم رأيك</button><img class="rseal" src="brand/midad-wordmark.png" alt="ختم مِداد"><span class="rmsg" id="rmsg" aria-live="polite"></span></div></section>';
+   '<div class="ract"><button type="button" class="pill rsend" id="rsend">اختم رأيك</button><img class="rseal" src="brand/midad-wordmark.png" alt="ختم مِداد"><span class="rmsg" id="rmsg" aria-live="polite"></span></div></div><div class="rsp"></div></div></section>';
 }
 var SCL='مدادكتبحرفقلمنصتعريبلغةحبرنقشخطسيفوهزإقرأ';
 function scatter(btn,n){
@@ -2678,8 +2685,8 @@ function home(){document.body.removeAttribute('data-world');
    heroStatsHTML()+freshHTML()+
    '</div><a class="down" href="#all" aria-label="انزل لتشوف التعريبات"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
    '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+vaultHTML()+
-   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+rateHTML()+cozyHTML()+
-   reqHTML()+'</div>';
+   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+cozyHTML()+
+   reqHTML()+rateHTML()+'</div>';
   buildRows();initCards();initFilters();initStats();initRate();initVault();initLab();if(SHOW_CONST)initConst();initBento();initPoem();initConstNums();initSpy();
 }
 /* كبسولة التنقل: الضغط ينزل للقسم بنعومة، والمؤشر يتبع القسم الظاهر */
