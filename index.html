@@ -1489,6 +1489,7 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .fbe .fbart{aspect-ratio:1920/622;padding:0 3.2%;border-radius:0;margin:0}.fbe .fbbadge{top:22px;right:24px;font-size:1rem}
 .evlogo{display:grid;justify-items:center;gap:.35em}.evlogo img{display:block;width:430px;height:auto}.evlogo img:last-child{width:300px}
 .evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#62c4d2;text-shadow:0 0 16px #62c4d266;letter-spacing:.01em}
+.fbe .fblogo{width:27%}.evl{display:block;width:100%;height:auto}
 .evsolo{grid-template-columns:1fr}.evposter img{width:100%;border-radius:1.5cqw;display:block}
 .hero .copy{padding-block:0 200px;gap:0}
 .hero::after{background:radial-gradient(60% 540px at 50% 330px,#0a0b0dd2 15%,#0a0b0d44 75%),radial-gradient(42% 300px at 50% 740px,#0a0b0db0 10%,#0a0b0d00 85%),linear-gradient(#0a0b0d40 0%,#0a0b0d40 55%,#0a0b0d99 78%,var(--bg) 100%)}
@@ -1533,11 +1534,16 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .rate h3{font-weight:700;font-size:clamp(1.5rem,2.4vw,1.9rem)}.rword{font-weight:700;font-size:1.25rem;text-shadow:0 0 14px #d4af3733}.rate .ravg{font-weight:500;font-size:.92rem}
 .rnote{font-weight:500;font-size:.95rem}.rfree{font-weight:700;font-size:clamp(1.3rem,2.2vw,1.7rem)}.rc h4{font-weight:700;font-size:1.2rem}
 .rc p,.rate .pill,.rc .pill,.rmsg,.rsend{font-family:'Thmanyah','Rubik',sans-serif;font-weight:500}.rc p{font-size:.95rem}
-/* زر المكتبة الكاملة: كبسولة مدمجة بنجمتين بدل الشريط الطولي */
-.morebtn{width:auto;justify-self:center;border-radius:999px;padding:13px 34px;gap:14px;font-size:1.02rem;background:radial-gradient(120% 220% at 50% 120%,#e6d49a22,transparent 60%);border:1px solid #e6d49a66;box-shadow:0 0 0 5px #e6d49a0d,0 18px 40px -28px #000}
+/* زر المكتبة الكاملة: دواة مِداد (قلم يُغمس) داخل كبسولة، وموجة حبر عند الضغط */
+.morebtn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;width:auto;justify-self:center;border-radius:999px;padding:10px 14px 10px 24px;font-family:'Thmanyah','Rubik',sans-serif;font-weight:700;font-size:1.08rem;color:#f3e6bd;background:linear-gradient(180deg,#19181e,#0f0f13);border:1px solid #e6d49a66;box-shadow:0 0 0 6px #e6d49a0f,0 22px 44px -26px #000;transition:border-color .35s,box-shadow .35s,transform .35s}
+.morebtn:hover{border-color:#e6d49acc;box-shadow:0 0 0 8px #e6d49a18,0 22px 44px -22px #000;transform:translateY(-2px)}
+.morebtn .mico{width:38px;height:38px;flex:none;overflow:visible}.morebtn .mpen{transform-box:view-box;transform-origin:42px 6px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.morebtn:hover .mpen{transform:rotate(-8deg)}.morebtn.dip .mpen{animation:idip .55s cubic-bezier(.2,.7,.2,1)}
+.morebtn .mcnt{font-weight:700;font-size:.9rem;color:var(--gold-ink);background:var(--grad);border-radius:999px;padding:2px 13px;line-height:1.6}
+.mrip{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:radial-gradient(#e6d49a99,#e6d49a00 70%);transform:scale(0);animation:mrip .85s ease-out forwards;pointer-events:none}
+@keyframes mrip{to{transform:scale(34);opacity:0}}
+#all .screen{content-visibility:auto;contain-intrinsic-size:auto 540px}
 #all>#morebtn.morebtn{width:max-content!important;max-width:100%!important;justify-self:center!important}
-.morebtn .mst{font-style:normal;color:var(--gold);font-size:.9rem;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.morebtn:hover .mst{transform:rotate(180deg) scale(1.2)}.morebtn.open .mst{transform:rotate(45deg)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -2145,7 +2151,7 @@ function screensHTML(){var ix=function(g){return GAMES.indexOf(g)},ad=function(g
   return GAMES.filter(function(g){return !g.guest}).sort(function(a,b){var x=ad(a),y=ad(b);return x<y?1:x>y?-1:ix(b)-ix(a)}).map(function(g){return screen(g,'big')}).join('')}
 /* المعرّب: ah أبو حميد، an أبو النوفي، guest ترجمة غيرنا (تعديل خط) */
 function byKey(g){return g.guest?'guest':g.by==='أبو حميد'?'ah':g.by==='أبو النوفي'?'an':'other'}
-var FILTERS=[['top','تحف مِداد'],['new','الأحدث']],NEWN=6,TOPORD=['hollow-knight','silksong','sovereign-tower','silver-pines','blasphemous-2','ori-will-of-the-wisps','dave-the-diver'];
+var FILTERS=[['top','تحف مِداد'],['new','الأحدث']],NEWN=6,TOPORD=['sovereign-tower','hollow-knight','blasphemous','silver-pines','silksong','blasphemous-2','ori-will-of-the-wisps','dave-the-diver'];
 function filtersHTML(){
   return '<div class="fbar"><div class="fpills" role="group" aria-label="فلترة التعريبات">'+FILTERS.map(function(f,i){
     return '<button type="button" class="fpill'+(i?'':' on')+'" data-f="'+f[0]+'" aria-pressed="'+(i?'false':'true')+'">'+f[1]+'</button>'}).join('')+'</div>'+
@@ -2156,7 +2162,7 @@ var LIB={f:'top',q:'',open:false,N:4};
 function normAr(s){return String(s).toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
 function gameOf(c){return gById(c.getAttribute('href').slice(1))}
 function libHay(g){return g._hay||(g._hay=normAr([g.ar,g.en,g.by,g.dev,(g.tags||[]).join(' ')].join(' ')))}
-function moreHTML(){var n=GAMES.filter(function(g){return !g.guest}).length;return n>LIB.N?'<button type="button" class="morebtn" id="morebtn" aria-expanded="false"><i class="mst" aria-hidden="true">✦</i><span>تصفّح مكتبة مِداد الكاملة ('+n.toLocaleString('ar-EG')+' لعبة)</span><i class="mst" aria-hidden="true">✦</i></button>':''}
+function moreHTML(){var n=GAMES.filter(function(g){return !g.guest}).length;return n>LIB.N?'<button type="button" class="morebtn" id="morebtn" aria-expanded="false"><svg class="mico" viewBox="0 0 64 64" aria-hidden="true"><g class="mpen"><path d="M40 4L44 6L33 40L30 39Z" fill="#c9a24a"/><path d="M30 39L33 40L31 47L29.5 46Z" fill="#f3d27a"/></g><path d="M14 34h36l-3 22a5 5 0 0 1-5 4H22a5 5 0 0 1-5-4z" fill="#1d1b21" stroke="#e6d49a" stroke-opacity=".75" stroke-width="2"/><rect x="20" y="29" width="24" height="6" rx="2" fill="#15131a" stroke="#e6d49a" stroke-opacity=".85" stroke-width="2"/></svg><span>تصفّح مكتبة مِداد الكاملة</span><b class="mcnt">'+n.toLocaleString('ar-EG')+'</b></button>':''}
 
 /* دواة مِداد: قلم يغمس في الحبر ويخط ما تكتبه في البحث، مع عدّاد التحف المطابقة */
 function inkwellHTML(){
@@ -2189,17 +2195,18 @@ function applyLib(instant){
     var sorted=cards.slice().sort(function(a,b){if(LIB.f==='new'){var x=rk(a),y=rk(b);if(x!==y)return x<y?1:-1}else{var u=tp(a),v=tp(b);if(u!==v)return u-v}return a._i-b._i});
     sorted.forEach(function(c){par.insertBefore(c,anchor)});cards=sorted;LIB._rc=RC}
   var ok=function(c){var g=gameOf(c);return !q||libHay(g).indexOf(q)>=0};
-  var hits=cards.filter(ok),limited=!q&&!LIB.open,k=0;
+  var hits=cards.filter(ok),limited=!q&&!LIB.open,k=0,firstNew=null;
   cards.forEach(function(c){c.classList.remove('lf')});hits.forEach(function(c,i){if(i%2)c.classList.add('lf')});
   cards.forEach(function(c){var i=hits.indexOf(c),show=i>=0&&(!limited||i<LIB.N);
     if(instant){c.hidden=!show;return}
-    if(show&&c.hidden){var d=Math.floor(k++/3)*240;setTimeout(function(){fadeTo(c,true)},d)}else fadeTo(c,show)});
+    if(show&&c.hidden){c.hidden=false;if(!firstNew)firstNew=c;k++}else fadeTo(c,show)});
+  if(firstNew&&LIB.open)setTimeout(function(){firstNew.scrollIntoView({behavior:'smooth',block:'start'})},80);
   var md=document.getElementById('mods'),ms=false;
   if(md){var gm=[].slice.call(md.querySelectorAll('.screen')).some(function(c){return !q||libHay(gameOf(c)).indexOf(q)>=0});
     md.classList.toggle('solo',false);ms=(LIB.open||!!q)&&gm;if(instant)md.hidden=!ms;else fadeTo(md,ms)}
   var mb=document.getElementById('morebtn');
   if(mb){var showMb=!q&&cards.length>LIB.N;mb.hidden=!showMb;mb.classList.toggle('open',LIB.open);mb.setAttribute('aria-expanded',LIB.open);
-    mb.querySelector('span').textContent=LIB.open?'عرض أقل':'تصفّح مكتبة مِداد الكاملة ('+cards.length.toLocaleString('ar-EG')+' لعبة)'}
+    mb.querySelector('span').textContent=LIB.open?'طيّ المكتبة':'تصفّح مكتبة مِداد الكاملة';var mc=mb.querySelector('.mcnt');if(mc)mc.hidden=LIB.open}
   inkUpdate(LIB.q,hits.length);
   var em=document.getElementById('fempty');if(em)em.hidden=!(q&&!hits.length&&!ms);
   if(!instant){setTimeout(onScroll,340);setTimeout(spy,560)}
@@ -2219,7 +2226,7 @@ function initFilters(){
   var fq=document.getElementById('fq'),qt=0;
   if(fq)fq.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){LIB.q=fq.value;applyLib()},120)});
   var mb=document.getElementById('morebtn');
-  if(mb)mb.addEventListener('click',function(){LIB.open=!LIB.open;applyLib();if(!LIB.open)setTimeout(function(){mb.scrollIntoView({behavior:'smooth',block:'center'})},300)});
+  if(mb)mb.addEventListener('click',function(e){var rp=document.createElement('i');rp.className='mrip';var br=mb.getBoundingClientRect();rp.style.left=(e.clientX-br.left)+'px';rp.style.top=(e.clientY-br.top)+'px';mb.appendChild(rp);setTimeout(function(){rp.remove()},900);mb.classList.add('dip');setTimeout(function(){mb.classList.remove('dip')},600);LIB.open=!LIB.open;applyLib();if(!LIB.open)setTimeout(function(){mb.scrollIntoView({behavior:'smooth',block:'center'})},300)});
 }
 /* ===== خزانة السلاسل: الوشاح العملاق =====
    SERIES: كل سلسلة جيب. parts: جزء معرّب (gid من GAMES) أو جزء لم يُعرَّب (soon:1).
@@ -2536,7 +2543,7 @@ var obsLab=null;
 var STATS={words:null,downloads:null,visits:null,api:''};
 /* الحدث الأبرز: للتوسعات الكبيرة فقط. art = بوستر الحدث (استبدل الملف img/event-silksong.jpg بالبوستر المعرّب ولا يلزم تعديل الكود)؛ href يفعّل زر التفاصيل عند توفر صفحة التعريب */
 var EVENT={id:'',art:'img/event-silksong.png',
- logoHtml:'<span class="evlogo"><img src="img/event-silksong-logo-top.png" alt="الفارس الأجوف: أغنية الحرير"><b>بحر الأسى</b><img src="img/event-silksong-logo-bot.png" alt=""></span>',
+ logoHtml:'<img class="evl" src="img/event-silksong-logo.png" alt="الفارس الأجوف: أغنية الحرير: بحر الأسى">',
  badge:'قريباً في مِداد',href:''};
 function fmtN(n){return Number(n).toLocaleString('en-US')}
 function heroStatsHTML(){
@@ -2569,7 +2576,7 @@ function buildRows(){
     var one=rot.map(function(u){return '<img src="'+u+'" alt="">'}).join('');return '<div class="row" style="animation-duration:'+(per*5)+'s">'+one+one+'</div>'}).join('');
 }
 window.addEventListener('resize',function(){clearTimeout(window._br);window._br=setTimeout(buildRows,300)});
-function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;var ev=!!l.closest('.fbe');l.style.zoom=Math.min(art.clientWidth*(ev?.3:.42)/w,art.clientHeight*(ev?.52:.8)/h).toFixed(3)})}
+function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;if(l.closest('.fbe')){l.style.zoom='1';return}l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;var ev=!!l.closest('.fbe');l.style.zoom=Math.min(art.clientWidth*(ev?.3:.42)/w,art.clientHeight*(ev?.52:.8)/h).toFixed(3)})}
 window.addEventListener('resize',function(){clearTimeout(window._ff);window._ff=setTimeout(fitFresh,120)});
 function initStats(){fitFresh();setTimeout(fitFresh,400);setTimeout(fitFresh,1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFresh);if(!STATS.api)return;fetch(STATS.api+'/stats').then(function(r){return r.json()}).then(function(j){[['st-dl',j.downloads],['st-vis',j.visits],['st-words',j.words]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1]!=null)el.textContent=(x[0]==='st-words'?'+':'')+fmtN(x[1])})}).catch(function(){})}
 var RATE={api:''};
