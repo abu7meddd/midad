@@ -1595,18 +1595,16 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .mq-stage{position:relative;margin-top:26px;height:calc(var(--mqh,64px)*1.5 + 40px);direction:ltr;overflow:hidden;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,#e6d49a0f,transparent 70%)}
-.mq-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(36px,3vw,64px);padding-inline:clamp(28px,3vw,56px);width:max-content;animation:mqmove 60s linear infinite;will-change:transform}
+.mq-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(36px,3vw,64px);padding-inline:clamp(28px,3vw,56px);width:max-content;animation:mqmove 30s linear infinite;will-change:transform}
 .mq.paused .mq-track,.mq.paused .mq-a{animation-play-state:paused}
-.mq-track:has(.mq-a:hover){animation-play-state:paused}
 @keyframes mqmove{to{transform:translateX(-50%)}}
 .mq-a{position:relative;display:block;flex:none;height:var(--mqh,64px);text-decoration:none;color:inherit;transition:filter .4s}
 
 
 
 .mq-in{position:absolute;top:0;left:0;transform-origin:0 0;filter:drop-shadow(0 0 14px #e6d49a2b) drop-shadow(0 6px 10px #000a);transition:filter .4s}
-.mq-a:hover .mq-in,.mq-a:focus-visible .mq-in{filter:drop-shadow(0 0 22px #e6d49a80) drop-shadow(0 6px 10px #000a)}
 .mq-in .lg{display:inline-block;max-width:none}.mq-in img,.mq-in svg{max-width:none!important}.mq-in{white-space:nowrap}
-@media (max-width:760px){.mq-track{animation-duration:48s}}
+@media (max-width:760px){.mq-track{animation-duration:24s}}
 @media (prefers-reduced-motion:reduce){.mq-track,.mq-a{animation:none}}
 
 /* الإعلانات: قناة الإعلانات في ديسكورد تظهر هنا بتصميم مِداد */
