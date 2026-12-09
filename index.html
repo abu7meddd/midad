@@ -1470,23 +1470,23 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .stat small{display:block;font-size:.7rem;color:#a89f86;margin-top:2px}
 .fresh{width:min(1960px,98vw);justify-self:start;margin-inline-start:calc(50% - min(980px,49vw));display:grid;gap:18px;margin-top:34px;text-align:right}
 .fh{font-family:'Thmanyah','Rubik',sans-serif;font-weight:700;font-size:1.3rem;margin:0;color:#f3e6bd;text-shadow:0 2px 18px #000}.fh2{margin-top:16px}
-/* بطاقة «أحدث تعريب»: مقاسات مأخوذة من مثال أبو حميد (بطاقة 936px) ومحسوبة بنسبة عرضها */
-.frow{display:grid;grid-template-columns:minmax(0,936px);justify-content:center;gap:34px}
-.fb{display:block;container-type:inline-size;font-family:'Readex Pro','Rubik',sans-serif;text-decoration:none;color:inherit;border-radius:2.8cqw;padding:0;overflow:hidden;background:#111114;border:1px solid #ffffff12;box-shadow:0 30px 70px -34px #000;transition:transform .35s ease}
+/* بطاقة «أحدث تعريب»: نفس CSS الأصلي للمثال (smh.sa) بالبكسل: عرض 1200، خط ثمانية */
+.frow{display:grid;grid-template-columns:minmax(0,1200px);justify-content:center;gap:34px}
+.fb{display:block;width:100%;font-family:'Thmanyah','Rubik',sans-serif;line-height:1.6;text-decoration:none;color:#f4f0e8;border-radius:40px;background:#151518;overflow:hidden;box-shadow:0 30px 70px -34px #000;transition:transform .35s ease}
 .fb:hover{transform:translateY(-4px)}
-.fbart{position:relative;aspect-ratio:922/250;border-radius:0;background:var(--a) center/cover;display:flex;align-items:center;justify-content:flex-end;padding:0 6cqw;overflow:hidden}
-.fbart::before{content:"";position:absolute;inset:0;background:none}
-.fbbadge{position:absolute;top:1.6cqw;right:1.6cqw;z-index:2;font-size:1.35cqw;font-weight:600;padding:.62em 1.3em;border-radius:999px;background:var(--gold);color:var(--gold-ink)}
-.fblogo{position:relative;display:block;filter:drop-shadow(0 4px 16px #0009)}.fblogo .lg{display:block}
-.fbbody{display:grid;grid-template-columns:49fr 44.3fr;gap:2.2cqw;padding:3cqw 3cqw 3.2cqw}
-.fbtxt{display:flex;flex-direction:column;align-items:stretch}.fbtxt h3{margin:0 0 1.5cqw;font-weight:700;font-size:2.8cqw;line-height:1.3;color:#f3e6bd}
-.fbtxt p{margin:0 0 2.4cqw;font-weight:300;color:#b8b6b0;line-height:1.7;font-size:1.55cqw;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
-.fbtags{display:flex;flex-wrap:wrap;gap:.85cqw;margin-bottom:2.2cqw}.fbtags span{font-size:1.3cqw;font-weight:400;color:#dcd2b4;border:1px solid #e6d49a40;border-radius:999px;padding:.55em 1.2em;line-height:1.1}
-.fbbtn{margin-top:auto;text-align:center;font-weight:700;font-size:1.5cqw;color:var(--gold-ink);background:var(--grad);border-radius:999px;padding:.85em 1em;transition:filter .3s}.fb:hover .fbbtn{filter:brightness(1.1)}
-.fbshots{display:grid;grid-template-columns:1fr 1fr;gap:.8cqw;align-content:start}.fbshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:1.5cqw;display:block}
+.fbart{position:relative;margin:10px;border-radius:32px;aspect-ratio:1920/520;background:var(--a) center/cover;display:flex;align-items:center;justify-content:flex-end;padding:0 5%;overflow:hidden}
+.fbbadge{position:absolute;top:20px;right:22px;z-index:2;font-size:15px;font-weight:700;padding:6px 16px;border-radius:999px;background:var(--gold);color:var(--gold-ink)}
+.fblogo{position:relative;display:block;filter:drop-shadow(0 4px 16px #000)}.fblogo .lg{display:block}
+.fbbody{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;padding:28px}
+.fbtxt{display:flex;flex-direction:column;min-width:0}.fbtxt h3{margin:0 0 12px;font-weight:700;font-size:32px;line-height:1.6;color:#f4f0e8}
+.fbtxt p{margin:0;font-weight:400;color:#c5c0b6;font-size:16.5px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.fbtags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}.fbtags span{border:1px solid #333336;border-radius:999px;padding:5px 13px;font-size:13.5px;color:#d6d1c7;line-height:1.6}
+.fbbtn{display:block;max-width:460px;text-align:center;font-weight:800;font-size:14.5px;padding:13px 10px;color:var(--gold-ink);background:var(--grad);border-radius:999px;transition:filter .3s}.fb:hover .fbbtn{filter:brightness(1.08)}
+.fbshots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.fbshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
+@media (max-width:900px){.fbbody{grid-template-columns:1fr;padding:18px;gap:18px}.fbtxt h3{font-size:25px}.fbart{aspect-ratio:16/8}.fbbadge{top:12px;right:12px;font-size:13px}}
 .fresh>.fh2{width:min(1840px,96vw);justify-self:start;margin-inline-start:calc(50% - min(920px,48vw))}
 .fbe{display:block;width:min(1840px,96vw);justify-self:start;margin-inline-start:calc(50% - min(920px,48vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid #ffffff12;box-shadow:0 30px 70px -34px #000;background:#0b0b10}
-.fbe .fbart{aspect-ratio:1920/622;padding:0 3.2%}.fbe .fbbadge{top:22px;right:24px;font-size:1rem}
+.fbe .fbart{aspect-ratio:1920/622;padding:0 3.2%;border-radius:0;margin:0}.fbe .fbbadge{top:22px;right:24px;font-size:1rem}
 .evlogo{display:grid;justify-items:center;gap:.35em}.evlogo img{display:block;width:430px;height:auto}.evlogo img:last-child{width:300px}
 .evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#62c4d2;text-shadow:0 0 16px #62c4d266;letter-spacing:.01em}
 .evsolo{grid-template-columns:1fr}.evposter img{width:100%;border-radius:1.5cqw;display:block}
@@ -1494,7 +1494,6 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .hero::after{background:radial-gradient(60% 540px at 50% 330px,#0a0b0dd2 15%,#0a0b0d44 75%),radial-gradient(42% 300px at 50% 740px,#0a0b0db0 10%,#0a0b0d00 85%),linear-gradient(#0a0b0d40 0%,#0a0b0d40 55%,#0a0b0d99 78%,var(--bg) 100%)}
 .hbrand{display:grid;justify-items:center;gap:20px;padding-block:120px 0}
 .wbig{margin-top:34px}.stats{margin-top:18px}.fresh{margin-top:56px}
-@media (max-width:640px){.fbbody{grid-template-columns:1fr;padding:5cqw}.fbart{aspect-ratio:2.3/1}.fbtxt h3{font-size:5.5cqw}.fbtxt p{font-size:3.6cqw}.fbtags span{font-size:3cqw}.fbbtn{font-size:3.6cqw}.fbbadge{font-size:2.8cqw}}
 @media (max-width:760px){.frow{grid-template-columns:1fr}}
 /* تقييم مِداد: نجوم الكوكبة تُكتَب بالقلم، والجواب بخط الرقعة، والختم يُطبع */
 .rate{margin-top:80px;position:relative;text-align:center;padding:46px 12px 40px;border-block:1px solid #e6d49a22}
@@ -1525,6 +1524,7 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .fpill{font-size:1rem}
 
 /* خط ثمانية لقسمي التقييم والطلب */
+@font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Regular.otf) format('opentype');font-weight:400;font-display:swap}
 @font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Medium.otf) format('opentype');font-weight:500;font-display:swap}
 @font-face{font-family:'Thmanyah';src:url(fonts/thmanyahsans-Bold.otf) format('opentype');font-weight:700;font-display:swap}
 .rate h3,.rate .ravg,.rword,.rnote,.rfree,.rc h4,.rmsg{font-family:'Thmanyah','Rubik',sans-serif}
@@ -2535,7 +2535,7 @@ function initLab(){
 var obsLab=null;
 var STATS={words:null,downloads:null,visits:null,api:''};
 /* الحدث الأبرز: للتوسعات الكبيرة فقط. art = بوستر الحدث (استبدل الملف img/event-silksong.jpg بالبوستر المعرّب ولا يلزم تعديل الكود)؛ href يفعّل زر التفاصيل عند توفر صفحة التعريب */
-var EVENT={id:'',art:'img/event-silksong.jpg',
+var EVENT={id:'',art:'img/event-silksong.png',
  logoHtml:'<span class="evlogo"><img src="img/event-silksong-logo-top.png" alt="الفارس الأجوف: أغنية الحرير"><b>بحر الأسى</b><img src="img/event-silksong-logo-bot.png" alt=""></span>',
  badge:'قريباً في مِداد',href:''};
 function fmtN(n){return Number(n).toLocaleString('en-US')}
@@ -2556,7 +2556,7 @@ function freshHTML(){
      '<div class="fbshots">'+a.shots.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join('')+'</div></div></a>'}).join('');
   /* الحدث الأبرز: بطاقة بعرض البطاقتين معاً، للتوسعات (DLC) والتحديثات الضخمة فقط. تُملأ من EVENT: {id,art,logo,title,desc,href} */
   var ev='';if(EVENT.art){var eg=EVENT.id&&gById(EVENT.id),lg=EVENT.logoHtml||(eg?logoHTML(eg):''),eh=EVENT.href||(eg?'#'+eg.id:'');
-    ev='<h2 class="fh fh2">الحدث الأبرز</h2><'+(eh?'a href="'+eh+'"':'div')+' class="fbe"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fbbadge">'+esc(EVENT.badge||'الحدث الأبرز')+'</span><span class="fblogo">'+lg+'</span></div></'+(eh?'a':'div')+'>'}
+    ev='<h2 class="fh fh2">الحدث الأبرز'+(EVENT.badge?' · '+esc(EVENT.badge):'')+'</h2><'+(eh?'a href="'+eh+'"':'div')+' class="fbe"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fblogo">'+lg+'</span></div></'+(eh?'a':'div')+'>'}
   return '<div class="fresh"><div class="frow">'+cards+'</div>'+ev+'</div>';
 }
 /* خلفية الهيرو: صفوف بعدد يملأ ارتفاع الهيرو كله، وكل صورة تظهر مرة واحدة في صف واحد (بلا تكرار) ما دامت الصور تكفي */
@@ -2569,7 +2569,7 @@ function buildRows(){
     var one=rot.map(function(u){return '<img src="'+u+'" alt="">'}).join('');return '<div class="row" style="animation-duration:'+(per*5)+'s">'+one+one+'</div>'}).join('');
 }
 window.addEventListener('resize',function(){clearTimeout(window._br);window._br=setTimeout(buildRows,300)});
-function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;var ev=!!l.closest('.fbe');l.style.zoom=Math.min(art.clientWidth*(ev?.3:.4)/w,art.clientHeight*(ev?.52:.8)/h).toFixed(3)})}
+function fitFresh(){document.querySelectorAll('.fblogo').forEach(function(l){var art=l.parentNode;l.style.zoom='1';var w=l.offsetWidth,h=l.offsetHeight;if(!w||!h)return;var ev=!!l.closest('.fbe');l.style.zoom=Math.min(art.clientWidth*(ev?.3:.42)/w,art.clientHeight*(ev?.52:.8)/h).toFixed(3)})}
 window.addEventListener('resize',function(){clearTimeout(window._ff);window._ff=setTimeout(fitFresh,120)});
 function initStats(){fitFresh();setTimeout(fitFresh,400);setTimeout(fitFresh,1500);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitFresh);if(!STATS.api)return;fetch(STATS.api+'/stats').then(function(r){return r.json()}).then(function(j){[['st-dl',j.downloads],['st-vis',j.visits],['st-words',j.words]].forEach(function(x){var el=document.getElementById(x[0]);if(el&&x[1]!=null)el.textContent=(x[0]==='st-words'?'+':'')+fmtN(x[1])})}).catch(function(){})}
 var RATE={api:''};
