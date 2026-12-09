@@ -1597,50 +1597,87 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 .mq-hd{padding-inline:20px}.mq-hd h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.6vw,3rem);margin:0;color:#f4f1ea;text-shadow:0 3px 22px #000}
 .mq-hd h2 em{font-style:normal;color:var(--gold)}
 .mq-hd p{margin:8px 0 0;color:#b9b3a3;font-size:clamp(.95rem,1.3vw,1.1rem)}
-.mq-stage{position:relative;margin-top:26px;height:calc(var(--mqh,64px)*2 + 40px);direction:ltr;overflow:hidden;
+.mq-stage{position:relative;margin-top:26px;height:calc(var(--mqh,64px)*1.5 + 40px);direction:ltr;overflow:hidden;
  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,#e6d49a0f,transparent 70%)}
-.mq-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(20px,1.7vw,40px);padding-inline:clamp(28px,3vw,56px);width:max-content;animation:mqmove 90s linear infinite;will-change:transform}
+.mq-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(36px,3vw,64px);padding-inline:clamp(28px,3vw,56px);width:max-content;animation:mqmove 60s linear infinite;will-change:transform}
 .mq.paused .mq-track,.mq.paused .mq-a{animation-play-state:paused}
-.mq-stage:hover .mq-track{animation-play-state:paused}
+.mq-track:has(.mq-a:hover){animation-play-state:paused}
 @keyframes mqmove{to{transform:translateX(-50%)}}
-.mq-a{position:relative;display:block;flex:none;height:var(--mqh,64px);text-decoration:none;color:inherit;transform:translateY(-30px);animation:mqup 5.2s ease-in-out infinite alternate;transition:filter .4s}
-.mq-a:nth-child(even){transform:translateY(30px);animation-name:mqdn}
-@keyframes mqup{from{transform:translateY(-36px)}to{transform:translateY(-24px)}}
-@keyframes mqdn{from{transform:translateY(36px)}to{transform:translateY(24px)}}
+.mq-a{position:relative;display:block;flex:none;height:var(--mqh,64px);text-decoration:none;color:inherit;transition:filter .4s}
+
+
+
 .mq-in{position:absolute;top:0;left:0;transform-origin:0 0;filter:drop-shadow(0 0 14px #e6d49a2b) drop-shadow(0 6px 10px #000a);transition:filter .4s}
 .mq-a:hover .mq-in,.mq-a:focus-visible .mq-in{filter:drop-shadow(0 0 22px #e6d49a80) drop-shadow(0 6px 10px #000a)}
 .mq-in .lg{display:inline-block;max-width:none}.mq-in img,.mq-in svg{max-width:none!important}.mq-in{white-space:nowrap}
-@media (max-width:760px){.mq-track{animation-duration:70s}}
+@media (max-width:760px){.mq-track{animation-duration:48s}}
 @media (prefers-reduced-motion:reduce){.mq-track,.mq-a{animation:none}}
 
 /* الإعلانات: قناة الإعلانات في ديسكورد تظهر هنا بتصميم مِداد */
-.ann{margin:clamp(40px,5vw,72px) auto 0;max-width:1180px}
+.ann-wrap{grid-column:1/-1}.ann{margin:12px auto 18px;max-width:100%}
 .ann-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
 .ann-hd h2{margin:0}.ann-hd p{margin:6px 0 0}
 .ann-open{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1px solid #e6d49a66;color:var(--gold);text-decoration:none;font-weight:700;font-size:.95rem;background:#e6d49a0d;transition:background .3s,border-color .3s}
 .ann-open:hover{background:#e6d49a1f;border-color:#e6d49a}
-.ann-box{position:relative;border-radius:26px;background:linear-gradient(180deg,#131317,#0d0d10);border:1px solid #ffffff12;box-shadow:inset 0 1px 0 #ffffff0d,0 28px 70px -44px #000;overflow:hidden}
-.ann-ch{display:flex;align-items:center;gap:10px;padding:16px 26px;border-bottom:1px solid #ffffff0d;color:#cfc9b8;font-weight:700}
+.ann,.ann *{font-family:'Thmanyah','Rubik',sans-serif}.ann-box{position:relative;font-size:1.08rem;border-radius:26px;background:linear-gradient(180deg,#131317,#0d0d10);border:1px solid #ffffff12;box-shadow:inset 0 1px 0 #ffffff0d,0 28px 70px -44px #000;overflow:hidden}
+.ann-ch{display:flex;align-items:center;gap:10px;font-size:1.15rem;padding:18px 30px;border-bottom:1px solid #ffffff0d;color:#cfc9b8;font-weight:700}
 .ann-ch b{color:var(--gold);font-size:1.4rem;font-weight:400}.ann-ch small{margin-inline-start:auto;color:var(--mute);font-weight:400;font-size:.82rem}
-.ann-feed{display:grid;gap:8px;padding:10px 26px 28px}
+.ann-feed{display:grid;gap:8px;padding:10px 30px 32px}
 .ann-day{justify-self:center;margin:14px 0 8px;padding:4px 16px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff12;color:#bdb7a6;font-size:.8rem}
-.ann-msg{display:grid;grid-template-columns:58px 1fr;gap:16px;padding:10px 0}
-.ann-av{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1.5px solid #e6d49a88;box-shadow:0 0 0 4px #e6d49a14}
+.ann-msg{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:12px 0}
+.ann-av{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1.5px solid #e6d49a88;box-shadow:0 0 0 4px #e6d49a14}
 .ann-who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
-.ann-who b{color:#f3e6bd;font-size:1.1rem}.ann-who time{color:var(--mute);font-size:.8rem}
-.ann-tag{font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e6d49a1f;color:var(--gold);border:1px solid #e6d49a40}
-.ann-t{margin:0 0 6px;font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);color:#f4f1ea;line-height:1.5}
+.ann-who b{color:#f3e6bd;font-size:1.3rem;font-weight:700}.ann-who time{color:var(--mute);font-size:.9rem}
+.ann-tag{font-size:.82rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e6d49a1f;color:var(--gold);border:1px solid #e6d49a40}
+.ann-t{margin:0 0 10px;font-weight:700;font-size:clamp(1.7rem,2.5vw,2.6rem);color:#f4f1ea;line-height:1.55}
 .ann-t em{font-style:normal;color:var(--gold)}
-.ann-p{margin:0 0 10px;color:#c9c3b3;line-height:2;font-size:1.02rem}
+.ann-p{margin:0 0 12px;color:#d2ccbc;line-height:2.05;font-size:clamp(1.1rem,1.4vw,1.4rem)}
 .ann-v{position:relative;margin:14px 0 16px;padding:18px 24px;border-radius:16px;background:linear-gradient(120deg,#e6d49a10,#e6d49a05);border:1px solid #e6d49a30;text-align:center}
 .ann-v::before,.ann-v::after{content:"";position:absolute;top:50%;width:3px;height:44%;transform:translateY(-50%);background:linear-gradient(transparent,#e6d49a99,transparent);border-radius:3px}
 .ann-v::before{right:10px}.ann-v::after{left:10px}
-.ann-v p{margin:0;font-family:var(--display);color:#ead9a4;font-size:clamp(1.25rem,2vw,1.7rem);line-height:2.1}
+.ann-v p{margin:0;font-weight:500;color:#ead9a4;font-size:clamp(1.25rem,1.8vw,1.8rem);line-height:2.1}
 .ann-v p+p{margin-top:2px}
-.ann-img{display:block;width:100%;max-width:760px;border-radius:16px;border:1px solid #ffffff14;margin-top:6px}
+.ann-img{display:block;width:100%;max-width:900px;border-radius:16px;border:1px solid #ffffff14;margin-top:6px}
 .ann-soon{display:inline-block;margin-top:12px;color:#bdb7a6;font-size:.9rem}
 @media (max-width:640px){.ann-msg{grid-template-columns:44px 1fr;gap:12px}.ann-av{width:44px;height:44px}.ann-feed{padding:6px 16px 22px}.ann-ch{padding:14px 16px}}
+
+/* مكتبة مِداد الكاملة: صفحة مستقلة، كل شيء على اليمين مرتباً */
+.lib{padding:clamp(84px,7vw,104px) 0 36px;font-family:'Thmanyah','Rubik',sans-serif}
+.lib-back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;font-weight:500;margin-bottom:14px;padding:5px 14px;border:1px solid #e6d49a3a;border-radius:999px;font-size:.85rem}
+.lib-back:hover{background:#e6d49a1c}
+.lib h1{font-family:'Thmanyah','Rubik',sans-serif;font-weight:700;font-size:clamp(1.7rem,2.3vw,2.3rem);margin:0;line-height:1.4;color:#f4f1ea}
+.lib h1 em{font-style:normal;color:var(--gold)}
+.lib-sub{margin:2px 0 22px;color:#a9a393;font-size:.98rem}
+.lib-top{margin-bottom:6px}
+@media (min-width:1000px){.lib-top{width:min(1620px,calc(100vw - 48px));margin-inline:calc(50% - min(810px,calc(50vw - 24px)))}}
+@media (min-width:2440px){.lib-top{width:min(calc(100vw - 48px),2384px);margin-inline:calc(50% - min(calc(50vw - 24px),1192px))}}
+.lib-ctl{display:grid;gap:4px;margin-bottom:34px;font-family:'Thmanyah','Rubik',sans-serif}
+.lib-find.fside{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:22px;width:100%;padding-bottom:18px}
+.lib-find .inkw{flex:none;min-height:0;align-items:center;gap:12px;padding:0}
+.lib-find .ipot{order:-1;width:46px;height:46px}
+.lib-find .inkx{min-width:0;justify-items:start;text-align:right}
+.lib-find .ihint{font-family:'Thmanyah','Rubik',sans-serif;font-size:1.1rem;font-weight:500;color:#e6d49a;padding-bottom:0;text-shadow:none}
+.lib-find .iword{font-family:'Thmanyah','Rubik',sans-serif;font-size:1.5rem;font-weight:700}
+.lib-find .inkw.on .inkx{min-height:0}
+.lib-find .fsearch{flex:1;width:auto;min-width:0;max-width:none;min-height:54px;padding:0 22px;gap:12px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff1c;box-shadow:none;transition:border-color .3s,background .3s}
+.lib-find .fsearch:focus-within{border-color:#e6d49aa6;background:#e6d49a0b;box-shadow:none}
+.lib-find .fsearch input{font-size:1.08rem}
+.lib-find .fsearch svg{width:20px;height:20px;stroke:#e6d49a}
+@media (max-width:760px){.lib-find.fside{flex-direction:column;align-items:stretch;gap:12px}.lib-find .fsearch{flex:none}}
+.lib-rows{display:grid;gap:0;border-top:1px solid #ffffff10}
+.lib-row{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid #ffffff0d}
+.lib-row:last-child{border-bottom:0;padding-bottom:0}
+.lib-row>b{color:#a9a393;font-weight:500;font-size:.95rem;padding-top:8px}
+.lib-row>div{display:flex;flex-wrap:wrap;gap:10px}
+.lib-chip{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.95rem;padding:7px 16px;border-radius:999px;background:#ffffff08;border:1px solid #ffffff1f;color:#d6d1c4;cursor:pointer;transition:background .25s,border-color .25s,color .25s}
+.lib-chip i{font-style:normal;font-size:.75rem;color:#8f8a7b}
+.lib-chip:hover{border-color:#e6d49a88;color:var(--gold)}
+.lib-chip.on{background:#e6d49a;color:var(--gold-ink);border-color:#e6d49a;font-weight:700}.lib-chip.on i{color:#5b4a18}
+.lib-sort svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}
+@media (max-width:760px){.lib-ctl{padding:18px 16px}.lib-row{grid-template-columns:1fr;gap:6px}.lib-row>b{padding-top:0}}
+.lg-cel2{display:block;line-height:0}.lg-cel2 img{display:block;height:clamp(120px,15vw,200px);width:auto;max-width:100%;filter:drop-shadow(0 4px 14px #000a)}
+.lg-t2c2 img.t2cl{display:block;height:clamp(96px,13vw,170px);width:auto;max-width:100%}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -1683,52 +1720,52 @@ footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap
 
 <script>
 var GAMES=[
- {id:'sovereign-tower',lines:17751,lg:'st',ba:[{en:'img/sovereign-tower-ba-en-2.jpg',ar:'img/sovereign-tower-ar-2.jpg',ref:'جيديون، وحدة الحوار رقم 7673'},{en:'img/sovereign-tower-ba-en-3.jpg',ar:'img/sovereign-tower-ar-3.jpg',ref:'الراوي، وحدة الحوار رقم 15234'}],glow:'#8a5a9e66',ar:'برج السيادة',en:'Sovereign Tower',by:'أبو حميد',dev:'WILD WITS GAMES',tags:['RPG','إدارة'],
+ {id:'sovereign-tower',lines:17751,lg:'st',ba:[{en:'img/sovereign-tower-ba-en-2.jpg',ar:'img/sovereign-tower-ar-2.jpg',ref:'جيديون، وحدة الحوار رقم 7673'},{en:'img/sovereign-tower-ba-en-3.jpg',ar:'img/sovereign-tower-ar-3.jpg',ref:'الراوي، وحدة الحوار رقم 15234'}],glow:'#8a5a9e66',ar:'برج السيادة',en:'Sovereign Tower',by:'أبو حميد',dev:'WILD WITS GAMES',tags:['سرد تفاعلي','إدارة','RPG'],
   blurb:'العب بدور سيّد برجٍ سحري في لعبة إدارة ولعب أدوار غنية بالقصة على طراز «المائدة المستديرة». جنِّد فرساناً غريبي الأطوار، وكلِّفهم بالمهام، ووازن بين غرورهم وأنت ترسم مصير مملكتك. وإن لم يسر القدر كما تشتهي، فأعد الزمن إلى الوراء مراراً، واكشف الأسرار، وأعد كتابة المصير مرة بعد مرة.',
   engine:'Godot 4.6',kind:'مجلد مضغوط (zip)',size:'405.3 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/sovereign-tower/Midad-AbuHameed-SovereignTower-Arabic.zip',vt:'00f77e4cffded72fa15140969224c25909f61637e8578e9829740b55df92d4dc',
   feats:['نصوص وحوارات اللعبة كاملة','قوائم الواجهة والإعدادات','معجم موحد لأسماء الشخصيات والألقاب','مثبّت بهوية أبو حميد'],
   how:['فكّ ضغط المجلد المحمّل','شغّل المثبّت كمسؤول','اختر مجلد اللعبة','اضغط تثبيت وافتح اللعبة']},
- {id:'manor-lords',ba:[{en:'img/manor-lords-en-1.jpg',ar:'img/manor-lords-real-1.jpg',ref:'ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة',note:'ما توفر عندي ملف تعريب مانور، فالنص الإنجليزي هنا تقريب.',rev:1},{en:'img/manor-lords-en-2.jpg',ar:'img/manor-lords-real-2.jpg',ref:'ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة',note:'ما توفر عندي ملف تعريب مانور، فالنص الإنجليزي هنا تقريب.',rev:1}],lines:2987,lg:'ml',glow:'#b48c4466',ar:'سادة الإقطاع',en:'Manor Lords',by:'أبو النوفي',dev:'Slavic Magic',tags:['استراتيجية','محاكاة'],
+ {id:'manor-lords',ba:[{en:'img/manor-lords-en-1.jpg',ar:'img/manor-lords-real-1.jpg',ref:'ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة',note:'ما توفر عندي ملف تعريب مانور، فالنص الإنجليزي هنا تقريب.',rev:1},{en:'img/manor-lords-en-2.jpg',ar:'img/manor-lords-real-2.jpg',ref:'ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة',note:'ما توفر عندي ملف تعريب مانور، فالنص الإنجليزي هنا تقريب.',rev:1}],lines:2987,lg:'ml',glow:'#b48c4466',ar:'سادة الإقطاع',en:'Manor Lords',by:'أبو النوفي',dev:'Slavic Magic',tags:['استراتيجية','محاكاة','بناء مدن'],
   blurb:'«سادة الإقطاع» (Manor Lords) لعبة استراتيجية من العصور الوسطى، تجمع بين بناء المدن المتعمّق، ومعارك تكتيكية واسعة النطاق، ومحاكاة اقتصادية واجتماعية معقّدة. احكم أراضيك بصفتك سيّداً إقطاعياً؛ تتعاقب الفصول، ويتبدّل الطقس، وتنهض المدن وتسقط.',
   engine:'Unreal Engine 5',kind:'حزمة يدوية (zip)',size:'8.4 ميجا',date:'2026-11-28',dl:'https://github.com/abu7meddd/midad/releases/download/manor-lords/Arabic_AbuAlNufi_Manor_Lords.zip',vt:'f8e966b9ffd63c2d77f562235db7ce38d7987f000f2c24c15cbc293d2489955b',
   feats:['نصوص الواجهة','القوائم والتلميحات'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
- {id:'town-to-city',lines:3834,lg:'t2c',ba:[{en:'img/town-to-city-en-1.jpg',ar:'img/town-to-city-ar-1.jpg',ref:'القائمة الرئيسية: Continue، New game، Load game، Sandbox mode، Settings، Credits، Quit، Join our Discord!، Fountains DLC out now!، Click here for the Roadmap!',rev:1},{en:'img/town-to-city-en-2.jpg',ar:'img/town-to-city-ar-2.jpg',ref:'Build 3 houses، Connect the houses to the station with a road، Townsfolk Residence، وصف المنزل، {NR} times placed in the city',rev:1}],glow:'#d9855266',ar:'من بلدة إلى مدينة',en:'Town to City',by:'أبو حميد',dev:'Galaxy Grove',tags:['بناء مدن','محاكاة'],
+ {id:'town-to-city',lines:3834,lg:'t2c',ba:[{en:'img/town-to-city-en-1.jpg',ar:'img/town-to-city-ar-1.jpg',ref:'القائمة الرئيسية: Continue، New game، Load game، Sandbox mode، Settings، Credits، Quit، Join our Discord!، Fountains DLC out now!، Click here for the Roadmap!',rev:1},{en:'img/town-to-city-en-2.jpg',ar:'img/town-to-city-ar-2.jpg',ref:'Build 3 houses، Connect the houses to the station with a road، Townsfolk Residence، وصف المنزل، {NR} times placed in the city',rev:1}],glow:'#d9855266',ar:'من بلدة إلى مدينة',en:'Town to City',by:'أبو حميد',dev:'Galaxy Grove',tags:['بناء مدن','استراتيجية','إدارة'],
   blurb:'ابنِ بلدة متوسطية حالمة من القرن التاسع عشر، وساعدها على الازدهار حتى تصير مدينة عامرة. ضع كل عنصر وخصّصه بحرية لتصنع البيت المثالي لسكانك المتزايدين، في لعبة بناء مدن مريحة من مطوّري Station to Station.',
   engine:'غير محدد',kind:'مجلد مضغوط (zip)',size:'141.0 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/town-to-city/Midad-AbuHameed-TownToCity-Arabic.zip',vt:'865656c22dfd8bdfea21b407e5c65049b82eddde32431c812f96e12e82f8ce3f',
   feats:['نصوص اللعبة','مثبّت يضع الملفات تلقائياً'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واختر مجلد اللعبة إن لم يجده','اضغط تثبيت ثم افتح اللعبة']},
- {id:'probably-stolen',lines:6681,lg:'ps',ba:[{en:'img/probably-stolen-ba-en-1.jpg',ar:'img/probably-stolen-ar-1.jpg',ref:'حوار جو وايلد 420216476319859، مطلوب 93578349003980800، اليوم 273500078915614، الإيجار خلال 273500078915613',note:'أسماء الشخصيات المرسومة داخل الصورة تبقى كما هي.'},{en:'img/probably-stolen-ba-en-2.jpg',ar:'img/probably-stolen-ar-2.jpg',ref:'طابعة 412772035510307، طلب سريع 172529243283832832، جاهز 193096504361034، المدخلات والمخرجات والوحدة والرقاقة، إنهاء 99322042457571328'},{en:'img/probably-stolen-ba-en-3.jpg',ar:'img/probably-stolen-ar-3.jpg',ref:'حوار اللص 18267056043245618، دليل التعرف 144609586749161472، السمات 144609586782715904 إلى 144609586782715909'}],glow:'#3aa6c466',ar:'مسروقة غالباً',en:'Probably Stolen',by:'أبو النوفي',dev:'Questing Goose Studio',tags:['محاكاة','سايبربانك'],
+ {id:'probably-stolen',lines:6681,lg:'ps',ba:[{en:'img/probably-stolen-ba-en-1.jpg',ar:'img/probably-stolen-ar-1.jpg',ref:'حوار جو وايلد 420216476319859، مطلوب 93578349003980800، اليوم 273500078915614، الإيجار خلال 273500078915613',note:'أسماء الشخصيات المرسومة داخل الصورة تبقى كما هي.'},{en:'img/probably-stolen-ba-en-2.jpg',ar:'img/probably-stolen-ar-2.jpg',ref:'طابعة 412772035510307، طلب سريع 172529243283832832، جاهز 193096504361034، المدخلات والمخرجات والوحدة والرقاقة، إنهاء 99322042457571328'},{en:'img/probably-stolen-ba-en-3.jpg',ar:'img/probably-stolen-ar-3.jpg',ref:'حوار اللص 18267056043245618، دليل التعرف 144609586749161472، السمات 144609586782715904 إلى 144609586782715909'}],glow:'#3aa6c466',ar:'مسروقة غالباً',en:'Probably Stolen',by:'أبو النوفي',dev:'Questing Goose Studio',tags:['محاكاة','إدارة'],
   blurb:'«مسروقة غالباً» (Probably Stolen) محاكاة إدارة متجر بأجواء السايبربانك، تدور في محطة فضائية بائسة. اصنع وتاجر وهرّب بضائع مشبوهة المصدر، وتنقّل بين ولاءات الفصائل، وقرّر إلى أي مدى أنت مستعد للذهاب كي تبقى طافياً. اكسب ما يكفي لشراء متجرك قبل أن يجبرك ارتفاع الإيجار على الاستسلام.',
   engine:'غير محدد',kind:'حزمة يدوية (zip)',size:'0.6 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/probably-stolen/Arabic_AbuAlNufi_Probably_Stolen.zip',vt:'c0d1da28a21467ab3675db26c702bed18d1246b830c0b7b0fa44cdc721c8341b',
   feats:['تعريب النصوص'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
- {id:'dave-the-diver',lines:16679,lg:'dave',ba:[{en:'img/dave-the-diver-ba-en-1.jpg',ar:'img/dave-the-diver-ar-1.jpg',ref:'Mission_Group_Name_10003، Mission_Condition_10030056، Mission_Group_Name_40001، Mission_Condition_40002، Tue_Short_forchina، ContentsName_DaycodeSkip، UI_Smartphone، SushiBar_Menu وResearch وStaff وIngredients وInterior',note:'لافتة «مفتوح» وكلمات جدار «أكل · شرب · حب» مركّبة بالعربية على اللقطة (تقريب تركيب). عبارات فقاعات الزبائن مركّبة كذلك بصياغة تقريبية (ما لقيت نصها في ملفات التعريب).'},{en:'img/dave-the-diver-ba-en-2.jpg',ar:'img/dave-the-diver-ar-2.jpg',ref:'UI_Sushi_Guide_QTE_Beer، Wed_Short_forchina، UI_Smartphone، SushiBar_Menu وResearch وStaff وIngredients وInterior',note:'كلمة «ممتاز» (PERFECT) وجدار «أكل · شرب · حب» ولافتة «مفتوح» مركّبة بالعربية على اللقطة (تقريب تركيب).'}],glow:'#2fb7e066',ar:'ديف الغوّاص',en:'DAVE THE DIVER',by:'أبو النوفي',dev:'MINTROCKET',tags:['مغامرة','محاكاة'],
+ {id:'dave-the-diver',lines:16679,lg:'dave',ba:[{en:'img/dave-the-diver-ba-en-1.jpg',ar:'img/dave-the-diver-ar-1.jpg',ref:'Mission_Group_Name_10003، Mission_Condition_10030056، Mission_Group_Name_40001، Mission_Condition_40002، Tue_Short_forchina، ContentsName_DaycodeSkip، UI_Smartphone، SushiBar_Menu وResearch وStaff وIngredients وInterior',note:'لافتة «مفتوح» وكلمات جدار «أكل · شرب · حب» مركّبة بالعربية على اللقطة (تقريب تركيب). عبارات فقاعات الزبائن مركّبة كذلك بصياغة تقريبية (ما لقيت نصها في ملفات التعريب).'},{en:'img/dave-the-diver-ba-en-2.jpg',ar:'img/dave-the-diver-ar-2.jpg',ref:'UI_Sushi_Guide_QTE_Beer، Wed_Short_forchina، UI_Smartphone، SushiBar_Menu وResearch وStaff وIngredients وInterior',note:'كلمة «ممتاز» (PERFECT) وجدار «أكل · شرب · حب» ولافتة «مفتوح» مركّبة بالعربية على اللقطة (تقريب تركيب).'}],glow:'#2fb7e066',ar:'ديف الغوّاص',en:'DAVE THE DIVER',by:'أبو النوفي',dev:'MINTROCKET',tags:['إدارة','استكشاف','RPG'],
   blurb:'«ديف الغوّاص» (DAVE THE DIVER) لعبة مغامرات وأدوار هادئة تُلعب فردياً، تجمع بين استكشاف أعماق البحر وصيد الأسماك نهاراً وإدارة مطعم سوشي ليلاً. انضمّ إلى ديف وأصدقائه الطريفين وهم يكشفون أسرار الحفرة الزرقاء الغامضة.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'66.7 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/dave-the-diver/Arabic_AbuAlNufi_Dave_The_Diver.zip',vt:'6f5f2977fd069e4d3a39e2d1e1cfd60ac078f16303c023cae757c783b880a9fb',
   feats:['تعريب القوائم والحوارات والمهمات والأسماك','خط Rubik SemiBold','أربع حزم بيانات تُستبدل فوق الأصل','مبنيّ على نسخة ستيم BuildID 27012386؛ بعد تحديث كبير للعبة قد يلزم تحديث الحزمة'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
- {id:'potion-craft',lines:4919,lg:'pc',ba:[{en:'img/potion-craft-ba-en-1.jpg',ar:'img/potion-craft-ar-1.jpg',ref:'map_follow_button، new_potion_title، save_recipe، finish_potion، goal_SellPotion، goal_BuySomething، goal_LearnTalent',note:'الحجم والتاريخ والأرقام من اللقطة نفسها.'},{en:'img/potion-craft-ba-en-2.jpg',ar:'img/potion-craft-ar-2.jpg',ref:'unique_quest_text_EvilDude_1_Poison_first_visit، potion_reaction_max_tier_2_Male، dialogue_give_potion، trading_start_haggle، end_of_dialogue، goal_PourBaseInCauldron، goal_SaveRecipe، goal_CreatePotionFromRecipeBook'}],glow:'#c8923f66',ar:'صناعة الجرعات',en:'Potion Craft: Alchemist Simulator',by:'أبو النوفي',dev:'niceplay games',tags:['محاكاة','كاجوال'],
+ {id:'potion-craft',lines:4919,lg:'pc',ba:[{en:'img/potion-craft-ba-en-1.jpg',ar:'img/potion-craft-ar-1.jpg',ref:'map_follow_button، new_potion_title، save_recipe، finish_potion، goal_SellPotion، goal_BuySomething، goal_LearnTalent',note:'الحجم والتاريخ والأرقام من اللقطة نفسها.'},{en:'img/potion-craft-ba-en-2.jpg',ar:'img/potion-craft-ar-2.jpg',ref:'unique_quest_text_EvilDude_1_Poison_first_visit، potion_reaction_max_tier_2_Male، dialogue_give_potion، trading_start_haggle، end_of_dialogue، goal_PourBaseInCauldron، goal_SaveRecipe، goal_CreatePotionFromRecipeBook'}],glow:'#c8923f66',ar:'صناعة الجرعات',en:'Potion Craft: Alchemist Simulator',by:'أبو النوفي',dev:'niceplay games',tags:['محاكاة','إدارة'],
   blurb:'«صناعة الجرعات» (Potion Craft: Alchemist Simulator) محاكي خيمياء تتعامل فيه بيدك مع أدواتك ومكوّناتك لتحضّر الجرعات. أنت تتحكم في المتجر كله: ابتكر وصفات جديدة، واجذب الزبائن، وجرّب ما شئت. لكن تذكّر: البلدة كلها تعوّل عليك.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'0.5 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/potion-craft/Arabic_AbuAlNufi_Potion_Craft.zip',vt:'4cf752c2e14b6218b906d7f17f180cf780842d483a5db8e5fbcc400fb55e8234',
   feats:['الواجهات والقوائم والإعدادات','المكوّنات والوصفات وشجرة المواهب','حوارات الزبائن والشخصيات','شعار اللعبة بالعربي في القائمة الرئيسية','اتجاه كتابة RTL وخط Rubik SemiBold','مبنيّ على نسخة ستيم BuildID 18969694؛ بعد تحديث كبير للعبة قد يلزم تحديث الحزمة'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
- {id:'dredge',lines:4912,lg:'dredge',ba:[{"en": "img/dredge-ba-en-1.jpg", "ar": "img/dredge-ar-1.jpg", "ref": "title.shipwright-rods، button.repair-all، tab.cargo، tab.storage، boat-stats.harvest-types.name، boat-stats.hull، boat-stats.speed، boat-stats.fishingspeed، boat-stats.lightpower، harvest-type.coastal وshallow وdredge، day-and-date.5، character.shipwright.name، prompt.enter-repair-mode، prompt.return-to-town، line:0b592bb", "note": "كل النصوص ترجمت من الجدول. الوحدتان kn وlm وعلامة % والأرقام والمبلغ بالدولار والساعة تُركت لأنها تُركَّب من الكود ولا مقابل لها في جداول اللعبة. أحرف البوصلة وأزرار لوحة المفاتيح (Q وE وR وT وESC) مرسومة داخل اللعبة."}, {"en": "img/dredge-ba-en-2.jpg", "ar": "img/dredge-ar-2.jpg", "ref": "line:048a80c، prompt.continue، day-and-date.0", "note": "نص اللقطة الإنجليزي فيه «old open book» بينما سطر الجدول الحالي «old book»، فالعربي مأخوذ من السطر الموجود في ملف التعريب كما هو. الساعة والأرقام وحروف البوصلة تبقى."}, {"en": "img/dredge-ba-en-3.jpg", "ar": "img/dredge-ar-3.jpg", "ref": "research.header، tab.research.rods وengines وpots وnets، research.header.description، research.part-count، research.for-sale، tooltip.rod.catches، harvest-type.abyssal، harvest-type.hadal، prompt.back، day-and-date.0", "note": "علامات الاستفهام «???» هي نفسها في الجدول (obscured.header). الساعة والأرقام وحروف البوصلة وأشكال المعدّات المرسومة تبقى."}],glow:'#c8693a66',ar:'دريدج',en:'DREDGE',by:'أبو حميد',dev:'Black Salt Games',tags:['مغامرة','رعب'],
+ {id:'dredge',lines:4912,lg:'dredge',ba:[{"en": "img/dredge-ba-en-1.jpg", "ar": "img/dredge-ar-1.jpg", "ref": "title.shipwright-rods، button.repair-all، tab.cargo، tab.storage، boat-stats.harvest-types.name، boat-stats.hull، boat-stats.speed، boat-stats.fishingspeed، boat-stats.lightpower، harvest-type.coastal وshallow وdredge، day-and-date.5، character.shipwright.name، prompt.enter-repair-mode، prompt.return-to-town، line:0b592bb", "note": "كل النصوص ترجمت من الجدول. الوحدتان kn وlm وعلامة % والأرقام والمبلغ بالدولار والساعة تُركت لأنها تُركَّب من الكود ولا مقابل لها في جداول اللعبة. أحرف البوصلة وأزرار لوحة المفاتيح (Q وE وR وT وESC) مرسومة داخل اللعبة."}, {"en": "img/dredge-ba-en-2.jpg", "ar": "img/dredge-ar-2.jpg", "ref": "line:048a80c، prompt.continue، day-and-date.0", "note": "نص اللقطة الإنجليزي فيه «old open book» بينما سطر الجدول الحالي «old book»، فالعربي مأخوذ من السطر الموجود في ملف التعريب كما هو. الساعة والأرقام وحروف البوصلة تبقى."}, {"en": "img/dredge-ba-en-3.jpg", "ar": "img/dredge-ar-3.jpg", "ref": "research.header، tab.research.rods وengines وpots وnets، research.header.description، research.part-count، research.for-sale، tooltip.rod.catches، harvest-type.abyssal، harvest-type.hadal، prompt.back، day-and-date.0", "note": "علامات الاستفهام «???» هي نفسها في الجدول (obscured.header). الساعة والأرقام وحروف البوصلة وأشكال المعدّات المرسومة تبقى."}],glow:'#c8693a66',ar:'دريدج',en:'DREDGE',by:'أبو حميد',dev:'Black Salt Games',tags:['استكشاف','عالم مفتوح','رعب'],
   blurb:'«دريدج» (DREDGE) لعبة صيد ومغامرة فردية يسري تحتها تيار شرير. بع صيدك، وطوّر قاربك، واجرف الأعماق بحثاً عن أسرار دُفنت منذ زمن بعيد. استكشف أرخبيلاً غامضاً، واكتشف لماذا يُفضَّل أن تبقى بعض الأشياء منسيّة.',
   engine:'Unity',kind:'مجلد مضغوط (zip)',size:'59.8 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/dredge/Midad-AbuHameed-DREDGE-Arabic.zip',vt:'baa34ad8a9f588cbb2fa9af46a7271b306839888b7e23a18cd0aadb16dd9d055',
   feats:['نصوص اللعبة وقوائمها وحواراتها','شعار اللعبة ولافتات النسخة الكاملة بالعربي','خط ثمانية Bold','مثبّت بهوية أبو حميد، مع نسخ احتياطي للأصل وإزالة'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واختر مجلد اللعبة','اضغط تثبيت ثم افتح اللعبة. وللإزالة شغّل المثبّت واختر إزالة']},
- {id:'celeste',lines:525,lg:'celeste',ba:[{en:'img/celeste-en-1.jpg',ar:'img/celeste-ar-1.jpg',ref:'MENU_BEGIN، MENU_OPTIONS، MENU_CREDITS، MENU_EXIT',rev:1},{en:'img/celeste-en-2.jpg',ar:'img/celeste-ar-2.jpg',ref:'AREA_CHAPTER، AREA_1، OVERWORLD_NORMAL',rev:1},{en:'img/celeste-en-3.jpg',ar:'img/celeste-ar-3.jpg',ref:'CH1_THEO_B',rev:1}],glow:'#8ec5ff66',ar:'سيليست',en:'Celeste',by:'أبو حميد',dev:'Maddy Makes Games / Extremely OK Games',tags:['منصّات','مغامرة'],
+ {id:'celeste',lines:525,lg:'celeste',ba:[{en:'img/celeste-en-1.jpg',ar:'img/celeste-ar-1.jpg',ref:'MENU_BEGIN، MENU_OPTIONS، MENU_CREDITS، MENU_EXIT',rev:1},{en:'img/celeste-en-2.jpg',ar:'img/celeste-ar-2.jpg',ref:'AREA_CHAPTER، AREA_1، OVERWORLD_NORMAL',rev:1},{en:'img/celeste-en-3.jpg',ar:'img/celeste-ar-3.jpg',ref:'CH1_THEO_B',rev:1}],glow:'#8ec5ff66',ar:'سيليست',en:'Celeste',by:'أبو حميد',dev:'Maddy Makes Games / Extremely OK Games',tags:['أكشن','مغامرة'],
   blurb:'«سيليست» (Celeste) لعبة منصّات محكمة من مبتكري TowerFall: ساعد مادلين على النجاة من شياطينها الداخلية في رحلتها إلى قمة جبل سيليست. واجه مئات التحديات المصنوعة يدوياً، واكشف أسراراً ماكرة، وركّب لغز الجبل.',
   engine:'XNA / Monocle (.NET)',kind:'مجلد مضغوط (zip)',size:'17.6 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/celeste/Midad-AbuHameed-Celeste-Arabic.zip',vt:'d0814627f9342a662e947146786308c21efd9059418bf1c2c2192876e4ae15a4',
   feats:['القوائم والإعدادات وكل الحوارات','وسوم التلوين والتموّج والتأكيد سليمة','خط ثمانية Sans Black','تعريب 6 صور من الواجهة (الافتتاح والقوائم والمذكرة)','مثبّت بهوية أبو حميد'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واختر مجلد اللعبة','اضغط تثبيت ثم افتح اللعبة']},
- {id:'restory',lines:3174,lg:'restory',ba:[{"en": "img/restory-ba-en-1.jpg", "ar": "img/restory-ar-1.jpg", "ref": "حوار Articy 0x0100000000003191 (Demo HaruhiMoe): الإنجليزي من حقل en في restory.data_assets_all_23cea….bundle والعربي text_ar من ArabicDialogues.json؛ عدّاد المال بصيغة «ين» المعتمدة في الجدول (ACH_MILLIONAIRE_DESC، Email_Narrative_Topic_ISP_Slow)", "note": "عدّاد المال: لا مفتاح له في الجداول، فكُتب الرقم نفسه بالأرقام اللاتينية مع «ين» على نهج الجداول. الساعة 15:37 أرقام فقط. المرسوم داخل الصورة بلا مفتاح فيبقى: اليابانية على الحصيرة وزجاجة الملاحظات وشارة الجاكيت."}, {"en": "img/restory-ba-en-2.jpg", "ar": "img/restory-ar-2.jpg", "ref": "APP_WEB_BROWSER_NAME، UI_BROWSER_TAB_AUCTION، UI_BROWSER_TAB_BINOTARO، UI_BROWSER_TAB_PACKUTEN، LOT_NAME_Playmachine_Day_3_5500، LOT_DESC_Playmachine_Day_3_5500، LOT_NAME_Atari_CX40_Day_3_800_Clean، LOT_DESC_Atari_CX40_Day_3_800_Clean، GUI_SHOP_TODAY، UI_DEVICE_CONDITION، UI_BROKEN_DEVICE_QUALITY، UI_WORKING_DEVICE_QUALITY، UI_SELLER_RATING، UI_SHOP_BUTTON_ADD_TO_CART، APP_EMAIL_NAME", "note": "ما بقي بالإنجليزية لأنه بلا مفتاح: كلمة Start في شريط المهام، عنوان الموقع packuten.co.jp، أسماء البائعين (MARKET_SELLER_21/22 وهي لاتينية في الجدول العربي أيضاً)، وكل المرسوم داخل الصورة: ماركة Shanktsung، شعار الموز، لافتات NONY اليابانية. الأوصاف والتبويبات المقتطعة (…) اقتُطعت تقريباً بحسب العرض، والأسعار بصيغة «ين» والأرقام من اللقطة. اللقطة من نسخة أقدم: اسم المتصفح فيها Gozilla Firefox وصار في الجدول «غوزيلا فيرفوكس»."}, {"en": "img/restory-ba-en-3.jpg", "ar": "img/restory-ar-3.jpg", "ref": "UI_ADVICE_ASSEMBLE_ROTATION، UI_ADVICE_ASSEMBLE_ZOOM، UI_CLEANING_TO_DO_LIST، ELEMENT_PSP_1000_TOP_FRAME_NAME، UI_CLEAN_DIRT_TASK_TEXT", "note": "نصوص جسم الجهاز (NONY وPMP وHOME وSELECT وSTART وPOWER وHOLD وشعار PM) مرسومة في خامة الجهاز ثلاثية الأبعاد بلا مفتاح فتبقى. اللقطة أقدم: «Front Panel» صار في الجدول «Front casing» (اللوح الأمامي). «1)» والنسبة 93% تركّبهما شيفرة اللعبة لا الجدول، فُرسمتا بصيغة تقريبية."}],glow:'#e5472d66',ar:'حكاية مُرمَّمة',en:'ReStory: Chill Electronics Repairs',by:'أبو النوفي',dev:'Mandragora',tags:['محاكاة','كاجوال'],
+ {id:'restory',lines:3174,lg:'restory',ba:[{"en": "img/restory-ba-en-1.jpg", "ar": "img/restory-ar-1.jpg", "ref": "حوار Articy 0x0100000000003191 (Demo HaruhiMoe): الإنجليزي من حقل en في restory.data_assets_all_23cea….bundle والعربي text_ar من ArabicDialogues.json؛ عدّاد المال بصيغة «ين» المعتمدة في الجدول (ACH_MILLIONAIRE_DESC، Email_Narrative_Topic_ISP_Slow)", "note": "عدّاد المال: لا مفتاح له في الجداول، فكُتب الرقم نفسه بالأرقام اللاتينية مع «ين» على نهج الجداول. الساعة 15:37 أرقام فقط. المرسوم داخل الصورة بلا مفتاح فيبقى: اليابانية على الحصيرة وزجاجة الملاحظات وشارة الجاكيت."}, {"en": "img/restory-ba-en-2.jpg", "ar": "img/restory-ar-2.jpg", "ref": "APP_WEB_BROWSER_NAME، UI_BROWSER_TAB_AUCTION، UI_BROWSER_TAB_BINOTARO، UI_BROWSER_TAB_PACKUTEN، LOT_NAME_Playmachine_Day_3_5500، LOT_DESC_Playmachine_Day_3_5500، LOT_NAME_Atari_CX40_Day_3_800_Clean، LOT_DESC_Atari_CX40_Day_3_800_Clean، GUI_SHOP_TODAY، UI_DEVICE_CONDITION، UI_BROKEN_DEVICE_QUALITY، UI_WORKING_DEVICE_QUALITY، UI_SELLER_RATING، UI_SHOP_BUTTON_ADD_TO_CART، APP_EMAIL_NAME", "note": "ما بقي بالإنجليزية لأنه بلا مفتاح: كلمة Start في شريط المهام، عنوان الموقع packuten.co.jp، أسماء البائعين (MARKET_SELLER_21/22 وهي لاتينية في الجدول العربي أيضاً)، وكل المرسوم داخل الصورة: ماركة Shanktsung، شعار الموز، لافتات NONY اليابانية. الأوصاف والتبويبات المقتطعة (…) اقتُطعت تقريباً بحسب العرض، والأسعار بصيغة «ين» والأرقام من اللقطة. اللقطة من نسخة أقدم: اسم المتصفح فيها Gozilla Firefox وصار في الجدول «غوزيلا فيرفوكس»."}, {"en": "img/restory-ba-en-3.jpg", "ar": "img/restory-ar-3.jpg", "ref": "UI_ADVICE_ASSEMBLE_ROTATION، UI_ADVICE_ASSEMBLE_ZOOM، UI_CLEANING_TO_DO_LIST، ELEMENT_PSP_1000_TOP_FRAME_NAME، UI_CLEAN_DIRT_TASK_TEXT", "note": "نصوص جسم الجهاز (NONY وPMP وHOME وSELECT وSTART وPOWER وHOLD وشعار PM) مرسومة في خامة الجهاز ثلاثية الأبعاد بلا مفتاح فتبقى. اللقطة أقدم: «Front Panel» صار في الجدول «Front casing» (اللوح الأمامي). «1)» والنسبة 93% تركّبهما شيفرة اللعبة لا الجدول، فُرسمتا بصيغة تقريبية."}],glow:'#e5472d66',ar:'حكاية مُرمَّمة',en:'ReStory: Chill Electronics Repairs',by:'أبو النوفي',dev:'Mandragora',tags:['محاكاة','إدارة'],
   blurb:'«حكاية مُرمَّمة» (ReStory: Chill Electronics Repairs) تضعك على رأس محل إصلاح إلكترونيات صغير في طوكيو منتصف الألفينيات. نمِّ عملك بترميم أجهزة ألعاب شهيرة وهواتف ومشغلات موسيقى وأجهزة أخرى تحنّ إليها القلوب، وتحدّث مع الزبائن واسمع حكاياتهم، وشاهد كيف تؤثر قراراتك في حياتهم وفي محلك.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'12.2 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/restory/Arabic_AbuAlNufi_ReStory.zip',vt:'3e7f8c652b711ed55c200bd524e88abbf150dacc90d3560270eff697705cde94',
   feats:['واجهة اللعبة وقوائمها ومهام الإصلاح','حوارات الزبائن (1131 حواراً)','خط عربي مع اتجاه كتابة RTL','إزالة بـ Verify integrity من Steam'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المجلدين الموجودين فيه إلى مجلد اللعبة الرئيسي (حيث Restory.exe: Steam ثم Manage ثم Browse local files) ووافق على الدمج والاستبدال','شغّل اللعبة واختر اللغة English من الإعدادات. وللإزالة: Verify integrity of game files من Steam ثم احذف مجلد الخط الإضافي وملفات الإضافة العربية من Restory_Data']},
- {id:'silver-pines',real:['img/silver-pines-real-1.webp','img/silver-pines-real-2.webp'],lines:3385,lg:'sp',ba:[{en:'img/silver-pines-ba-en-1.jpg',ar:'img/silver-pines-ar-1.jpg',ref:'شاشة الحقيبة: UIGame 69502511202304 (Use) و69810440224768 (Combine) و251595320292093952 (Examine)، Items 239246190904676352 و239246190904676353 (المفتاح ووصفه)، UICommon 24628805632 (Back)؛ الإنجليزي من localization-string-tables-english(en) والعربي من LocalizationOverlay.json بنفس المفتاح',note:'اللقطة من نسخة أقدم: اسم المفتاح فيها «Motel Poolside Key» ووصفه «A key to the gate leading to the poolside area»، وصار في الجدول الحالي «Poolside Key» بوصف جديد، فالعربي مأخوذ من السطر الموجود في ملف التعريب كما هو. الأرقام وزر لوحة التحكم (B) والمرسوم على علب الذخيرة تبقى.'}],glow:'#c4282866',ar:'سيلفر باينز',en:'Silver Pines',by:'أبو النوفي',dev:'Wych Elm / Team17',tags:['رعب','ميتروفانيا'],
+ {id:'silver-pines',real:['img/silver-pines-real-1.webp','img/silver-pines-real-2.webp'],lines:3385,lg:'sp',ba:[{en:'img/silver-pines-ba-en-1.jpg',ar:'img/silver-pines-ar-1.jpg',ref:'شاشة الحقيبة: UIGame 69502511202304 (Use) و69810440224768 (Combine) و251595320292093952 (Examine)، Items 239246190904676352 و239246190904676353 (المفتاح ووصفه)، UICommon 24628805632 (Back)؛ الإنجليزي من localization-string-tables-english(en) والعربي من LocalizationOverlay.json بنفس المفتاح',note:'اللقطة من نسخة أقدم: اسم المفتاح فيها «Motel Poolside Key» ووصفه «A key to the gate leading to the poolside area»، وصار في الجدول الحالي «Poolside Key» بوصف جديد، فالعربي مأخوذ من السطر الموجود في ملف التعريب كما هو. الأرقام وزر لوحة التحكم (B) والمرسوم على علب الذخيرة تبقى.'}],glow:'#c4282866',ar:'سيلفر باينز',en:'Silver Pines',by:'أبو النوفي',dev:'Wych Elm / Team17',tags:['استكشاف','رعب','ميترويد فينيا'],
   blurb:'«سيلفر باينز» (Silver Pines) لعبة رعب وبقاء بأسلوب الميترويدفانيا، تدور أحداثها في بلدة أمريكية صغيرة. واجه أهوالاً كأنها خرجت من الكوابيس، وحُلّ الألغاز، وأنت تدبّر مواردك الشحيحة بحذر، بينما تكشف أسراراً قد تحمل مفتاح الخلاص.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'1146.5 ميجا',date:'2026-11-28',dl:'https://github.com/abu7meddd/midad/releases/download/silver-pines/Arabic_AbuAlNufi_Silver_Pines.zip',vt:'2c9eaaa803378692090c938011006be9eae6c2672908647c2f4dd37774ff82f9',
   feats:['الحوارات والقوائم والأغراض والسجلات والتلميحات','شعار اللعبة وخرائط المناطق بالعربي','خط عربي مع اتجاه كتابة RTL','نسخ احتياطي للملفات الأصلية وإزالة من المثبّت'],
@@ -1744,13 +1781,13 @@ var GAMES=[
   feats:['ترجمة كاملة: الحوارات والبطاقات والقوائم والشعار','شعار اللعبة بالعربي في شاشة البداية','خط ثمانية Bold مع اتجاه كتابة RTL','نسخة احتياطية للملفات الأصلية وإزالة آمنة بضغطة زر'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واضغط تثبيت','شغّل اللعبة مباشرة: العربية تحل محل الإنجليزية. وللإزالة شغّل المثبّت واختر إزالة']},
  {id:'blasphemous',lines:1866,lg:'bl',ba:[{"en": "img/blasphemous-ba-en-1.jpg", "ar": "img/blasphemous-ar-1.jpg", "ref": "Bosses/BLINDBABY_NAME (Expósito, Scion of Abjuration → إكسبوسيتو، سليل الجحود)", "note": "اسم الزعيم فوق شريط صحته؛ رُسم بخط اللعبة البكسلي العربي نفسه (ذرة الخط pixel.png) وبمقياس اللعبة ×4. التشكيل (الشدّة وغيرها) لا يظهر لأن خط اللعبة بلا علامات تشكيل. لا نص آخر في اللقطة، وعدّاد الدموع أرقام فقط."}, {"en": "img/blasphemous-ba-en-2.jpg", "ar": "img/blasphemous-ar-2.jpg", "ref": "Bosses/BURNTFACE_NAME (Our Lady of the Charred Visage → سيدتنا ذات الوجه المتفحّم)", "note": "لقطة Steam بنسبة 1920×1041 (ليست 16:9) فبقيت على نسبتها. شكل اللعبة الحقيقي للعربي مركّب بالخط البكسلي نفسه؛ علامة الشدّة محذوفة لعدم وجودها في خط اللعبة."}],
-  glow:'#d4a73a55',ar:'بلاسفيموس',en:'Blasphemous',by:'أبو حميد',dev:'The Game Kitchen',tags:['ميتروفانيا','سولز لايك'],
+  glow:'#d4a73a55',ar:'بلاسفيموس',en:'Blasphemous',by:'أبو حميد',dev:'The Game Kitchen',tags:['ميترويد فينيا','سولز لايك'],
   blurb:'«بلاسفيموس» (Blasphemous) لعبة منصّات حركة وحشية بقتال سيف متقن، تدور في عالم كابوسي اسمه «كفستوديا». استكشف، وطوّر قدراتك، ونفّذ إعدامات قاسية بحق جحافل الأعداء التي تقف بينك وبين مهمتك في كسر اللعنة الأبدية.',
   engine:'Unity',kind:'مجلد مضغوط (zip)',size:'11.8 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/blasphemous/Midad-AbuHameed-Blasphemous-Arabic.zip',vt:'48c64815cbf9e08f43c55d538008a8bb4b87b48db381d3063181903a09d9a776',
   feats:['ترجمة كاملة: الحوارات والمتاع والإنجازات والشعار','خط بكسل عربي يناسب لوحات اللعبة','شعار اللعبة بالعربي في شاشة البداية','نسخة احتياطية للملفات الأصلية وإزالة آمنة بضغطة زر'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واضغط تثبيت','شغّل اللعبة مباشرة. وللإزالة شغّل المثبّت واختر إزالة. وبعد «التحقق من الملفات» في Steam اختر «تحديث التعريب»']},
  {id:'blasphemous-2',lines:2572,lg:'bl2',bigshots:1,
-  glow:'#4f7f8c66',ar:'بلاسفيموس 2',en:'Blasphemous II',by:'أبو حميد',dev:'The Game Kitchen',tags:['ميتروفانيا','سولز لايك'],
+  glow:'#4f7f8c66',ar:'بلاسفيموس 2',en:'Blasphemous II',by:'أبو حميد',dev:'The Game Kitchen',tags:['ميترويد فينيا','سولز لايك'],
   blurb:'«بلاسفيموس 2» (Blasphemous II): يستيقظ «التائب» وينضم إليه «بلاسفيموس» من جديد في صراع لا ينتهي ضد «المعجزة». اغطس في عالم جديد محفوف بالمخاطر، مليء بالأسرار والألغاز التي تنتظر من يكشفها، وشقّ طريقك عبر الوحوش الشنيعة التي تقف بينك وبين غايتك: إنهاء الدورة مرة وإلى الأبد.',
   engine:'Unity (IL2CPP)',kind:'مجلد مضغوط (zip)',size:'71.5 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/blasphemous-2/Midad-AbuHameed-Blasphemous2-Arabic.zip',vt:'9a2d2bfefd378bc5589c13426ec9d72460345668725ea4af26aa0ac8aaced501',
   feats:['ترجمة كاملة: الحوارات والأدعية والمتاع والإنجازات والشعار','شعار اللعبة بالعربي في شاشة البداية','خط عربي واضح مع اتجاه كتابة RTL','نسخة احتياطية للملفات الأصلية وإزالة نظيفة بضغطة واحدة'],
@@ -1762,43 +1799,43 @@ var GAMES=[
   feats:['ترجمة نصوص اللعبة كاملة: أكثر من 160 ملف بيانات ونصوص','خط عربي بأشكال الحروف المتصلة','شعار اللعبة بالعربي وصور الواجهة المعرّبة','تعديل مكتبتين من ملفات اللعبة لدعم العربية'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
  {id:'slime-rancher-2',lines:4547,lg:'sr2',ba:[{"en": "img/slime-rancher-2-ba-en-2.jpg", "ar": "img/slime-rancher-2-ar-2.jpg", "ref": "البوصلة UI/t.compass_west وt.compass_north، اسم السلايم Actor/l.pink_slime، النظام الغذائي m.hudinfo_diet_3 مع m.foodgroup.fruit/veggies/meat، بطاقة الشرح Tutorial/t.vaccing وm.text.vaccing وm.inputdesc.vaccing.1", "note": "الصورة العربية لقطة حقيقية من داخل اللعبة، والإنجليزية مركّبة من النص الأصلي بنفس المفاتيح. الأرقام (100 و250 و09:24 وأرقام الخانات) أرقام لا تُترجم، وعلامة البوصلة الرفيعة على اليمين خط تدريج لا حرف."}, {"en": "img/slime-rancher-2-ba-en-3.jpg", "ar": "img/slime-rancher-2-ar-3.jpg", "ref": "موسوعة السلايم: Pedia/t.pink_slime وm.intro.pink_slime، UI/l.biology وl.risks وl.plorts، PediaPage/m.slimeology.pink_slime وm.risks.pink_slime، UI/l.diet وl.favorite وm.foodgroup.all وm.foodgroup.none", "note": "الصورة العربية لقطة حقيقية من نسخة تعريب أقدم ظهرت فيها قيمتا «Everything» و«None» بالإنجليزي، فركّبنا عليهما ترجمتهما الحالية من الملف («كل شيء» و«لا شيء»). الإنجليزية مركّبة من النص الأصلي، وعنوان «اقتصاد البلورت» مقصوص في أسفل اللقطة كما هو."}],
-  glow:'#ff5aa555',ar:'سلايم رانشر 2',en:'Slime Rancher 2',by:'أبو حميد',dev:'Monomi Park',tags:['مغامرة','محاكاة'],
+  glow:'#ff5aa555',ar:'سلايم رانشر 2',en:'Slime Rancher 2',by:'أبو حميد',dev:'Monomi Park',tags:['عالم مفتوح','محاكاة'],
   blurb:'«سلايم رانشر 2» (Slime Rancher 2): تابع مغامرات بياتريكس لوبو وهي تعبر بحر السلايم إلى «جزيرة قوس قزح»، أرضٍ تزخر بالأسرار القديمة وتعجّ بأنواع جديدة من السلايم المتمايل تنتظر من يرعاها، في هذا الجزء الثاني من اللعبة الشهيرة Slime Rancher.',
   engine:'Unity 6 (IL2CPP)',kind:'مجلد مضغوط (zip)',size:'27.5 ميجا',date:'2026-11-29',dl:'https://github.com/abu7meddd/midad/releases/download/slime-rancher-2/Midad-AbuHameed-SlimeRancher2-Arabic.zip',vt:'dd31bacbfe272ab8cfeec5f6da6dd5910518de7ff4cf59a2f8e3d65e62cd2dbe',
   feats:['ترجمة كاملة: الواجهة والحوار والموسوعة','شعار اللعبة بالعربي','خط ثمانية Bold مع اتجاه كتابة RTL','إزالة آمنة بضغطة زر'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واضغط تثبيت','شغّل اللعبة من Steam أو من زر «تشغيل اللعبة» في المثبّت']},
  {id:'hollow-knight',ba:[{"en":"img/hollow-knight-ba-en-1.jpg","ar":"img/hollow-knight-ba-ar-1.jpg","ref":"الشيخ (Elderbug)، المفتاح ELDERBUG_INTRO_NORMAL. الإنجليزي حرفي من ملف اللعبة","rev":1},{"en":"img/hollow-knight-ba-en-2.jpg","ar":"img/hollow-knight-ba-ar-2.jpg","ref":"كورنيفر، المفتاح CORNIFER_INTRO_2. الإنجليزي حرفي من ملف اللعبة","rev":1},{"en":"img/hollow-knight-ba-en-3.jpg","ar":"img/hollow-knight-ba-ar-3.jpg","ref":"متجر البصلة، المفتاح SHOP_DESC_WAYWARDCOMPASS. الإنجليزي حرفي من ملف اللعبة","rev":1}],lines:3630,lg:'hk',
-  glow:'#9fb7d966',ar:'الفارس الأجوف',en:'Hollow Knight',by:'أبو حميد',dev:'Team Cherry',tags:['ميتروفانيا','سولز لايك'],
+  glow:'#9fb7d966',ar:'الفارس الأجوف',en:'Hollow Knight',by:'أبو حميد',dev:'Team Cherry',tags:['ميترويد فينيا','سولز لايك'],
   blurb:'اشقّ طريقك بنفسك في «الفارس الأجوف» (Hollow Knight)! مغامرة حركة ملحمية عبر مملكة شاسعة خرِبة من الحشرات والأبطال. استكشف الكهوف المتعرّجة، وقاتل المخلوقات الملوَّثة، وصادِق حشرات غريبة الأطوار، كل ذلك بأسلوب ثنائي الأبعاد كلاسيكي مرسوم باليد.',
   engine:'Unity',kind:'مجلد مضغوط (zip)',size:'19.2 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/hollow-knight/Midad-AbuHameed-HollowKnight-Arabic.zip',vt:'9ae6c028ecf60974be3204489c2600889a6937b3186f6459cdf7ade92fc04cb8',
   feats:['ترجمة كاملة للنصوص والقوائم والحوارات','شعار اللعبة بالعربي في شاشة البداية','خط كايرو العربي مع اتجاه كتابة RTL','نسخة احتياطية للملفات الأصلية وإزالة آمنة بضغطة زر'],
   how:['فكّ ضغط المجلد المحمّل','أغلق اللعبة تماماً','شغّل المثبّت واضغط تثبيت','شغّل اللعبة: ستظهر بالعربية مباشرة. وللإزالة شغّل المثبّت واختر إزالة']},
  {id:'katana-zero',ba:[{"en": "img/katana-zero-en-1.jpg", "ar": "img/katana-zero-real-1.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1, "note": "خط اللعبة الأصلي بكسلي والإنجليزي هنا بخط أحادي المسافة قريب منه."}, {"en": "img/katana-zero-en-3.jpg", "ar": "img/katana-zero-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}],lines:2169,lg:'kz',
-  glow:'#19e6ff66',ar:'كاتانا: صفر',en:'Katana ZERO',by:'أبو النوفي',dev:'Askiisoft',tags:['أكشن','منصّات'],
+  glow:'#19e6ff66',ar:'كاتانا: صفر',en:'Katana ZERO',by:'أبو النوفي',dev:'Askiisoft',tags:['أكشن'],
   blurb:'«كاتانا: صفر» (Katana ZERO) لعبة حركة ومنصّات أنيقة بطابع نيو نوار، بقتال خاطف يُنهي حياتك من الضربة الأولى. اقطع، وانطلق، وتحكّم بالزمن لتكشف ماضيك في استعراض بهلواني جميل ووحشي.',
   engine:'GameMaker',kind:'حزمة يدوية (zip)',size:'64.8 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/katana-zero/Arabic_AbuAlNufi_Katana_ZERO.zip',vt:'cd24b3477da51038131ff16f0b69338f450750cc530623fff472f41ee55ac09f',
   feats:['ترجمة نصوص اللعبة: 2169 نصاً داخل الملف التنفيذي المعدّل','ملفان فقط يُنسخان إلى مجلد اللعبة: Katana ZERO.exe (فيه النصوص) وdata.win','استعادة الأصل بـ Verify integrity من Steam'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ الملفين Katana ZERO.exe وdata.win إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','شغّل اللعبة. وللإزالة: Verify integrity of game files من Steam']},
  {id:'well-dweller',ba:[{"en": "img/well-dweller-en-2.jpg", "ar": "img/well-dweller-real-2.jpg", "ref": "ملف translations الإنجليزي الأصلي: المفاتيح 167 (Mother Bird) و37 (Outside of this well is a deep dark forest…)", "rev": 1}, {"en": "img/well-dweller-en-3.jpg", "ar": "img/well-dweller-real-3.jpg", "ref": "ملف translations الإنجليزي الأصلي: المفاتيح 148 (Match Stick) و149 (You have found a matchstick…)", "rev": 1}],lines:1485,lg:'wd',
-  glow:'#f0a24a66',ar:'ساكن البئر',en:'Well Dweller',by:'أبو النوفي',dev:'Kyle Thompson',tags:['ميتروفانيا','مغامرة'],
-  blurb:'«ساكن البئر» (Well Dweller) لعبة ميتروفانيا بحكاية خرافية مظلمة، مليئة بشخصيات ساحرة تعيش في مملكة بائسة. تلعب بدور «غليمر»، طائر صغير مسلّح بعود ثقاب، وعليه أن يحرق الملكة الشريرة لينقذ عائلته.',
+  glow:'#f0a24a66',ar:'ساكن البئر',en:'Well Dweller',by:'أبو النوفي',dev:'Kyle Thompson',tags:['ميترويد فينيا','رعب'],
+  blurb:'«ساكن البئر» (Well Dweller) لعبة ميترويد فينيا بحكاية خرافية مظلمة، مليئة بشخصيات ساحرة تعيش في مملكة بائسة. تلعب بدور «غليمر»، طائر صغير مسلّح بعود ثقاب، وعليه أن يحرق الملكة الشريرة لينقذ عائلته.',
   engine:'GameMaker',kind:'حزمة يدوية (zip)',size:'346.6 ميجا',date:'2026-11-30',dl:'https://github.com/abu7meddd/midad/releases/download/well-dweller/Arabic_AbuAlNufi_Well_Dweller.zip',vt:'6ffbcd5c60cabeda5d31084e730caec13cb387063ea2738a3d7a6e6dabbaae7d',
   feats:['ترجمة نصوص اللعبة: 1485 نصاً في ملف الترجمة','خط روبيك العربي (رخصة SIL OFL)','ملفان فقط يُنسخان إلى مجلد اللعبة: data.win وtranslations.ini','استعادة الأصل بـ Verify integrity من Steam'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ الملفين data.win وtranslations.ini إلى مجلد اللعبة (حيث WellDweller.exe: Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','شغّل اللعبة. وللإزالة: Verify integrity of game files من Steam']},
  {id:'ori-blind-forest',ba:[{"en": "img/ori-blind-forest-en-1.jpg", "ar": "img/ori-blind-forest-real-1.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1, "note": "شعار «ORI and the Blind Forest» والشريط «DEFINITIVE EDITION» مركّبان بتقريب (الشعار الأصلي صورة بتصميم خاص)."}, {"en": "img/ori-blind-forest-en-2.jpg", "ar": "img/ori-blind-forest-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/ori-blind-forest-en-3.jpg", "ar": "img/ori-blind-forest-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}],lines:562,lg:'ori1',
-  glow:'#6fc8ff66',ar:'أوري والغابة العمياء',en:'Ori and the Blind Forest: Definitive Edition',by:'أبو النوفي',dev:'Moon Studios',tags:['ميتروفانيا','منصّات'],
+  glow:'#6fc8ff66',ar:'أوري والغابة العمياء',en:'Ori and the Blind Forest: Definitive Edition',by:'أبو النوفي',dev:'Moon Studios',tags:['ميترويد فينيا','مغامرة'],
   blurb:'«أوري والغابة العمياء» (Ori and the Blind Forest) تحكي قصة يتيم صغير مقدَّر له البطولة، في لعبة منصّات وحركة آسرة بصرياً من صنع استوديو Moon Studios.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'2.2 ميجا',date:'2026-11-28',dl:'https://github.com/abu7meddd/midad/releases/download/ori-blind-forest/Arabic_AbuAlNufi_Ori_Definitive_Edition.zip',vt:'491e3ad44220cdfb0e6794093c71897b812ada5fa19b57534b62b051a7f7728c',
   feats:['القصة وشجرة الأرواح وشجرة القدرات والقوائم والإعدادات والخرائط والتلميحات ومحتوى النسخة النهائية','شعار اللعبة بالعربي بطابع الأصل','خط روبيك بتقنية SDF لوضوح بلا حروف مقطّعة، مع تشبيك وعكس اتجاه وقت التشغيل','إزالة كاملة بـ Verify integrity من Steam'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
  {id:'ori-will-of-the-wisps',lines:2347,ba:[{"en": "img/ori-will-of-the-wisps-en-1.jpg", "ar": "img/ori-will-of-the-wisps-real-1.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/ori-will-of-the-wisps-en-2.jpg", "ar": "img/ori-will-of-the-wisps-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/ori-will-of-the-wisps-en-3.jpg", "ar": "img/ori-will-of-the-wisps-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}],lg:'ori2',
-  glow:'#b48cff66',ar:'أوري وإرادة الأطياف',en:'Ori and the Will of the Wisps',by:'أبو النوفي',dev:'Moon Studios',tags:['ميتروفانيا','منصّات'],
+  glow:'#b48cff66',ar:'أوري وإرادة الأطياف',en:'Ori and the Will of the Wisps',by:'أبو النوفي',dev:'Moon Studios',tags:['ميترويد فينيا','مغامرة'],
   blurb:'«أوري وإرادة الأطياف» (Ori and the Will of the Wisps): العب التحفة الفنية التي نالت إشادة واسعة، وانطلق في رحلة جديدة عبر عالم واسع وغريب، حيث ستواجه أعداءً شاهقين وألغازاً صعبة في سعيك لكشف مصير أوري.',
   engine:'Unity',kind:'حزمة يدوية (zip)',size:'84.0 ميجا',date:'2026-11-28',dl:'https://github.com/abu7meddd/midad/releases/download/ori-will-of-the-wisps/Arabic_AbuAlNufi_Ori_Will_of_the_Wisps.zip',vt:'0ec257b8c371b9c71e174630492028b82b922a8ff36076ed5111db65288ed6db',
   feats:['القصة والحوارات والمهام الجانبية والقدرات وشظايا الأرواح والخرائط والقوائم','شعار اللعبة بالعربي','خط روبيك مطوَّر بتصيير متصل بلا فواصل بين الحروف','إزالة بـ Verify integrity من Steam كما كانت'],
   how:['أغلق اللعبة تماماً','فك الضغط وانسخ المحتويات (ما عدا اقراني.txt) إلى مجلد اللعبة (Steam ثم Manage ثم Browse local files) ووافق على الاستبدال','اختر اللغة English من إعدادات اللعبة. وللإزالة: Verify integrity of game files من Steam']},
- {"id": "hell-is-us", "lines": 6142, "ba": [{"en": "img/hell-is-us-en-2.jpg", "ar": "img/hell-is-us-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1, "note": "نصوص الوثيقة المطبوعة داخل الصورة نفسها إنجليزية أصلاً فلم تتغير."}, {"en": "img/hell-is-us-en-3.jpg", "ar": "img/hell-is-us-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/hell-is-us-en-4.jpg", "ar": "img/hell-is-us-real-4.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}], "lg": "hell", "glow": "#7fdcc866", "ar": "الجحيم فينا", "en": "Hell is Us", "by": "أبو النوفي", "dev": "Rogue Factor", "tags": ["أكشن", "مغامرة"], "blurb": "«الجحيم فينا» (Hell is Us): إن كانت الحرب أقرب ما نصل إليه من الجحيم على الأرض، فذلك لأن الأرض تؤوي أسوأ الشياطين: البشر أنفسهم. في بلد معزول مزّقته الصراعات الداخلية، اكتشف أسرار ماضيك وواجه تبعات كارثة غامضة.", "engine": "Unreal 5", "kind": "حزمة يدوية (zip)", "size": "11.2 ميجا", "date": "2026-11-29", "vt": "a21da7a0528eaf0d291bad251b909e5e9689656604522f6733a586a6aaa11f67", "dl": "https://github.com/abu7meddd/midad/releases/download/hell-is-us/Arabic_AbuAlNufi_Hell_Is_Us.zip", "feats": ["تعريب نصوص اللعبة والترجمة المصاحبة", "خط عربي وصور (Textures) معدّلة للعناوين", "خط Rubik (رخصة SIL OFL)", "يضم ملفين لتجاوز فحص التوقيع (dsound.dll وUniversalSigBypasser.asi) داخل Binaries\\Win64 حتى تُقبل ملفات التعريب"], "how": ["أغلق اللعبة تماماً", "فك الضغط وانسخ مجلد HellIsUs إلى مجلد اللعبة الرئيسي (حيث HellIsUs.exe: Steam ثم Manage ثم Browse local files) ووافق على الدمج", "شغّل اللعبة. وللإزالة: احذف الملفات الأربعة التي تبدأ بـ HellIsUs_Arabic_ من Content\\Paks\\~mods، ويمكنك حذف dsound.dll وUniversalSigBypasser.asi من Binaries\\Win64"]},
- {"id": "dispatch", "lines": 9882, "ba": [{"en": "img/dispatch-en-2.jpg", "ar": "img/dispatch-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/dispatch-en-4.jpg", "ar": "img/dispatch-real-4.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}], "lg": "disp", "glow": "#ffd21f66", "ar": "ديسباتش", "en": "Dispatch", "by": "أبو النوفي", "dev": "AdHoc Studio", "tags": ["مغامرة", "سرد تفاعلي"], "blurb": "«ديسباتش» (Dispatch) كوميديا أبطال خارقين في بيئة العمل، حيث للقرارات أثر. أدِر فريقاً مختلاً من الأبطال الفاشلين، وخطّط لمن ترسله إلى حالات الطوارئ في أنحاء المدينة، وأنت توازن بين سياسات المكتب وعلاقاتك الشخصية ورحلتك لتصبح بطلاً. جميع الحلقات متاحة الآن!", "engine": "Unreal", "kind": "حزمة يدوية (zip)", "size": "19.3 ميجا", "date": "2026-11-29", "vt": "3fe63d8ae2a9dd7959b42facc089fac48471f1ab4b858dc1c71db7ce15c3f58e", "dl": "https://github.com/abu7meddd/midad/releases/download/dispatch/Arabic_AbuAlNufi_Dispatch.zip", "feats": ["تعريب نصوص الحلقات والواجهة والترجمة المصاحبة", "خط Rubik (رخصة SIL OFL)", "ملف واحد Dispatch_Arabic_P.pak يوضع في مجلد ~mods"], "how": ["أغلق اللعبة تماماً", "فك الضغط وانسخ مجلد Dispatch إلى مجلد اللعبة الرئيسي (حيث Dispatch.exe: Steam ثم Manage ثم Browse local files) ووافق على الدمج", "شغّل اللعبة. وللإزالة: احذف Dispatch_Arabic_P.pak من Dispatch\\Content\\Paks\\~mods"]}
+ {"id": "hell-is-us", "lines": 6142, "ba": [{"en": "img/hell-is-us-en-2.jpg", "ar": "img/hell-is-us-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1, "note": "نصوص الوثيقة المطبوعة داخل الصورة نفسها إنجليزية أصلاً فلم تتغير."}, {"en": "img/hell-is-us-en-3.jpg", "ar": "img/hell-is-us-real-3.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/hell-is-us-en-4.jpg", "ar": "img/hell-is-us-real-4.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}], "lg": "hell", "glow": "#7fdcc866", "ar": "الجحيم فينا", "en": "Hell is Us", "by": "أبو النوفي", "dev": "Rogue Factor", "tags": ["أكشن", "سولز لايك", "استكشاف"], "blurb": "«الجحيم فينا» (Hell is Us): إن كانت الحرب أقرب ما نصل إليه من الجحيم على الأرض، فذلك لأن الأرض تؤوي أسوأ الشياطين: البشر أنفسهم. في بلد معزول مزّقته الصراعات الداخلية، اكتشف أسرار ماضيك وواجه تبعات كارثة غامضة.", "engine": "Unreal 5", "kind": "حزمة يدوية (zip)", "size": "11.2 ميجا", "date": "2026-11-29", "vt": "a21da7a0528eaf0d291bad251b909e5e9689656604522f6733a586a6aaa11f67", "dl": "https://github.com/abu7meddd/midad/releases/download/hell-is-us/Arabic_AbuAlNufi_Hell_Is_Us.zip", "feats": ["تعريب نصوص اللعبة والترجمة المصاحبة", "خط عربي وصور (Textures) معدّلة للعناوين", "خط Rubik (رخصة SIL OFL)", "يضم ملفين لتجاوز فحص التوقيع (dsound.dll وUniversalSigBypasser.asi) داخل Binaries\\Win64 حتى تُقبل ملفات التعريب"], "how": ["أغلق اللعبة تماماً", "فك الضغط وانسخ مجلد HellIsUs إلى مجلد اللعبة الرئيسي (حيث HellIsUs.exe: Steam ثم Manage ثم Browse local files) ووافق على الدمج", "شغّل اللعبة. وللإزالة: احذف الملفات الأربعة التي تبدأ بـ HellIsUs_Arabic_ من Content\\Paks\\~mods، ويمكنك حذف dsound.dll وUniversalSigBypasser.asi من Binaries\\Win64"]},
+ {"id": "dispatch", "lines": 9882, "ba": [{"en": "img/dispatch-en-2.jpg", "ar": "img/dispatch-real-2.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}, {"en": "img/dispatch-en-4.jpg", "ar": "img/dispatch-real-4.jpg", "ref": "ترجمة إنجليزية تقريبية من معنى النص العربي، لا من ملف اللعبة", "rev": 1, "apx": 1}], "lg": "disp", "glow": "#ffd21f66", "ar": "ديسباتش", "en": "Dispatch", "by": "أبو النوفي", "dev": "AdHoc Studio", "tags": ["سرد تفاعلي"], "blurb": "«ديسباتش» (Dispatch) كوميديا أبطال خارقين في بيئة العمل، حيث للقرارات أثر. أدِر فريقاً مختلاً من الأبطال الفاشلين، وخطّط لمن ترسله إلى حالات الطوارئ في أنحاء المدينة، وأنت توازن بين سياسات المكتب وعلاقاتك الشخصية ورحلتك لتصبح بطلاً. جميع الحلقات متاحة الآن!", "engine": "Unreal", "kind": "حزمة يدوية (zip)", "size": "19.3 ميجا", "date": "2026-11-29", "vt": "3fe63d8ae2a9dd7959b42facc089fac48471f1ab4b858dc1c71db7ce15c3f58e", "dl": "https://github.com/abu7meddd/midad/releases/download/dispatch/Arabic_AbuAlNufi_Dispatch.zip", "feats": ["تعريب نصوص الحلقات والواجهة والترجمة المصاحبة", "خط Rubik (رخصة SIL OFL)", "ملف واحد Dispatch_Arabic_P.pak يوضع في مجلد ~mods"], "how": ["أغلق اللعبة تماماً", "فك الضغط وانسخ مجلد Dispatch إلى مجلد اللعبة الرئيسي (حيث Dispatch.exe: Steam ثم Manage ثم Browse local files) ووافق على الدمج", "شغّل اللعبة. وللإزالة: احذف Dispatch_Arabic_P.pak من Dispatch\\Content\\Paks\\~mods"]}
 ];
 (function(){var on=function(){document.documentElement.classList.add('wdfont')};try{Promise.all([document.fonts.load('300px Jomhuria','ساكن البئر'),document.fonts.load('300px Lalezar','صفر'),document.fonts.load("100px 'Aref Ruqaa'",'كاتانا')]).then(on,on)}catch(e){on()}setTimeout(on,2500)})();
 var app=document.getElementById('app'),lb=document.getElementById('lb'),timer=null,rIdx=0,rCur=null;
@@ -1882,11 +1919,11 @@ function logoHTML(g){
   if(g.lg==='st')return '<span class="lg lg-st"><span class="l1">برج</span><span class="l2">السيادة</span></span>';
   if(g.lg==='pbz')return '<span class="lg lg-pbz"><span class="a">نصل الطيف<i class="slash"></i>صفر</span><span class="e">P H A N T O M &nbsp; B L A D E &nbsp; Ø</span></span>';
   if(g.lg==='ml')return '<span class="lg lg-ml"><span>سادة</span><i class="rule"><b></b></i><span>الإقطاع</span></span>';
-  if(g.lg==='t2c')return '<span class="lg lg-t2c2"><svg class="t2cl" viewBox="0 0 1200 380" role="img" aria-label="من بلدة إلى مدينة" xmlns="http://www.w3.org/2000/svg"><defs><filter id="t2sh" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="0" flood-color="#8a5232"/><feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#2a1209" flood-opacity=".55"/></filter></defs><g filter="url(#t2sh)"><image href="img/town-to-city-sky.png" x="360" y="0" width="500" height="127"/><text x="600" y="290" text-anchor="middle" font-family="Aref Ruqaa" font-weight="700" font-size="216" fill="#fff" xml:space="preserve">مــن بلــدة إلــى مــدينــة</text><path d="M200 332C420 312 560 330 720 322S980 308 1010 296" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g></svg></span>';
+  if(g.lg==='t2c')return '<span class="lg lg-t2c2"><img class="t2cl" src="img/town-to-city-logo.png" alt="من بلدة إلى مدينة"></span>';
   if(g.lg==='dave')return '<span class="lg lg-dave"><span class="d1">ديف</span><span class="d2">الغوّاص</span></span>';
   if(g.lg==='pc')return '<span class="lg lg-pc"><img class="pd" src="img/potion-craft-logo-light.png" alt="صناعة الجرعات"><img class="pl" src="img/potion-craft-logo.png" alt="" aria-hidden="true"></span>';
   if(g.lg==='dredge')return '<span class="lg lg-dredge"><span class="r">دريدج</span><span class="sb">D R E D G E</span></span>';
-  if(g.lg==='celeste')return '<span class="lg lg-celeste"><svg class="pk" viewBox="0 0 120 70" aria-hidden="true"><path d="M2 68L46 6l14 22 14-18 44 58z" fill="#c9b8f5" stroke="#3b2e6b" stroke-width="4" stroke-linejoin="round"/><path d="M46 6l14 22 14-18-10 22-8-8-8 10z" fill="#f2f8ff" stroke="#3b2e6b" stroke-width="3" stroke-linejoin="round"/></svg><span class="t">سيليست</span></span>';
+  if(g.lg==='celeste')return '<span class="lg lg-cel2"><img src="img/celeste-logo.png" alt="سيليست"></span>';
   if(g.lg==='restory')return '<span class="lg lg-restory"><svg class="tape" viewBox="0 0 140 56" aria-hidden="true"><rect x="3" y="6" width="134" height="46" rx="6" fill="#f6d54a" stroke="#3b1c12" stroke-width="4"/><rect x="18" y="14" width="104" height="14" rx="3" fill="#fff7e3" stroke="#3b1c12" stroke-width="3"/><circle cx="46" cy="40" r="7" fill="#3b1c12"/><circle cx="94" cy="40" r="7" fill="#3b1c12"/><path d="M53 40h34" stroke="#3b1c12" stroke-width="4"/></svg><span class="t">حكاية مُرمَّمة</span><span class="j">مصلح الذكريات</span></span>';
   if(g.lg==='ori1')return '<span class="lg lg-ori o1"><img src="img/ori-blind-forest-logo.png" alt="أوري والغابة العمياء"></span>';
   if(g.lg==='ori2')return '<span class="lg lg-ori o2"><img src="img/ori-word-green.png" alt="أوري"><span class="osub">وإرادة الأطياف</span></span>';
@@ -1990,6 +2027,7 @@ function bentoHTML(){
    feat+
    '<div class="bt t-log"><p class="kk">سجل التعريبات</p><ul class="nlog">'+head.map(li).join('')+'</ul>'+
     (rest.length?'<div class="blogmore" id="blogmore"><div><ul class="nlog">'+rest.map(li).join('')+'</ul></div></div><button type="button" class="lmore" id="lmore" aria-expanded="false" aria-controls="blogmore"><span>عرض كامل السجل ('+log.length.toLocaleString('ar-EG')+' سجلاً)</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>':'')+'</div>'+
+   '<div class="ann-wrap">'+annHTML()+'</div>'+
    '<div class="bt t-poem"><div class="wm" aria-hidden="true"><img src="brand/midad-wordmark.png" alt="">'+STAR8+STAR8.replace('<svg ','<svg class="b" ')+'</div><p class="kk" style="justify-content:center">حبر اليوم</p><div class="pq" id="pq"></div><div class="pa" id="pa"></div>'+
     '<div class="pctl"><button type="button" class="rbtn" id="pprev" aria-label="البيت السابق">'+CHEV_R+'</button><div class="pdots" id="pdots">'+QUOTES.map(function(q,i){return '<i data-k="'+i+'" title="'+esc(q[1])+'"></i>'}).join('')+'</div><button type="button" class="rbtn" id="pnext" aria-label="البيت التالي">'+CHEV_L+'</button></div></div>'+
    '</div></section>';
@@ -2246,7 +2284,8 @@ function initBA(){
 var NEWDAYS=14;
 function recency(g){var a='',u='',k='';LOG.forEach(function(e,i){if(e.id!==g.id)return;if(e.t==='إضافة'&&e.d>a)a=e.d;if(e.t==='تحديث'&&e.d>u)u=e.d;var kk=e.d+(e.t==='إضافة'?'1':'0')+String(1000+i);if(kk>k)k=kk});return {add:a,upd:u,last:k||g.date||''}}
 function daysAgo(d){return d?Math.floor((Date.now()-new Date(d+'T12:00:00'))/864e5):9999}
-function badgeOf(g){var r=recency(g);if(r.add&&daysAgo(r.add)<=NEWDAYS)return '<span class="nbadge nw">جديد</span>';return ''}
+function recentAdded(){if(window._ra)return window._ra;var L=[];LOG.forEach(function(e,i){if(e.t==='إضافة'&&gById(e.id)&&!gById(e.id).guest)L.push([e.d,i,e.id])});L.sort(function(a,b){return a[0]<b[0]?1:a[0]>b[0]?-1:a[1]-b[1]});var o=[];L.forEach(function(x){if(o.length<4&&o.indexOf(x[2])<0)o.push(x[2])});return window._ra=o}
+function badgeOf(g){return recentAdded().indexOf(g.id)>=0?'<span class="nbadge nw">مضاف مؤخراً</span>':''}
 function recentIds(n){return GAMES.filter(function(g){return !g.guest}).sort(function(a,b){var x=recency(a).last,y=recency(b).last;return x<y?1:x>y?-1:0}).slice(0,n).map(function(g){return g.id})}
 function screen(g,cls){
   var k=g.lg;
@@ -2260,14 +2299,14 @@ function screensHTML(){var ix=function(g){return GAMES.indexOf(g)},ad=function(g
   return GAMES.filter(function(g){return !g.guest}).sort(function(a,b){var x=ad(a),y=ad(b);return x<y?1:x>y?-1:ix(b)-ix(a)}).map(function(g){return screen(g,'big')}).join('')}
 /* المعرّب: ah أبو حميد، an أبو النوفي، guest ترجمة غيرنا (تعديل خط) */
 function byKey(g){return g.guest?'guest':g.by==='أبو حميد'?'ah':g.by==='أبو النوفي'?'an':'other'}
-var FILTERS=[['top','تحف مِداد'],['new','الأحدث']],NEWN=6,TOPORD=['sovereign-tower','hollow-knight','blasphemous','silver-pines','silksong','blasphemous-2','ori-will-of-the-wisps','dave-the-diver'];
+var FILTERS=[['top','تحف مِداد'],['new','الأحدث']],NEWN=6,TOPORD=['sovereign-tower','hollow-knight','blasphemous','silver-pines','silksong','katana-zero','ori-will-of-the-wisps','dave-the-diver','blasphemous-2'];
 function filtersHTML(){
   return '<div class="fbar"><div class="fpills" role="group" aria-label="فلترة التعريبات">'+FILTERS.map(function(f,i){
     return '<button type="button" class="fpill'+(i?'':' on')+'" data-f="'+f[0]+'" aria-pressed="'+(i?'false':'true')+'">'+f[1]+'</button>'}).join('')+'</div>'+
    '<div class="fside">'+inkwellHTML()+'<label class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="fq" placeholder="ابحث عن تحفة…" aria-label="ابحث في التعريبات" autocomplete="off"></label></div></div>';
 }
 /* أول 6 بطاقات فقط، والباقي بزر «عرض جميع التعريبات»؛ الفلتر والبحث يعرضان كل ما يطابق */
-var LIB={f:'top',q:'',open:false,N:4};
+var LIB={f:'top',q:'',open:false,N:6};
 function normAr(s){return String(s).toLowerCase().replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim()}
 function gameOf(c){return gById(c.getAttribute('href').slice(1))}
 function libHay(g){return g._hay||(g._hay=normAr([g.ar,g.en,g.by,g.dev,(g.tags||[]).join(' ')].join(' ')))}
@@ -2335,8 +2374,7 @@ function initFilters(){
   var fq=document.getElementById('fq'),qt=0;
   if(fq)fq.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){LIB.q=fq.value;applyLib()},120)});
   var mb=document.getElementById('morebtn');
-  if(mb)mb.addEventListener('click',function(){var was=LIB.open;LIB.open=!LIB.open;applyLib(was);
-    if(was){var h=document.getElementById('all');if(h)h.scrollIntoView({behavior:'instant',block:'start'})}});
+  if(mb)mb.addEventListener('click',function(){location.hash='library'});
 }
 /* ===== خزانة السلاسل: الوشاح العملاق =====
    SERIES: كل سلسلة جيب. parts: جزء معرّب (gid من GAMES) أو جزء لم يُعرَّب (soon:1).
@@ -2460,12 +2498,12 @@ function marqueeHTML(){
    '<div class="mq-stage"><div class="mq-track">'+G.map(function(g){return item(g,0)}).join('')+G.map(function(g){return item(g,1)}).join('')+'</div></div></section>';
 }
 function initMarquee(){
-  var m=document.getElementById('mq');if(!m)return;var H=innerWidth<760?44:innerWidth>1800?76:64;m.style.setProperty('--mqh',H+'px');
+  var m=document.getElementById('mq');if(!m)return;var H=innerWidth<760?38:innerWidth>1800?58:50;m.style.setProperty('--mqh',H+'px');
   function fit(){[].forEach.call(m.querySelectorAll('.mq-a'),function(a){var inn=a.firstChild;inn.style.transform='none';a.style.width='auto';
       var w=inn.offsetWidth,h=inn.offsetHeight;if(!w||!h)return;var k=Math.min(H*1.5/h,H*3.7/w);inn.style.transform='scale('+k+')';inn.style.top=((H-h*k)/2)+'px';a.style.width=(w*k)+'px'})}
   var imgs=[].slice.call(m.querySelectorAll('img')),wait=imgs.map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})});
   fit();Promise.all(wait).then(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1500);
-  window.addEventListener('resize',function(){clearTimeout(m._r);m._r=setTimeout(function(){H=innerWidth<760?44:innerWidth>1800?76:64;m.style.setProperty('--mqh',H+'px');if(m.isConnected)fit()},250)});
+  window.addEventListener('resize',function(){clearTimeout(m._r);m._r=setTimeout(function(){H=innerWidth<760?38:innerWidth>1800?58:50;m.style.setProperty('--mqh',H+'px');if(m.isConnected)fit()},250)});
   if('IntersectionObserver' in window)new IntersectionObserver(function(es){m.classList.toggle('paused',!es[0].isIntersecting)},{threshold:0}).observe(m);
 }
 
@@ -2474,7 +2512,6 @@ var ANN={invite:'',items:[
  {who:'أبو حميد',av:'img/ann-abuhameed.jpg',date:'2026-12-09',tag:'إعلان',
   title:'نُعلن لكم تعريب إضافة <em>أغنية الحرير: بحر الأسى</em>',
   text:['الفارس الأجوف: أغنية الحرير، وتوسعتها «بحر الأسى»، تُكتب الآن بالمِداد بإذن الله. نصوصها وحواراتها وقوائمها تُعرَّب بعناية، والتعريب قريباً في مِداد.','تابعوا هذه القناة، فأول ما يجهز يُعلَن عنه هنا.'],
-  verse:['على بحرِ الأسى غنّى الحريرُ حكايةً|فسالَ المِدادُ يُترجمُ ما يقولُ','وما الضادُ إلا الحبرُ يُنطقُ صمتَها|فتُسمَعُ أغنيةٌ لها العمرُ يطولُ'],
   img:'img/event-silksong.png',alt:'إعلان تعريب أغنية الحرير: بحر الأسى'}
 ]};
 function annHTML(){
@@ -2482,11 +2519,51 @@ function annHTML(){
   var it=ANN.items.map(function(a){
     return '<div class="ann-msg"><img class="ann-av" src="'+a.av+'" alt="'+esc(a.who)+'" loading="lazy"><div class="ann-body"><div class="ann-who"><b>'+esc(a.who)+'</b><span class="ann-tag">'+esc(a.tag)+'</span><time>'+arD2(a.date)+'</time></div>'+
      '<h3 class="ann-t">'+a.title+'</h3>'+a.text.map(function(t){return '<p class="ann-p">'+esc(t)+'</p>'}).join('')+
-     (a.verse?'<div class="ann-v">'+a.verse.map(function(v){return '<p>'+esc(v.replace('|','   ✦   '))+'</p>'}).join('')+'</div>':'')+
+     (a.verse?'<div class="ann-v" aria-label="أبيات الإعلان">'+a.verse.map(function(v){return '<p>'+esc(v.replace('|','   ✦   '))+'</p>'}).join('')+'</div>':'')+
      (a.img?'<img class="ann-img" src="'+a.img+'" alt="'+esc(a.alt||'')+'" loading="lazy">':'')+'</div></div>'}).join('');
   return '<section class="ann" id="ann" aria-label="الإعلانات"><div class="ann-hd"><div><h2 class="sec">آخر الإعلانات</h2><p class="sub">كل إعلان ينزل في روم الإعلانات على ديسكورد يطلع هنا.</p></div>'+
    (ANN.invite?'<a class="ann-open" href="'+esc(ANN.invite)+'" target="_blank" rel="noopener noreferrer">افتح في ديسكورد</a>':'')+'</div>'+
    '<div class="ann-box"><div class="ann-ch"><b>#</b>الإعلانات<small>من قناة الإعلانات في ديسكورد</small></div><div class="ann-feed">'+it+'</div></div></section>';
+}
+
+/* صفحة المكتبة الكاملة (#library): نفس بطاقات الرئيسية القديمة، تصانيف موحّدة من ستيم، وترتيب بتاريخ الإضافة أو آخر تحديث (الضغط مرة ثانية يعكس) */
+var LB={q:'',tag:'',by:'',dir:'desc',recent:false};
+function logIdx(g,type){for(var i=0;i<LOG.length;i++){var e=LOG[i];if(e.id===g.id&&(!type||e.t===type))return i}return 9999}
+function sortBtns(){var d=LB.dir;return '<button type="button" class="lib-chip lib-sort on" data-sortdir="1" aria-label="'+(d==='desc'?'الأحدث أولاً، اضغط لعرض الأقدم':'الأقدم أولاً، اضغط لعرض الأحدث')+'"><span>'+(d==='desc'?'من الأحدث إلى الأقدم':'من الأقدم إلى الأحدث')+'</span><svg viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate('+(d==='desc'?0:180)+'deg)"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>'}
+function libraryHTML(){
+  var G=GAMES.filter(function(g){return !g.guest}),tags={};
+  G.forEach(function(g){(g.tags||[]).forEach(function(t){tags[t]=(tags[t]||0)+1})});
+  var chip=function(k,v,l,on,n){return '<button type="button" class="lib-chip'+(on?' on':'')+'" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+(on?'true':'false')+'">'+esc(l)+(n?'<i>'+n.toLocaleString('ar-EG')+'</i>':'')+'</button>'};
+  var tg=Object.keys(tags).sort(function(a,b){return tags[b]-tags[a]||a.localeCompare(b,'ar')});
+  var by=[];G.forEach(function(g){if(g.by&&by.indexOf(g.by)<0)by.push(g.by)});
+  return '<div class="wrap lib" id="libpg"><div class="lib-top"><a class="lib-back" href="#">← الرئيسية</a><h1>مكتبة كل ما خطّه <em>المِداد</em></h1><p class="lib-sub">كل ما عرّبناه موجود هنا. اختر التصنيف أو ابحث بالاسم.</p>'+
+   '<div class="lib-ctl"><div class="lib-find fside">'+inkwellHTML()+'<label class="fsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" id="lbq" placeholder="ابحث عن تحفة…" aria-label="ابحث في المكتبة" autocomplete="off"></label></div>'+
+   '<div class="lib-rows"><div class="lib-row"><b>التصنيف</b><div>'+chip('tag','','الكل',true,G.length)+tg.map(function(t){return chip('tag',t,t,false,tags[t])}).join('')+'</div></div>'+
+   '<div class="lib-row"><b>المعرّب</b><div>'+chip('by','','الكل',true)+by.map(function(b){return chip('by',b,b,false)}).join('')+'</div></div>'+
+   '<div class="lib-row"><b>الترتيب</b><div id="lbsort">'+sortBtns()+'</div></div></div></div></div>'+
+   '<div class="screens" id="all" style="scroll-margin-top:80px">'+screensHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب تصنيفاً آخر… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div></div>';
+}
+function libraryRender(first){
+  var cards=[].slice.call(document.querySelectorAll('#all .screen')),q=normAr(LB.q),box=document.getElementById('all'),em=document.getElementById('fempty');
+  cards.forEach(function(c,i){if(c._i==null)c._i=i});
+  var key=function(c){return logIdx(gameOf(c),'إضافة')},ra=recentAdded();
+  cards.sort(function(a,b){var x=key(a),y=key(b);if(x!==y)return LB.dir==='desc'?x-y:y-x;return a._i-b._i});
+  cards.forEach(function(c){box.insertBefore(c,em)});
+  var hits=cards.filter(function(c){var g=gameOf(c);return (!q||libHay(g).indexOf(q)>=0)&&(!LB.tag||(g.tags||[]).indexOf(LB.tag)>=0)&&(!LB.by||g.by===LB.by)});
+  cards.forEach(function(c){c.classList.remove('lf');if(first){c.hidden=hits.indexOf(c)<0}else fadeTo(c,hits.indexOf(c)>=0)});
+  hits.forEach(function(c,i){if(i%2)c.classList.add('lf')});
+  if(em)em.hidden=hits.length>0;
+  inkUpdate(LB.q,hits.length);
+}
+function libraryPage(){
+  document.body.removeAttribute('data-world');stopTimer();LB={q:'',tag:'',by:'',dir:'desc',recent:false};inkLast='';
+  app.innerHTML=libraryHTML();initCards();libraryRender(true);
+  var pg=document.getElementById('libpg'),qi=document.getElementById('lbq'),t=0;
+  qi.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){LB.q=qi.value;libraryRender()},120)});
+  pg.addEventListener('click',function(e){
+    var sb=e.target.closest('[data-sortdir]');if(sb){LB.dir=LB.dir==='desc'?'asc':'desc';document.getElementById('lbsort').innerHTML=sortBtns();libraryRender();return}
+    var b=e.target.closest('.lib-chip[data-k]');if(!b)return;var k2=b.dataset.k;LB[k2]=b.dataset.v;
+    [].forEach.call(pg.querySelectorAll('.lib-chip[data-k="'+k2+'"]'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});libraryRender()});
 }
 function vaultHTML(){
   var pkS=function(sd){var A=SERIES.filter(function(x){return (x.side||'R')===sd});return VPK.map(function(p,i){return A[i]?vSeriesPocket(A[i],p,i):vEmptyPocket(p,i)}).join('')};
@@ -2787,7 +2864,7 @@ function home(){document.body.removeAttribute('data-world');
    heroStatsHTML()+freshHTML()+
    '</div><a class="down" href="#all" aria-label="انزل لتشوف التعريبات"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
    '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+marqueeHTML()+vaultHTML()+
-   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+annHTML()+cozyHTML()+
+   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+cozyHTML()+
    reqHTML()+rateHTML()+'</div>';
   buildRows();initCards();initFilters();initStats();initRate();initVault();initMarquee();initLab();if(SHOW_CONST)initConst();initBento();initPoem();initConstNums();initSpy();
 }
@@ -2795,7 +2872,7 @@ function home(){document.body.removeAttribute('data-world');
 var SECS=['all','vault','lab','const','bento','cozy'],spyOn=false,spyTick=false;
 function spy(){
   var cap=document.getElementById('navcap');if(!cap)return;
-  if(document.body.dataset.world){cap.classList.remove('has','show');return}
+  if(document.body.dataset.world||document.getElementById('libpg')){cap.classList.remove('has','show');return}
   var vh=innerHeight,cur=null;
   SECS.forEach(function(id){var el=document.getElementById(id);if(!el)return;var r=el.getBoundingClientRect();if(r.top<vh*.42&&r.bottom>vh*.2)cur=id});
   if(!cur){var m=document.getElementById('mods');if(m&&!m.hidden){var rm=m.getBoundingClientRect();if(rm.top<vh*.42&&rm.bottom>vh*.2)cur='all'}}
@@ -2908,11 +2985,12 @@ var INFO={
 lb.onclick=function(){lb.hidden=true};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
 var HOMESECS=['all','request','vault','mods','lab','const','bento','cozy','nums'];
-var _sm={},_sk='H',_pg=0;function _key(id){return GAMES.some(function(x){return x.id===id})||/^rb-/.test(id)?id:'H'}_sk=_key(location.hash.replace('#',''));try{history.scrollRestoration='manual'}catch(e){}
+var _sm={},_sk='H',_pg=0;function _key(id){return GAMES.some(function(x){return x.id===id})||/^rb-/.test(id)||id==='library'?id:'H'}_sk=_key(location.hash.replace('#',''));try{history.scrollRestoration='manual'}catch(e){}
 window.addEventListener('scroll',function(){_sm[_sk]=window.scrollY},{passive:true});
 function jumpY(y){window.scrollTo({top:y,left:0,behavior:'instant'})}
 function restoreY(y){var n=0;app.style.minHeight=(y+innerHeight)+'px';(function t(){jumpY(y);if(++n<8&&Math.abs(window.scrollY-y)>3)setTimeout(t,120);else app.style.minHeight=''})()}
 function route(){var id=location.hash.replace('#',''),_k=_key(id),_prev=(_k==='H'&&id===''&&_pg)?_sm.H:0;_pg=_k!=='H';_sk=_k;var _rs=function(){if(_prev>0)restoreY(_prev);else jumpY(0)},wg0=document.getElementById('wglow');if(wg0&&id&&HOMESECS.indexOf(id)<0){wg0.style.setProperty('--wc','#00000000');gcol=''}
+  if(id==='library'){libraryPage();document.title='مكتبة مِداد الكاملة | مِداد';jumpY(0);spy();return}
   var rbm=/^rb-(.+)$/.exec(id),rg=rbm&&GAMES.filter(function(x){return x.id===rbm[1]})[0];
   if(rg&&RB[rg.id]){rbPage(rg,RB[rg.id]);document.title='رجوع لنسخة التعريب: '+rg.ar+' | مِداد';return}
   var g=GAMES.filter(function(x){return x.id===id})[0];
