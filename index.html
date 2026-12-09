@@ -1587,13 +1587,64 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 /* كل تحفنا: أقرب لأزرار تحف مِداد */
 #all>.fbar{margin-top:-84px}
 
-footer.ft{flex-direction:row;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:24px}.ft-txt{display:grid;gap:10px;justify-items:center;flex:1}
-@media (max-width:760px){footer.ft{flex-direction:column}.ft-dh{order:2}}
+footer.ft{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}.ft-dh{grid-column:1;justify-self:start}.ft-txt{grid-column:2;display:grid;gap:10px;justify-items:center}
+@media (max-width:1100px){footer.ft{display:flex;flex-direction:column}.ft-dh{order:2}}
+
+/* شريط الشعارات: عبارة، ثم شعارات تتبادل الصعود والنزول وهي تمشي */
+.mq{position:relative;margin:clamp(56px,7vw,110px) calc(50% - 50vw) clamp(40px,5vw,80px);width:100vw;padding:34px 0 40px;text-align:center;isolation:isolate;overflow:hidden}
+.mq::before,.mq::after{content:"";position:absolute;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,#e6d49a55 22%,#e6d49a99 50%,#e6d49a55 78%,transparent)}
+.mq::before{top:0}.mq::after{bottom:0}
+.mq-hd{padding-inline:20px}.mq-hd h2{font-family:var(--display);font-weight:700;font-size:clamp(2rem,3.6vw,3rem);margin:0;color:#f4f1ea;text-shadow:0 3px 22px #000}
+.mq-hd h2 em{font-style:normal;color:var(--gold)}
+.mq-hd p{margin:8px 0 0;color:#b9b3a3;font-size:clamp(.95rem,1.3vw,1.1rem)}
+.mq-stage{position:relative;margin-top:26px;height:calc(var(--mqh,64px)*2 + 40px);direction:ltr;overflow:hidden;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-stage::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 70% at 50% 50%,#e6d49a0f,transparent 70%)}
+.mq-track{position:absolute;top:0;left:0;height:100%;display:flex;align-items:center;gap:clamp(20px,1.7vw,40px);padding-inline:clamp(28px,3vw,56px);width:max-content;animation:mqmove 90s linear infinite;will-change:transform}
+.mq.paused .mq-track,.mq.paused .mq-a{animation-play-state:paused}
+.mq-stage:hover .mq-track{animation-play-state:paused}
+@keyframes mqmove{to{transform:translateX(-50%)}}
+.mq-a{position:relative;display:block;flex:none;height:var(--mqh,64px);text-decoration:none;color:inherit;transform:translateY(-30px);animation:mqup 5.2s ease-in-out infinite alternate;transition:filter .4s}
+.mq-a:nth-child(even){transform:translateY(30px);animation-name:mqdn}
+@keyframes mqup{from{transform:translateY(-36px)}to{transform:translateY(-24px)}}
+@keyframes mqdn{from{transform:translateY(36px)}to{transform:translateY(24px)}}
+.mq-in{position:absolute;top:0;left:0;transform-origin:0 0;filter:drop-shadow(0 0 14px #e6d49a2b) drop-shadow(0 6px 10px #000a);transition:filter .4s}
+.mq-a:hover .mq-in,.mq-a:focus-visible .mq-in{filter:drop-shadow(0 0 22px #e6d49a80) drop-shadow(0 6px 10px #000a)}
+.mq-in .lg{display:inline-block;max-width:none}.mq-in img,.mq-in svg{max-width:none!important}.mq-in{white-space:nowrap}
+@media (max-width:760px){.mq-track{animation-duration:70s}}
+@media (prefers-reduced-motion:reduce){.mq-track,.mq-a{animation:none}}
+
+/* الإعلانات: قناة الإعلانات في ديسكورد تظهر هنا بتصميم مِداد */
+.ann{margin:clamp(40px,5vw,72px) auto 0;max-width:1180px}
+.ann-hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px}
+.ann-hd h2{margin:0}.ann-hd p{margin:6px 0 0}
+.ann-open{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;border-radius:999px;border:1px solid #e6d49a66;color:var(--gold);text-decoration:none;font-weight:700;font-size:.95rem;background:#e6d49a0d;transition:background .3s,border-color .3s}
+.ann-open:hover{background:#e6d49a1f;border-color:#e6d49a}
+.ann-box{position:relative;border-radius:26px;background:linear-gradient(180deg,#131317,#0d0d10);border:1px solid #ffffff12;box-shadow:inset 0 1px 0 #ffffff0d,0 28px 70px -44px #000;overflow:hidden}
+.ann-ch{display:flex;align-items:center;gap:10px;padding:16px 26px;border-bottom:1px solid #ffffff0d;color:#cfc9b8;font-weight:700}
+.ann-ch b{color:var(--gold);font-size:1.4rem;font-weight:400}.ann-ch small{margin-inline-start:auto;color:var(--mute);font-weight:400;font-size:.82rem}
+.ann-feed{display:grid;gap:8px;padding:10px 26px 28px}
+.ann-day{justify-self:center;margin:14px 0 8px;padding:4px 16px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff12;color:#bdb7a6;font-size:.8rem}
+.ann-msg{display:grid;grid-template-columns:58px 1fr;gap:16px;padding:10px 0}
+.ann-av{width:58px;height:58px;border-radius:50%;object-fit:cover;border:1.5px solid #e6d49a88;box-shadow:0 0 0 4px #e6d49a14}
+.ann-who{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.ann-who b{color:#f3e6bd;font-size:1.1rem}.ann-who time{color:var(--mute);font-size:.8rem}
+.ann-tag{font-size:.7rem;font-weight:700;padding:2px 10px;border-radius:99px;background:#e6d49a1f;color:var(--gold);border:1px solid #e6d49a40}
+.ann-t{margin:0 0 6px;font-family:var(--display);font-size:clamp(1.5rem,2.4vw,2rem);color:#f4f1ea;line-height:1.5}
+.ann-t em{font-style:normal;color:var(--gold)}
+.ann-p{margin:0 0 10px;color:#c9c3b3;line-height:2;font-size:1.02rem}
+.ann-v{position:relative;margin:14px 0 16px;padding:18px 24px;border-radius:16px;background:linear-gradient(120deg,#e6d49a10,#e6d49a05);border:1px solid #e6d49a30;text-align:center}
+.ann-v::before,.ann-v::after{content:"";position:absolute;top:50%;width:3px;height:44%;transform:translateY(-50%);background:linear-gradient(transparent,#e6d49a99,transparent);border-radius:3px}
+.ann-v::before{right:10px}.ann-v::after{left:10px}
+.ann-v p{margin:0;font-family:var(--display);color:#ead9a4;font-size:clamp(1.25rem,2vw,1.7rem);line-height:2.1}
+.ann-v p+p{margin-top:2px}
+.ann-img{display:block;width:100%;max-width:760px;border-radius:16px;border:1px solid #ffffff14;margin-top:6px}
+.ann-soon{display:inline-block;margin-top:12px;color:#bdb7a6;font-size:.9rem}
+@media (max-width:640px){.ann-msg{grid-template-columns:44px 1fr;gap:12px}.ann-av{width:44px;height:44px}.ann-feed{padding:6px 16px 22px}.ann-ch{padding:14px 16px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tapef" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n2"/><feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 2.15" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><filter id="stampf"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.62" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
 
-<div id="veil" class="on boot" aria-hidden="true" style="position:fixed;inset:0;z-index:9999;background:#0a0b0d"></div>
 <nav class="top"><div class="in">
   <a class="logo" href="#" aria-label="مِداد"><img class="logo-mark" src="brand/midad-nav.png" alt="مِداد"><span>تعريبات أبو حميد</span></a>
   <span class="nav-end"><a class="nav-x" href="https://x.com/abu7meddd" target="_blank" rel="noopener noreferrer" aria-label="حسابي في إكس: أخبار وتحديثات مِداد" title="تابعني في إكس"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="nxg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6d49a"/><stop offset="1" stop-color="#e6d49a00"/></radialGradient></defs><circle class="nx-halo" cx="24" cy="24" r="17" fill="url(#nxg)"/><path class="nx-x" d="M33.6 9h5.2L27.4 22.1 40.8 39h-10.5l-8.2-10.7L12.7 39H7.5l12.2-14L6.9 9h10.8l7.4 9.8zm-1.8 27h2.9L15.9 11.9H12.8z" fill="#e6d49a"/><circle class="nx-core" cx="24" cy="24" r="3" fill="#fff8dc"/></svg></a>
@@ -2399,6 +2450,44 @@ function vSeriesPocket(S,p,i){
    '<span class="vt-pm"></span><span class="vt-pf"></span><img class="vt-lgo" src="'+S.lgo+'" alt="'+esc(S.ar)+'">'+
    '</button>';
 }
+
+/* شريط الشعارات المعرّبة */
+function marqueeHTML(){
+  var G=GAMES.filter(function(g){return !g.guest}),ord=function(g){var i=TOPORD.indexOf(g.id);return i<0?99:i};
+  G=G.slice().sort(function(a,b){return ord(a)-ord(b)});
+  var item=function(g,c){return '<a class="mq-a" href="#'+g.id+'" aria-label="'+esc(g.ar)+'"'+(c?' tabindex="-1" aria-hidden="true"':'')+'><span class="mq-in wdfont">'+logoHTML(g)+'</span></a>'};
+  return '<section class="mq" id="mq" aria-label="شعارات التعريبات"><div class="mq-hd"><h2>عناوينُ تستحقُّ أن <em>تنطقَ بالعربية</em></h2><p>ألعابٌ عظيمة تستحقّ أن تكون بلسانك… وهذه بدايتنا.</p></div>'+
+   '<div class="mq-stage"><div class="mq-track">'+G.map(function(g){return item(g,0)}).join('')+G.map(function(g){return item(g,1)}).join('')+'</div></div></section>';
+}
+function initMarquee(){
+  var m=document.getElementById('mq');if(!m)return;var H=innerWidth<760?44:innerWidth>1800?76:64;m.style.setProperty('--mqh',H+'px');
+  function fit(){[].forEach.call(m.querySelectorAll('.mq-a'),function(a){var inn=a.firstChild;inn.style.transform='none';a.style.width='auto';
+      var w=inn.offsetWidth,h=inn.offsetHeight;if(!w||!h)return;var k=Math.min(H*1.5/h,H*3.7/w);inn.style.transform='scale('+k+')';inn.style.top=((H-h*k)/2)+'px';a.style.width=(w*k)+'px'})}
+  var imgs=[].slice.call(m.querySelectorAll('img')),wait=imgs.map(function(i){return i.complete?0:new Promise(function(r){i.onload=i.onerror=r})});
+  fit();Promise.all(wait).then(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);setTimeout(fit,1500);
+  window.addEventListener('resize',function(){clearTimeout(m._r);m._r=setTimeout(function(){H=innerWidth<760?44:innerWidth>1800?76:64;m.style.setProperty('--mqh',H+'px');if(m.isConnected)fit()},250)});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){m.classList.toggle('paused',!es[0].isIntersecting)},{threshold:0}).observe(m);
+}
+
+/* الإعلانات: كل عنصر هنا ينسخ منشوراً من روم الإعلانات. لاحقاً تُملأ ANN من الديسكورد تلقائياً (بوت + API)، والتصميم جاهز. invite = رابط دعوة السيرفر لزر «افتح في ديسكورد» */
+var ANN={invite:'',items:[
+ {who:'أبو حميد',av:'img/ann-abuhameed.jpg',date:'2026-12-09',tag:'إعلان',
+  title:'نُعلن لكم تعريب إضافة <em>أغنية الحرير: بحر الأسى</em>',
+  text:['الفارس الأجوف: أغنية الحرير، وتوسعتها «بحر الأسى»، تُكتب الآن بالمِداد بإذن الله. نصوصها وحواراتها وقوائمها تُعرَّب بعناية، والتعريب قريباً في مِداد.','تابعوا هذه القناة، فأول ما يجهز يُعلَن عنه هنا.'],
+  verse:['على بحرِ الأسى غنّى الحريرُ حكايةً|فسالَ المِدادُ يُترجمُ ما يقولُ','وما الضادُ إلا الحبرُ يُنطقُ صمتَها|فتُسمَعُ أغنيةٌ لها العمرُ يطولُ'],
+  img:'img/event-silksong.png',alt:'إعلان تعريب أغنية الحرير: بحر الأسى'}
+]};
+function annHTML(){
+  var arD2=function(d){return typeof arD==='function'?arD(d):d};
+  var it=ANN.items.map(function(a){
+    return '<div class="ann-msg"><img class="ann-av" src="'+a.av+'" alt="'+esc(a.who)+'" loading="lazy"><div class="ann-body"><div class="ann-who"><b>'+esc(a.who)+'</b><span class="ann-tag">'+esc(a.tag)+'</span><time>'+arD2(a.date)+'</time></div>'+
+     '<h3 class="ann-t">'+a.title+'</h3>'+a.text.map(function(t){return '<p class="ann-p">'+esc(t)+'</p>'}).join('')+
+     (a.verse?'<div class="ann-v">'+a.verse.map(function(v){return '<p>'+esc(v.replace('|','   ✦   '))+'</p>'}).join('')+'</div>':'')+
+     (a.img?'<img class="ann-img" src="'+a.img+'" alt="'+esc(a.alt||'')+'" loading="lazy">':'')+'</div></div>'}).join('');
+  return '<section class="ann" id="ann" aria-label="الإعلانات"><div class="ann-hd"><div><h2 class="sec">آخر الإعلانات</h2><p class="sub">كل إعلان ينزل في روم الإعلانات على ديسكورد يطلع هنا.</p></div>'+
+   (ANN.invite?'<a class="ann-open" href="'+esc(ANN.invite)+'" target="_blank" rel="noopener noreferrer">افتح في ديسكورد</a>':'')+'</div>'+
+   '<div class="ann-box"><div class="ann-ch"><b>#</b>الإعلانات<small>من قناة الإعلانات في ديسكورد</small></div><div class="ann-feed">'+it+'</div></div></section>';
+}
 function vaultHTML(){
   var pkS=function(sd){var A=SERIES.filter(function(x){return (x.side||'R')===sd});return VPK.map(function(p,i){return A[i]?vSeriesPocket(A[i],p,i):vEmptyPocket(p,i)}).join('')};
   var side=function(s){return '<div class="vt-fl '+s+'"'+(s==='R'?' role="button" tabindex="0" aria-expanded="false" aria-controls="vtlin" aria-label="افتح يمين الشقاء: سلاسل خُطّت بمداد الدم والرماد"':' role="button" tabindex="0" aria-expanded="false" aria-controls="vtlinL" aria-label="افتح شمال الرخاء: سلاسل نُسجت من صفاء الحلم"')+'>'+
@@ -2697,10 +2786,10 @@ function home(){document.body.removeAttribute('data-world');
    '<div class="cta"><a class="pill" href="#all">تصفّح التعريبات</a><a class="pill ghost" href="#vault">استكشف السلاسل</a></div></div>'+
    heroStatsHTML()+freshHTML()+
    '</div><a class="down" href="#all" aria-label="انزل لتشوف التعريبات"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></a></section>'+
-   '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+vaultHTML()+
-   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+cozyHTML()+
+   '<div class="wrap"><div class="screens" id="all" style="scroll-margin-top:80px"><div class="hd"><h2 class="sec">كل تحفنا</h2><p class="sub">اضغط على أي لعبة لتفتح صفحتها وتحمّل التعريب.</p></div>'+filtersHTML()+screensHTML()+moreHTML()+'<div class="fempty" id="fempty" hidden><span class="fverse">لا تأسَ إن غابتْ… فكم من غائبٍ عادَ يُكتَبُ بالمِداد</span><p>جرّب اسمها بالإنجليزي… أو اطلبها، ونكتبها لك.</p><a class="freq" href="#request">اطلب تعريبك ↓</a></div></div>'+marqueeHTML()+vaultHTML()+
+   labHTML()+(SHOW_CONST?constHTML():'')+bentoHTML()+annHTML()+cozyHTML()+
    reqHTML()+rateHTML()+'</div>';
-  buildRows();initCards();initFilters();initStats();initRate();initVault();initLab();if(SHOW_CONST)initConst();initBento();initPoem();initConstNums();initSpy();
+  buildRows();initCards();initFilters();initStats();initRate();initVault();initMarquee();initLab();if(SHOW_CONST)initConst();initBento();initPoem();initConstNums();initSpy();
 }
 /* كبسولة التنقل: الضغط ينزل للقسم بنعومة، والمؤشر يتبع القسم الظاهر */
 var SECS=['all','vault','lab','const','bento','cozy'],spyOn=false,spyTick=false;
@@ -2841,16 +2930,11 @@ window.addEventListener('hashchange',function(){route();setTimeout(buildMural,50
    '@keyframes veilw{to{opacity:var(--o,.6);filter:blur(0);transform:scale(1) rotate(var(--r,0deg))}}'+
    '@media (prefers-reduced-motion:reduce){#veil{display:none}}';
   document.head.appendChild(css);
-  css.textContent+='#veil .ttl{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:.5em;text-align:center;opacity:0;filter:blur(10px);transform:scale(1.06);text-shadow:0 0 40px #0a0b0d,0 0 18px #0a0b0d}'+
-   '#veil.on .ttl{animation:veilt .9s .35s ease-out forwards}@keyframes veilt{to{opacity:1;filter:blur(0);transform:none}}'+
-   '#veil .ttl b{font:700 clamp(4.6rem,13vw,13rem)/1.1 "Aref Ruqaa","Amiri",serif;color:#f1e3b0}'+
-   '#veil .ttl i{font:500 clamp(1.4rem,3.2vw,3.2rem)/1.4 "Thmanyah","Amiri",serif;font-style:normal;color:#e6d49a;letter-spacing:.04em}'+
-   '#veil.boot{transition:opacity .5s ease-in,visibility 0s .5s}';
   var v=document.getElementById('veil');if(!v){v=document.createElement('div');v.id='veil';v.setAttribute('aria-hidden','true');document.body.appendChild(v)}
   var words=[];QUOTES.forEach(function(q){q[0].split(/[|\s]+/).forEach(function(w){w=w.replace(/[^ء-يً-ْ]/g,'');if(w.length>2)words.push(w)})});
   var busy=false;
   function build(){var W=innerWidth,h='',n=W<700?16:W>1800?44:30;for(var i=0;i<n;i++){var w=words[Math.random()*words.length|0],s=W<700?1.1+Math.random()*1.1:W>1800?2.4+Math.random()*3.4:1.5+Math.random()*2.1;
-    var px=Math.random()*92-4,py=Math.random()*94;if(v.classList.contains('boot')&&px>14&&px<62&&py>26&&py<66){i--;continue}
+    var px=Math.random()*92-4,py=Math.random()*94;
     h+='<span style="right:'+px.toFixed(1)+'%;top:'+py.toFixed(1)+'%;font-size:'+s.toFixed(2)+'rem;--r:'+(Math.random()*14-7).toFixed(1)+'deg;--o:'+(.18+Math.random()*.6).toFixed(2)+';--d:'+(Math.random()*.2).toFixed(2)+'s">'+w+'</span>'}v.innerHTML=h}
   window.inkVeil=function(cb){if(busy){cb();return}busy=true;build();v.classList.remove('out');void v.offsetWidth;v.classList.add('on');
     setTimeout(function(){cb();},170);
@@ -2859,11 +2943,6 @@ window.addEventListener('hashchange',function(){route();setTimeout(buildMural,50
     var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);
     if(!id||location.hash.slice(1)===id||!GAMES.some(function(x){return x.id===id}))return;
     e.preventDefault();window.inkVeil(function(){location.hash=id})});
-  /* دخولية الموقع: نفس الستارة، وتظهر «مِداد» و«تعريبات أبو حميد» مقروءتين نحو ثانيتين ونصف */
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.className='';v.removeAttribute('style');v.innerHTML=''}
-  else{busy=true;build();v.insertAdjacentHTML('beforeend','<div class="ttl"><b>مِداد</b><i>تعريبات أبو حميد</i></div>');
-    var done=0,fin=function(){if(done)return;done=1;v.classList.add('out');v.classList.remove('on');setTimeout(function(){busy=false;v.innerHTML='';v.classList.remove('boot','out');v.removeAttribute('style')},560)};
-    setTimeout(fin,2600)}
 })();
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-dlx]');if(!a)return;e.preventDefault();
   var d=document.getElementById('dlx');document.getElementById('dlx-go').href=a.href;d.hidden=false;document.getElementById('dlx-go').focus({preventScroll:true})});
