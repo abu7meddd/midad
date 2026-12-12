@@ -1488,13 +1488,21 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .fbbtn{display:block;max-width:460px;text-align:center;font-weight:800;font-size:14.5px;padding:13px 10px;color:var(--gold-ink);background:var(--grad);border-radius:999px;transition:filter .3s}.fb:hover .fbbtn{filter:brightness(1.08)}
 .fbshots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.fbshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
 @media (max-width:900px){.fbbody{grid-template-columns:1fr;padding:18px;gap:18px}.fbtxt h3{font-size:25px}.fbart{aspect-ratio:16/8}.fbbadge{top:12px;right:12px;font-size:13px}}
-.fresh>.fh2{width:92vw;max-width:1520px;justify-self:start;margin-inline-start:calc(50% - min(760px,46vw))}
-.fbe{display:block;width:92vw;max-width:1520px;justify-self:start;margin-inline-start:calc(50% - min(760px,46vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 28px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);background:#0b0b10}
-.fbe .fbart{aspect-ratio:auto;height:clamp(340px,26vw,430px);padding:0 3.2%;border-radius:0;margin:0;background:var(--a) center 22%/cover no-repeat}
-@media (max-width:900px){.fbe .fbart{height:auto;aspect-ratio:3840/1244;background-position:center}}
+.fresh>.fh2{width:92vw;max-width:1680px;justify-self:start;margin-inline-start:calc(50% - min(840px,46vw))}
+.fbe{position:relative;display:block;width:92vw;max-width:1680px;justify-self:start;margin-inline-start:calc(50% - min(840px,46vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 28px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);background:#0b0b10}
+.fbe .fbart{aspect-ratio:auto;height:clamp(380px,28vw,470px);padding:0 3.2%;border-radius:0;margin:0;background:var(--a) center 6%/cover no-repeat}
+.fbside{position:absolute;inset-block:0;inset-inline-start:0;width:min(30%,360px);box-sizing:content-box;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px;padding-inline:2.4% 2%;z-index:2;isolation:isolate;font-family:'Thmanyah','Rubik',sans-serif;text-align:right;direction:rtl}
+.fbside::before{content:'';position:absolute;inset:0 0 0 -34%;z-index:-1;background:linear-gradient(270deg,rgba(3,6,8,.88),rgba(3,6,8,.7) 42%,rgba(3,6,8,.3) 78%,transparent);pointer-events:none}
+.fbside .fbsb{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:700;padding:5px 15px;border-radius:999px;border:1px solid #e6d49a88;color:#e6d49a;background:#0a0b0dcc;letter-spacing:.01em}
+.fbside .fbsb i{width:7px;height:7px;border-radius:50%;background:#2fb5ee;box-shadow:0 0 6px 1px #2fb5eeaa,0 0 14px 3px #2fb5ee55}
+.fbside h4{margin:4px 0 0;font-size:clamp(22px,1.7vw,30px);line-height:1.5;font-weight:800;color:#f6edcf;text-shadow:0 2px 16px #000}
+.fbside p{margin:0;font-size:clamp(14px,.98vw,17px);line-height:1.9;font-weight:400;color:#c6bfa9;text-shadow:0 2px 12px #000}
+.fbside .fbsbtn{display:inline-block;margin-top:6px;font-size:14px;font-weight:500;padding:9px 22px;border-radius:999px;color:#eee6d0;text-decoration:none;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .35s,border-color .35s,color .35s}
+.fbside .fbsbtn:hover{background:rgba(230,212,154,.14);border-color:#e6d49a88;color:#fff}
+@media (max-width:900px){.fbe .fbart{height:auto;aspect-ratio:3840/1244;background-position:center}.fbside{position:static;width:auto;box-sizing:border-box;padding:14px 16px 16px;gap:8px;background:#0a0b0d}.fbside h4{font-size:19px}.fbside::before{display:none}.fbside .fbsb{font-size:12.5px}.fbside p{font-size:14px;line-height:1.8}}
 .evlogo{display:grid;justify-items:center;gap:.35em}.evlogo img{display:block;width:430px;height:auto}.evlogo img:last-child{width:300px}
 .evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#62c4d2;text-shadow:0 0 16px #62c4d266;letter-spacing:.01em}
-.fbe .fblogo{width:23%}.evl{display:block;width:100%;height:auto}
+.fbe .fblogo{width:min(23%,400px)}.evl{display:block;width:100%;height:auto}
 .evsolo{grid-template-columns:1fr}.evposter img{width:100%;border-radius:1.5cqw;display:block}
 .hero .copy{padding-block:0 200px;gap:0}
 .hero::after{background:radial-gradient(60% 540px at 50% 330px,#0a0b0dd2 15%,#0a0b0d44 75%),radial-gradient(42% 300px at 50% 740px,#0a0b0db0 10%,#0a0b0d00 85%),linear-gradient(#0a0b0d40 0%,#0a0b0d40 55%,#0a0b0d99 78%,var(--bg) 100%)}
@@ -2997,7 +3005,8 @@ var STATS={words:null,downloads:null,visits:null,api:''};
 /* الحدث الأبرز: للتوسعات الكبيرة فقط. art = بوستر الحدث (استبدل الملف img/event-silksong.jpg بالبوستر المعرّب ولا يلزم تعديل الكود)؛ href يفعّل زر التفاصيل عند توفر صفحة التعريب */
 var EVENT={id:'',art:'img/event-silksong.png',
  logoHtml:'<img class="evl" src="img/event-silksong-logo-465.png" srcset="img/event-silksong-logo-465.png 465w, img/event-silksong-logo-620.png 620w, img/event-silksong-logo-780.png 780w, img/event-silksong-logo-930.png 930w, img/event-silksong-logo-1240.png 1240w" sizes="(min-width:1920px) 465px, 24vw" alt="الفارس الأجوف: أغنية الحرير: بحر الأسى">',
- badge:'قريباً في مِداد',href:''};
+ badge:'في مِداد',href:'',
+ side:{tag:'تحت التعريب · قريباً',title:'توسعة «بحر الأسى»',text:'لأغنية الحرير تصل إلى مِداد بحبرٍ عربي.. فاستعدّ للإبحار.',btn:'تابع أخبار التعريب',btnHref:'#bento'}};
 function fmtN(n){return Number(n).toLocaleString('en-US')}
 function heroStatsHTML(){
   var ng=GAMES.filter(function(g){return !g.guest}).length,w=STATS.words;
@@ -3016,7 +3025,7 @@ function freshHTML(){
      '<div class="fbshots">'+a.shots.map(function(u){return '<img src="'+u+'" alt="" loading="lazy">'}).join('')+'</div></div></a>'}).join('');
   /* الحدث الأبرز: بطاقة بعرض البطاقتين معاً، للتوسعات (DLC) والتحديثات الضخمة فقط. تُملأ من EVENT: {id,art,logo,title,desc,href} */
   var ev='';if(EVENT.art){var eg=EVENT.id&&gById(EVENT.id),lg=EVENT.logoHtml||(eg?logoHTML(eg):''),eh=EVENT.href||(eg?'#'+eg.id:'');
-    ev='<h2 class="fh fh2">الحدث الأبرز'+(EVENT.badge?' · '+esc(EVENT.badge):'')+'</h2><'+(eh?'a href="'+eh+'"':'div')+' class="fbe"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fblogo">'+lg+'</span></div></'+(eh?'a':'div')+'>'}
+    ev='<h2 class="fh fh2">الحدث الأبرز'+(EVENT.badge?' '+esc(EVENT.badge):'')+'</h2><'+(eh?'a href="'+eh+'"':'div')+' class="fbe"><div class="fbart" style="--a:url('+EVENT.art+')"><span class="fblogo">'+lg+'</span></div>'+(EVENT.side?'<div class="fbside"><span class="fbsb"><i></i>'+esc(EVENT.side.tag)+'</span><h4>'+esc(EVENT.side.title)+'</h4><p>'+esc(EVENT.side.text)+'</p>'+(EVENT.side.btn?'<a class="fbsbtn" href="'+EVENT.side.btnHref+'">'+esc(EVENT.side.btn)+'</a>':'')+'</div>':'')+'</'+(eh?'a':'div')+'>'}
   return '<div class="fresh"><div class="frow">'+cards+'</div>'+ev+'</div>';
 }
 /* خلفية الهيرو: صفوف بعدد يملأ ارتفاع الهيرو كله، وكل صورة تظهر مرة واحدة في صف واحد (بلا تكرار) ما دامت الصور تكفي */
