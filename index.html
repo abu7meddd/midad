@@ -1488,12 +1488,13 @@ body[data-world="sr2"]{--w-bg:#0d1d27;--w-ink:#eef8ff;--w-mute:#a9c7d6;--w-nav-b
 .fbbtn{display:block;max-width:460px;text-align:center;font-weight:800;font-size:14.5px;padding:13px 10px;color:var(--gold-ink);background:var(--grad);border-radius:999px;transition:filter .3s}.fb:hover .fbbtn{filter:brightness(1.08)}
 .fbshots{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.fbshots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block}
 @media (max-width:900px){.fbbody{grid-template-columns:1fr;padding:18px;gap:18px}.fbtxt h3{font-size:25px}.fbart{aspect-ratio:16/8}.fbbadge{top:12px;right:12px;font-size:13px}}
-.fresh>.fh2{width:min(2400px,94vw);justify-self:start;margin-inline-start:calc(50% - min(1200px,47vw))}
-.fbe{display:block;width:min(2400px,94vw);justify-self:start;margin-inline-start:calc(50% - min(1200px,47vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid #ffffff12;box-shadow:0 30px 70px -34px #000;background:#0b0b10}
-.fbe .fbart{aspect-ratio:3840/1244;padding:0 3.2%;border-radius:0;margin:0;background:var(--a) center/cover no-repeat}
+.fresh>.fh2{width:92vw;max-width:1520px;justify-self:start;margin-inline-start:calc(50% - min(760px,46vw))}
+.fbe{display:block;width:92vw;max-width:1520px;justify-self:start;margin-inline-start:calc(50% - min(760px,46vw));margin-top:6px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 28px 60px -22px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.4);background:#0b0b10}
+.fbe .fbart{aspect-ratio:auto;height:clamp(340px,26vw,430px);padding:0 3.2%;border-radius:0;margin:0;background:var(--a) center 22%/cover no-repeat}
+@media (max-width:900px){.fbe .fbart{height:auto;aspect-ratio:3840/1244;background-position:center}}
 .evlogo{display:grid;justify-items:center;gap:.35em}.evlogo img{display:block;width:430px;height:auto}.evlogo img:last-child{width:300px}
 .evlogo b{font:700 70px/1.15 'Cairo','Rubik',sans-serif;color:#62c4d2;text-shadow:0 0 16px #62c4d266;letter-spacing:.01em}
-.fbe .fblogo{width:27%}.evl{display:block;width:100%;height:auto}
+.fbe .fblogo{width:23%}.evl{display:block;width:100%;height:auto}
 .evsolo{grid-template-columns:1fr}.evposter img{width:100%;border-radius:1.5cqw;display:block}
 .hero .copy{padding-block:0 200px;gap:0}
 .hero::after{background:radial-gradient(60% 540px at 50% 330px,#0a0b0dd2 15%,#0a0b0d44 75%),radial-gradient(42% 300px at 50% 740px,#0a0b0db0 10%,#0a0b0d00 85%),linear-gradient(#0a0b0d40 0%,#0a0b0d40 55%,#0a0b0d99 78%,var(--bg) 100%)}
